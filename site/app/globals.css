@@ -185,3 +185,9 @@ footer { border-top: 2px solid var(--line); padding: 22px 0 40px; color: var(--s
 .crumb { margin: 0 0 10px; font-weight: 700; font-size: 15px; }
 .howsteps { margin: 0; padding-left: 22px; display: grid; gap: 10px; max-width: 44em; font-size: 18px; }
 .howsteps li::marker { font: 800 22px var(--fd); color: var(--blue); }
+
+.for { margin: 0 0 6px; font-weight: 700; font-size: 14px; color: var(--soft); }
+.gaps { margin-top: 12px; border-left: 6px solid var(--plastic-d); background: var(--paper); padding: 10px 14px; }
+.gaps ul { margin: 6px 0; padding-left: 20px; }
+.gaps p { margin: 0; color: var(--soft); font-size: 15px; }
+.kit .instead { margin-top: 12px; }

@@ -61,7 +61,7 @@ def how(c):
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">', f'<rect width="1200" height="520" fill="{c["bg"]}"/>']
     s += box(30, 40, 300, 200, c, "1  YOU DESCRIBE IT", ["“My habit tracker only works", "on my laptop, I want friends", "to use it too.”", "Plain words, no jargon."], fill=c["glue"], title_c=c["on_glue"])
     s += arrow(330, 140, 440, c, "your words")
-    s += box(440, 40, 320, 200, c, "2  KITBASH PICKS", ["Code shortlists ~25 of 234", "hand-checked tools.", "The AI picks the best 3,", "only from that shortlist."])
+    s += box(440, 40, 320, 200, c, "2  KITBASH PICKS", ["Breaks your goal into parts.", "Code shortlists tools per part", "from 306 hand-checked ones;", "the AI picks one per part."])
     s += arrow(760, 140, 870, c, "3 tools")
     s += box(870, 40, 300, 200, c, "3  YOU PASTE", ["One prompt per tool, ready", "for Claude Code, Cursor,", "Antigravity or any builder.", "Ask follow-ups any time."])
     # the feed underneath

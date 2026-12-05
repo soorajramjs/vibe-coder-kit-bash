@@ -27,7 +27,13 @@ const tokens = (text: string) =>
   text.toLowerCase().replace(/[^a-z0-9\s-]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const hit = (field: string, alts: string[]) => alts.some((a) => new RegExp(`\\b${esc(a)}(s|es)?\\b`, "i").test(field));
+// Light stemming so "astrology" also finds "astrological", "podcast" finds "podcasting", "speech" finds "speeches".
+const stem = (w: string) => {
+  const s = w.toLowerCase().replace(/(ically|ical|ies|ing|ers|er|ed|es|ic|al|y|s)$/, "");
+  return s.length >= 4 ? s : w.toLowerCase();
+};
+const hit = (field: string, alts: string[]) =>
+  alts.some((a) => (a.includes(" ") || a.includes("-") ? new RegExp(`\\b${esc(a)}`, "i") : new RegExp(`\\b${esc(stem(a))}\\w*`, "i")).test(field));
 
 export type Scored = { tool: Tool; score: number };
 
@@ -49,8 +55,8 @@ export function shortlist(text: string, limit = 25): Scored[] {
   return scored.filter((s) => s.score > 0).sort((a, b) => b.score - a.score).slice(0, limit);
 }
 
-export function combinedPrompt(goal: string, picks: Tool[]) {
-  const lines = picks.map((t, i) => `${i + 1}. ${t.prompt}`);
+export function combinedPrompt(goal: string, picks: Tool[], forNeeds: (string | undefined)[] = []) {
+  const lines = picks.map((t, i) => `${i + 1}. ${forNeeds[i] ? `For ${forNeeds[i].replace(/\.$/, "")}: ` : ""}${t.prompt}`);
   return (
     `I'm working on a project and I want to ${goal}. Help me with these ${picks.length} things, one at a time, and explain each step in plain words:\n\n` +
     lines.join("\n") +

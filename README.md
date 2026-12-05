@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://kitbash-bice.vercel.app"><img src="https://img.shields.io/badge/live-kitbash--bice.vercel.app-2350c8?style=flat-square" alt="Live site"></a>
-  <img src="https://img.shields.io/badge/tools-234%20hand--checked-1b1e23?style=flat-square" alt="234 hand-checked tools">
+  <img src="https://img.shields.io/badge/tools-306%20hand--checked-1b1e23?style=flat-square" alt="306 hand-checked tools">
   <img src="https://img.shields.io/badge/Next.js-16-1b1e23?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16">
   <img src="https://img.shields.io/badge/AI%20spend-%E2%82%B90-2f8a3c?style=flat-square" alt="AI spend: zero">
 </p>
@@ -42,7 +42,7 @@ That discovery was luck. Kitbash makes it a habit: a hand-checked catalog, sorte
 
 ## Caveats
 
-- **Hand-picked, not complete.** 234 tools today (218 on GitHub, 16 on Hugging Face). If nothing fits, Kitbash says so and suggests something worth building instead.
+- **Hand-picked, not complete.** 306 tools today (279 on GitHub, 27 on Hugging Face). If nothing fits, Kitbash says so and suggests something worth building instead.
 - **Free AI models vary.** Picks are ranked by free model tiers through the Inference Switchboard, so the same question can get slightly different picks. Code makes the shortlist, so the AI can never suggest a tool that isn't in the catalog.
 - **"5 minutes" means for a non-coder with an AI builder.** Tools marked "1 hr+" need a server or more setup.
 - **Some tools have conditions.** Scrapers for big platforms are for personal research only, and a few licences need credit (AGPL, CC-BY). Each tool's page says so.
@@ -57,7 +57,7 @@ That discovery was luck. Kitbash makes it a habit: a hand-checked catalog, sorte
 </p>
 
 1. **You describe it.** A chat opens full screen and shows each step as it works.
-2. **Kitbash picks.** Code shortlists about 25 tools by matching your words. The switchboard rewrites your ask as an "I want to…" sentence and picks up to 3 tools by ID from that shortlist only.
+2. **Kitbash picks.** First the switchboard restates your goal as an "I want to…" sentence and breaks it into up to 3 parts, without seeing any tools, so your goal is never bent to fit them. Then code shortlists tools for each part, and the switchboard picks one per part, by ID, from that list only. Parts with no good tool are named as gaps.
 3. **You paste.** Each tool has its own prompt, plus one combined prompt. Ask follow-ups such as "can people sign in with Google?", or tap "Show me other options".
 
 ## What you get
@@ -71,6 +71,7 @@ That discovery was luck. Kitbash makes it a habit: a hand-checked catalog, sorte
 | **A page for every tool** | What it is, when to use it, time to set up, licence, links, the prompt, and what it works well with |
 | **Honest time labels** | 5 min, 20 min or 1 hr+ on every tool, so you know what you're signing up for |
 | **No invented tools** | The AI ranks a code-made shortlist. Anything else it returns is thrown away |
+| **A tool for each part** | A whole app is broken into parts (profiles, bookings, payments…), each with its tool, and honest gaps where Kitbash has none |
 | **Zero spend** | Static pages plus one chat route on free AI tiers. No database, no login |
 
 ## Repo Radar

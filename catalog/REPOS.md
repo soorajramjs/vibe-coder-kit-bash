@@ -113,6 +113,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** umami-software/umami
 - **First try:** Sign up at my.heyform.net, build a 5-question concept test and send the link to three friends. (https://my.heyform.net)
 
+### [hhursev/recipe-scrapers](https://github.com/hhursev/recipe-scrapers) · evergreen · install once · status: new
+- **What:** A Python library that pulls the title, ingredients, steps and timings out of recipe pages on hundreds of cooking websites.
+- **Why for you:** Clean recipe data from links for any food app idea.
+- **Public why:** Lets users paste a recipe link and get clean ingredients and steps in your app, without writing a reader for each site.
+- **Jobs:** build an app faster, find data
+- **Use when:** users paste recipe links, need ingredient lists from websites
+- **Pairs with:** mealie-recipes/mealie
+- **First try:** pip install recipe-scrapers, then pull the ingredients from one recipe URL. (https://docs.recipe-scrapers.com/)
+
 ### [hiroi-sora/Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) · evergreen · install once · status: new
 - **What:** A free offline Windows app that reads text from screenshots, photos and PDFs, including batch jobs.
 - **Why for you:** Read text off shelf photos, pack backs, receipts or screenshots of app reviews in bulk, offline.
@@ -371,6 +380,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** anthropics/skills, rawgraphs/rawgraphs-app
 - **First try:** Open the gallery on the site, pick a timeline template, and ask Claude to write its text for a brand history. (https://infographic.antv.vision)
 
+### [AstroDraw/AstroChart](https://github.com/AstroDraw/AstroChart) · evergreen · install once · status: new
+- **What:** A drawing library that turns planet positions into a clean astrology wheel picture on a web page.
+- **Why for you:** Pairs with an MIT astronomy engine to show a horoscope wheel without AGPL code.
+- **Public why:** Draws the familiar astrology chart wheel in your web app from positions you already have; it does no calculations itself.
+- **Jobs:** make it look good, build an app faster
+- **Use when:** showing a horoscope wheel, my astrology app looks plain
+- **Pairs with:** cosinekitty/astronomy, g-battaglia/kerykeion
+- **First try:** Add the library to a test page and draw the sample chart from its README data. (https://astrodraw.github.io/)
+
 ### [bradtraversy/design-resources-for-developers](https://github.com/bradtraversy/design-resources-for-developers) · evergreen · click and use · status: new
 - **What:** A big curated list of free design resources: illustrations, icons, fonts, colour tools, stock photos, templates and inspiration sites.
 - **Why for you:** One place to find illustrations, stock images and inspiration galleries for decks and musings when a picked tool falls short.
@@ -388,6 +406,16 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** I want a portfolio site, online resume, show my projects
 - **Pairs with:** arthelokyo/astrowind
 - **First try:** Open the live demo, download the repo, and replace the name, photo and project cards with your own. (https://codewithsadee.github.io/vcard-personal-portfolio/)
+
+### [deeplethe/solid-glass](https://github.com/deeplethe/solid-glass) · new · install once · status: new
+- **What:** A ready-made visual style (a single stylesheet) with a soft, solid-glass look for apps built on the popular shadcn/ui components, light and dark.
+- **Why for you:** A distinct look for AI-style tools like claude-coach.
+- **Public why:** Gives an AI or chat app a premium, tactile look in one step if it already uses shadcn/ui components.
+- **Jobs:** make it look good
+- **Use when:** my AI app looks plain, want a glass look that stays readable, app uses shadcn/ui
+- **Pairs with:** heydamir/unslop
+- **First try:** Open the blocks gallery on the demo site and pick the screen closest to your app. (https://deeplethe.github.io/solid-glass)
+- **Notes:** Works only in apps built with shadcn/ui.
 
 ### [dicebear/dicebear](https://github.com/dicebear/dicebear) · evergreen · click and use · status: new
 - **What:** Makes avatars from a name or word in about 70 styles, including hand-drawn people, pixel art and cartoon faces.
@@ -425,6 +453,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** nostalgic-css/NES.css, Orama-Interactive/Pixelorama
 - **First try:** Search game-icons.net for school items, recolour one to your palette, and download as SVG. Credit the author (CC-BY). (https://game-icons.net)
 
+### [heydamir/unslop](https://github.com/heydamir/unslop) · new · install once · status: new
+- **What:** A design add-on for AI builders that finds what makes an app look AI-made (purple gradients, glows, emoji labels, uneven spacing) and redesigns the screen pass by pass.
+- **Why for you:** Quick polish pass for any musings game or tool before it goes public.
+- **Public why:** If your app looks like every other vibecoded app, this gives it a designed look with its own character without you learning design.
+- **Jobs:** make it look good, extend Claude
+- **Use when:** my app looks generic or AI-made, before showing the app to friends, landing page feels cheap
+- **Pairs with:** Leonxlnx/taste-skill, oil-oil/oil-ui
+- **First try:** Install the plugin, open your project and ask it to unslop your main screen; review the before/after.
+
 ### [jdan/98.css](https://github.com/jdan/98.css) · evergreen · click and use · status: new
 - **What:** One stylesheet that makes any web page look like Windows 98: buttons, windows, menus, title bars.
 - **Why for you:** Instant nostalgic character with one line, the opposite of the AI look. Good for retro or school-era themes.
@@ -443,6 +480,24 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** excalidraw/excalidraw, mermaid-js/mermaid-live-editor
 - **First try:** Install from Releases, open a flowchart template, and export a route-to-market diagram as SVG. (https://github.com/jgraph/drawio-desktop/releases)
 
+### [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) · new · install once · status: new
+- **What:** A logo-design add-on for AI builders that takes you from a short brief to tested logo concepts, a final SVG logo and a full favicon and app-icon set.
+- **Why for you:** Gives each musings app a proper logo and icon set instead of an emoji.
+- **Public why:** Your app gets a real logo, favicon and app icons that look right at every size, without hiring a designer.
+- **Jobs:** make it look good, make it production-ready, extend Claude
+- **Use when:** my app has no logo, need a favicon and app icon, making the app look official
+- **Pairs with:** kubai087/kubai-icons
+- **First try:** Install the skill, describe your app in two lines and ask for three logo concepts; pick one and ask for the favicon set.
+
+### [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons) · new · click and use · status: new
+- **What:** 5,300+ free animated icons in one consistent style, with a website to search, recolour and download them, plus an add-on that draws new icons in the same style.
+- **Why for you:** Consistent icon set for game menus and tool dashboards.
+- **Public why:** Swaps mismatched or emoji icons for one matching set, which makes an app look finished.
+- **Jobs:** make it look good
+- **Use when:** icons don't match, using emoji as icons, need an icon that doesn't exist
+- **Pairs with:** kaankiziltug/logo-design-skill, lucide-icons/lucide
+- **First try:** Search icons.kubai.design for the five icons your app's menu needs and download them as SVG. (https://icons.kubai.design)
+
 ### [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) · evergreen · install once · status: new
 - **What:** A Claude skill with design rules that steer AI-built pages away from the generic 'AI look'.
 - **Why for you:** Pairs with Anthropic's frontend-design skill so musings stop looking like every other Claude-made app.
@@ -451,6 +506,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** app looks generic, want bolder layout and type, before showing a build to others
 - **Pairs with:** anthropics/skills
 - **First try:** Install it with the README's one-line command, then ask Claude to redesign one existing musing page and compare. (https://github.com/Leonxlnx/taste-skill)
+
+### [lucas-martinic/polyfork-catalog](https://github.com/lucas-martinic/polyfork-catalog) · new · click and use · status: new
+- **What:** 3,850 free low-poly 3D models and 40 themed kits for web games and 3D scenes, as GLB files or as code you can tweak (colour, season, parts).
+- **Why for you:** Ready 3D props for a game like last-bencher if it goes 3D.
+- **Public why:** Fills an empty 3D game or scene with matching free models in minutes, usable in commercial projects.
+- **Jobs:** make games, make it look good
+- **Use when:** my 3D game looks empty, need matching props, building a three.js scene
+- **Pairs with:** game-icons/icons, Sunghwan0112/spritecast
+- **First try:** Browse the kits on polyfork.dev and pick one that matches your game's theme. (https://polyfork.dev/assets)
 
 ### [lucide-icons/lucide](https://github.com/lucide-icons/lucide) · evergreen · click and use · status: new
 - **What:** Over 1,600 clean, line-style icons, searchable and downloadable as SVG or PNG.
@@ -516,6 +580,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** jdan/98.css, Orama-Interactive/Pixelorama
 - **First try:** Ask Claude Code to add NES.css to a page and restyle the start screen with its dialog and button classes. (https://nostalgic-css.github.io/NES.css/)
 - **Notes:** Not updated since 2024; finished and still the reference pixel look.
+
+### [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) · new · install once · status: new
+- **What:** A design add-on for AI builders that mocks up three different visual directions for your app side by side so you can pick one before it builds.
+- **Why for you:** Pick a look for a new game or tool before committing to it.
+- **Public why:** Lets you choose your app's look from real options instead of accepting the first design your AI makes.
+- **Jobs:** make it look good, extend Claude
+- **Use when:** starting a new app's look, can't decide on a style, redesigning an old screen
+- **Pairs with:** heydamir/unslop
+- **First try:** Browse the 141 examples on ui.oiloil.org, then install the skill and ask for a three-direction comparison of your home screen. (https://ui.oiloil.org)
 
 ### [Orama-Interactive/Pixelorama](https://github.com/Orama-Interactive/Pixelorama) · evergreen · click and use · status: new
 - **What:** A free pixel-art editor with layers and animation that runs in the browser or as a desktop app.
@@ -598,6 +671,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** nostalgic-css/NES.css, phosphor-icons/homepage
 - **First try:** Download it from the site, install it, and set a deck title slide in it to see the effect. (https://departuremono.com)
 
+### [Seokwoooo/lucian-uxui-prompt](https://github.com/Seokwoooo/lucian-uxui-prompt) · new · click and use · status: new
+- **What:** A live gallery of 480 ready UI pieces, from sign-in screens, cookie banners, pricing and FAQ to charts and animations, each copyable as code or as a prompt.
+- **Why for you:** Fast source of sign-in, pricing and FAQ blocks for any musings app.
+- **Public why:** The boring-but-needed parts of a real app (sign-in, cookie banner, pricing, FAQ, toasts) ready to drop in, with no extra libraries.
+- **Jobs:** make it look good, build an app faster
+- **Use when:** need a sign-in or pricing page, adding a cookie banner, want a nicer section fast
+- **Pairs with:** heydamir/unslop
+- **First try:** Open the live gallery, find the cookie banner or sign-in element and copy its prompt. (https://lucianlabs.dev/uxui-prompt/)
+
 ### [skyzhao1223/free-for-creators](https://github.com/skyzhao1223/free-for-creators) · new · click and use · status: new
 - **What:** 226 free asset sources (music, sound effects, footage, photos, fonts, icons, palettes), each marked for licence, attribution and whether it's safe for monetized use. Links checked weekly.
 - **Why for you:** Answers 'can I actually use this in a shipped app?' before you build on an asset. Saves a licence scare later.
@@ -606,6 +688,16 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** needing fonts, icons, music or sound effects, checking an asset licence, building a game or video
 - **Pairs with:** patch-gg/pixelfx, mocasus/unprompted
 - **First try:** Filter by 'safe for monetized + no attribution' and save the font and sound-effect sources. (https://skyzhao1223.github.io/free-for-creators/)
+
+### [Sunghwan0112/spritecast](https://github.com/Sunghwan0112/spritecast) · new · needs setup · status: new
+- **What:** An add-on for AI builders that turns one character drawing into 2D game sprites that walk, fight and cast in 8 directions, with shadows, ready for common game engines.
+- **Why for you:** Animated characters for a 2D game like last-bencher.
+- **Public why:** Gives your 2D game proper animated characters from a single picture; paid image steps show their cost first (roughly $0.50 to $3 a character) and there is a free manual route.
+- **Jobs:** make games, extend Claude
+- **Use when:** my game character doesn't move, need 8-direction walking sprites, want pixel-art characters
+- **Pairs with:** HamSanders/soundbox, lucas-martinic/polyfork-catalog
+- **First try:** Install the plugin and give it one character image, asking for a walk in 8 directions using the free manual-drawing route.
+- **Notes:** Paid image steps cost about $0.50-$3 per character unless you use its free manual route.
 
 ## d. Consumer AI apps
 
@@ -634,6 +726,25 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** turning interviews or videos into text, translating Hindi or Tamil audio
 - **Pairs with:** jianchang512/pyvideotrans, Zackriya-Solutions/meetily
 - **First try:** Install the Windows build, drop in one audio file, choose a small Whisper model and export the transcript. (https://chidiwilliams.github.io/buzz/)
+
+### [duolicious/duolicious](https://github.com/duolicious/duolicious) · evergreen · needs setup · status: new
+- **What:** A complete open-source dating app that matches people on their answers to personality questions instead of photos, with chat, web and mobile apps.
+- **Why for you:** A full reference for matching and chat flows if a musing ever touches people-matching.
+- **Public why:** A working dating app you can study or run, showing how question-based matching, profiles, chat and moderation fit together. AGPL licence.
+- **Jobs:** build an app faster
+- **Use when:** building a dating or friend-matching app, matching people by questionnaire, need a reference for chat and profiles
+- **Pairs with:** gorse-io/gorse
+- **First try:** Try duolicious.app in the browser to see the question-based matching flow, then read the README. (https://duolicious.app)
+
+### [g-battaglia/kerykeion](https://github.com/g-battaglia/kerykeion) · evergreen · install once · status: new
+- **What:** A Python astrology engine that works out planet and house positions, aspects and compatibility, and draws natal and synastry chart images.
+- **Why for you:** The core engine for any horoscope or compatibility musing, with chart images ready to show.
+- **Public why:** Handles the hard astrology maths (birth charts, compatibility between two people, transits) so your app can focus on the experience. AGPL licence: share your code, buy a licence, or use their hosted API.
+- **Jobs:** build an app faster, try AI apps
+- **Use when:** building a horoscope app, compatibility between two people, drawing a birth chart
+- **Pairs with:** AstroDraw/AstroChart, cosinekitty/astronomy
+- **First try:** pip install kerykeion, then make a natal chart image for one birth date, time and city. (https://www.kerykeion.net/)
+- **Notes:** AGPL-3.0: a public app using it may need to share its code, or buy the commercial licence / use their hosted API.
 
 ### [invoke-ai/InvokeAI](https://github.com/invoke-ai/InvokeAI) · evergreen · install once · status: new
 - **What:** A local image-generation studio with a layered canvas for painting, editing and generating images.
@@ -771,6 +882,15 @@ While building, search it with `python radar.py find <words>`.
 
 ## e. Consumer and FMCG
 
+### [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) · new · install once · status: new
+- **What:** 32 free marketing add-ons for AI builders: research, positioning, copy, landing pages, SEO, AI search, ads, email and content, built from real campaigns.
+- **Why for you:** Positioning and launch copy for any musings app; also handy for brand work.
+- **Public why:** Helps you explain your app clearly and get it found, with landing-page copy, SEO and launch posts written from your product.
+- **Jobs:** extend Claude, study a brand or market, make podcasts and content
+- **Use when:** landing page copy is weak, don't know how to describe my app, planning a launch
+- **Pairs with:** sherotree/free-backlink-sources
+- **First try:** Install the pack, run the start-here step on your app's site and follow the next skill it recommends. (https://boringmarketing.com)
+
 ### [dansugc/reverse-engineer-marketing](https://github.com/dansugc/reverse-engineer-marketing) · new · install once · status: new
 - **What:** Paste a brand's website and get a report on its whole marketing engine: long-running ads, platforms it buys, SEO, AI search, founders, funnel and how its positioning changed, with evidence for each claim.
 - **Why for you:** A fast way to study how an insurgent brand grows. Every claim links to its evidence and unknowns are marked unknown.
@@ -833,6 +953,16 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** lukevella/rallly, woocommerce/woocommerce
 - **First try:** Create a free event on the hosted version, add one free ticket type and open the public event page. (https://hi.events)
 
+### [invoiceninja/invoiceninja](https://github.com/invoiceninja/invoiceninja) · evergreen · click and use · status: new
+- **What:** An invoicing app for quotes, invoices, payments, expenses and a client portal, available hosted or self-hosted.
+- **Why for you:** Simple invoicing if a side project starts taking paid work.
+- **Public why:** Lets a small business or freelancer send professional invoices and take online payments without building billing. Source-available (Elastic licence), not fully open source.
+- **Jobs:** make it production-ready
+- **Use when:** I need to send invoices, clients should pay online, track paid and unpaid bills
+- **Pairs with:** polarsource/polar
+- **First try:** Create an account on invoiceninja.com and send yourself a test invoice. (https://www.invoiceninja.com)
+- **Notes:** Elastic-2.0 licence: source-available, not open source.
+
 ### [knadh/listmonk](https://github.com/knadh/listmonk) · evergreen · needs setup · status: new
 - **What:** A self-hosted newsletter and mailing list manager with a clean dashboard, templates and campaign stats.
 - **Why for you:** Run a mailing list for The Daily Reader-style digests or a musing app's users without per-subscriber fees.
@@ -868,6 +998,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** context-dot-dev/enrichable
 - **First try:** Search the website for one category (e.g. biscuits in India) and look at what fields exist. (https://world.openfoodfacts.org)
 
+### [opensourcepos/opensourcepos](https://github.com/opensourcepos/opensourcepos) · evergreen · needs setup · status: new
+- **What:** A web-based point-of-sale system for small shops with sales, stock, receipts, barcodes and reports.
+- **Why for you:** Reference for retail counter flows when thinking about small-shop apps.
+- **Public why:** A working shop till for a small store, or a reference for how billing, stock and receipts fit together in a POS app.
+- **Jobs:** make it production-ready
+- **Use when:** building a billing app for a shop, need a simple till, printing receipts and barcodes
+- **Pairs with:** inventree/InvenTree
+- **First try:** Log into the public demo at demo.opensourcepos.org and ring up a test sale. (https://demo.opensourcepos.org/)
+
 ### [StJudeWasHere/seonaut](https://github.com/StJudeWasHere/seonaut) · evergreen · needs setup · status: new
 - **What:** A website audit tool that crawls your site and lists SEO problems like broken links, missing titles and slow pages in a browser dashboard.
 - **Why for you:** Health-check your blog or a musing site before launch, so it can be found in search and AI answers.
@@ -885,6 +1024,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** checking Google rankings, comparing your site with a competitor, after an SEO change
 - **Pairs with:** StJudeWasHere/seonaut
 - **First try:** Ask Claude Code to start the Docker image, add your blog and five keywords, and check the first rankings.
+
+### [twentyhq/twenty](https://github.com/twentyhq/twenty) · evergreen · click and use · status: new
+- **What:** A modern open-source CRM for tracking contacts, companies and deals, with a hosted version or self-hosting.
+- **Why for you:** A clean way to track brand or retailer contacts and follow-ups.
+- **Public why:** Gives a small business or side project a proper customer list and sales pipeline that looks like modern paid CRMs.
+- **Jobs:** make it production-ready, automate routine work
+- **Use when:** tracking customers and leads, my business needs a simple sales pipeline
+- **Pairs with:** n8n-io/n8n
+- **First try:** Sign up at twenty.com, import a CSV of contacts and make a deals board. (https://twenty.com)
 
 ### [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) · evergreen · install once · status: new
 - **What:** The most widely used open store plugin for WordPress: products, cart, checkout, payments and digital downloads.
@@ -987,6 +1135,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** too many saved links, auto-tagging a reading pile
 - **Pairs with:** obsidianmd/obsidian-clipper
 - **First try:** Open the read-only demo at try.karakeep.com to see the tagging, then decide on cloud or Docker. (https://try.karakeep.com)
+
+### [KnifeLemon/Filee](https://github.com/KnifeLemon/Filee) · new · install once · status: new
+- **What:** A free desktop file converter: drag files and drop them on a format to convert images, PDF, Word, Excel, PowerPoint, e-books, fonts and more, offline.
+- **Why for you:** Quick offline conversion of decks, PDFs and images without upload.
+- **Public why:** Turns images, documents and fonts into the format your app needs (e.g. smaller web images) without uploading files anywhere.
+- **Jobs:** automate routine work, make it production-ready
+- **Use when:** images too big for my site, need a file in another format, don't want to upload private files
+- **Pairs with:** microsoft/markitdown, Stirling-Tools/Stirling-PDF
+- **First try:** Install it, select your app's images, and drop them on the WebP option to shrink them. (https://filee.sh)
 
 ### [LinkStackOrg/LinkStack](https://github.com/LinkStackOrg/LinkStack) · evergreen · install once · status: new
 - **What:** A self-hosted link-in-bio page, like Linktree, with themes and click stats.
@@ -1142,6 +1299,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** OpenRefine/OpenRefine, sqlitebrowser/sqlitebrowser
 - **First try:** Install the Windows setup file, open a large CSV, then use the Pivot panel to group by state and see row counts. (https://www.tadviewer.com/)
 
+### [apache/echarts](https://github.com/apache/echarts) · evergreen · install once · status: new
+- **What:** A powerful free chart library with dozens of chart types, including heatmaps, funnels, gauges and animated dashboards.
+- **Why for you:** Handles heatmaps, funnels and cohort-style grids that simpler chart libraries skip.
+- **Public why:** Use when you need fancier charts than the basics: heatmaps, funnels, gauges, calendars or charts with thousands of points.
+- **Jobs:** analyse data, make slides and visuals
+- **Use when:** need a heatmap or funnel chart, lots of data points, want an eye-catching dashboard
+- **Pairs with:** recharts/recharts
+- **First try:** Browse the ECharts examples gallery, pick one and edit it live in the browser. (https://echarts.apache.org)
+
 ### [appsmithorg/appsmith](https://github.com/appsmithorg/appsmith) · evergreen · click and use · status: new
 - **What:** A drag-and-drop builder for internal tools and dashboards on top of spreadsheets, databases and APIs.
 - **Why for you:** Build a simple outlet-tracker or audit dashboard on a Google Sheet without front-end work.
@@ -1214,6 +1380,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** antonycourtney/tad, gristlabs/grist-core, keplergl/kepler.gl
 - **First try:** Download the Windows build with Java included, open your outlet CSV, then on the outlet-name column choose Edit cells > Cluster and edit to merge duplicate store names. (https://openrefine.org/download)
 
+### [recharts/recharts](https://github.com/recharts/recharts) · evergreen · install once · status: new
+- **What:** A chart library for React apps that makes line, bar, pie and area charts from your data.
+- **Why for you:** Quick repeat, churn or sales-trend charts inside a small dashboard app.
+- **Public why:** The go-to way to add clean charts (progress over time, totals by category) to a React app.
+- **Jobs:** analyse data, build an app faster
+- **Use when:** show progress over time, need a dashboard chart, users want stats at a glance
+- **Pairs with:** apache/echarts
+- **First try:** Ask your AI builder to add a line chart of one number your app already tracks. (https://recharts.org)
+
 ### [simonw/datasette](https://github.com/simonw/datasette) · evergreen · click and use · status: new
 - **What:** Turns a CSV or SQLite file into a browsable, filterable website, with a browser-only version (Datasette Lite) that needs no install.
 - **Why for you:** Share a searchable outlet or pincode list with a field team as a link, where they can filter by district without editing the master.
@@ -1269,6 +1444,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** coding open-ended survey or review text, tagging shelf photos for share-of-shelf, making a small labelled set to test a model
 - **Pairs with:** cvat-ai/cvat, kobotoolbox/kpi
 - **First try:** Ask Claude Code to run `pip install label-studio` then `label-studio`, open localhost:8080, create a project with the 'Text classification' template and import a CSV of 50 comments. (https://labelstud.io)
+
+### [inventree/InvenTree](https://github.com/inventree/InvenTree) · evergreen · needs setup · status: new
+- **What:** An inventory system for tracking stock, parts, locations and suppliers, with a phone app for barcode scanning.
+- **Why for you:** A ready stock tracker to study for any outlet or sampling-stock idea.
+- **Public why:** Gives a small shop or maker a real stock-tracking system with barcodes and a phone app, instead of a spreadsheet.
+- **Jobs:** make it production-ready, run field audits
+- **Use when:** tracking stock in a small shop, barcode scanning stock, know when stock runs low
+- **Pairs with:** opensourcepos/opensourcepos
+- **First try:** Open demo.inventree.org and add a stock item with a location. (https://demo.inventree.org/)
 
 ### [kobotoolbox/kpi](https://github.com/kobotoolbox/kpi) · evergreen · click and use · status: new
 - **What:** KoboToolbox: build survey forms in the browser, collect answers offline on phones with GPS and photos, and download the results as Excel or CSV.
@@ -1346,6 +1530,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** alltheplaces/alltheplaces, dropdevrahul/pincodes-india, gosom/google-maps-scraper
 - **First try:** Open kepler.gl/demo, drag in an outlet CSV with latitude/longitude columns, then switch the layer type to Hexbin to see density. (https://kepler.gl/demo)
 
+### [Leaflet/Leaflet](https://github.com/Leaflet/Leaflet) · evergreen · install once · status: new
+- **What:** The most popular simple library for putting an interactive map with pins and pop-ups in your app.
+- **Why for you:** Plots outlet or store lat-longs on a clickable map inside any small tool.
+- **Public why:** Adds a zoomable map with pins and pop-ups to your app in minutes, using free map tiles.
+- **Jobs:** map locations, build an app faster
+- **Use when:** show places on a map, users pick a location, map of my saved spots
+- **Pairs with:** keplergl/kepler.gl, maplibre/maplibre-gl-js
+- **First try:** Open the Leaflet quick-start example and change the starting point to your city. (https://leafletjs.com)
+
 ### [mapbox/geojson.io](https://github.com/mapbox/geojson.io) · evergreen · click and use · status: new
 - **What:** A browser tool to draw shapes on a map, import CSV/KML/Shapefile, edit them and export; rebuilt in 2026 on Placemark.
 - **Why for you:** Hand-draw a catchment or beat around a cluster of outlets and export it to use in QGIS or kepler.gl.
@@ -1354,6 +1547,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** hand-drawing a territory or catchment, converting KML to GeoJSON, quick look at a map file
 - **Pairs with:** keplergl/kepler.gl, mbloch/mapshaper, qgis/QGIS
 - **First try:** Open geojson.io, draw a polygon around a neighbourhood, then save it as GeoJSON or KML. (https://geojson.io)
+
+### [maplibre/maplibre-gl-js](https://github.com/maplibre/maplibre-gl-js) · evergreen · install once · status: new
+- **What:** A free library for smooth, modern-looking maps with 3D tilt, custom styles and lots of points.
+- **Why for you:** Better for big point sets, like thousands of outlets, with smooth zooming.
+- **Public why:** Use instead of a basic map when you want a sleek, custom-styled map or need to show thousands of points smoothly.
+- **Jobs:** map locations, make it look good
+- **Use when:** want a stylish custom map, thousands of points on a map, need a free Google Maps alternative
+- **Pairs with:** keplergl/kepler.gl, Leaflet/Leaflet
+- **First try:** Open the MapLibre examples page and try 'Display a map' with a free style. (https://maplibre.org)
 
 ### [mbloch/mapshaper](https://github.com/mbloch/mapshaper) · evergreen · click and use · status: new
 - **What:** A browser tool to open, simplify, merge and convert map boundary files (Shapefile, GeoJSON, CSV), with data kept in your browser.
@@ -1455,6 +1657,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** formbricks/formbricks
 - **First try:** Open rallly.co, create a poll with three time options and share the link with two colleagues. (https://rallly.co)
 
+### [marclou/mailcheap](https://github.com/marclou/mailcheap) · new · click and use · status: new
+- **What:** A newsletter app where you pay per email sent rather than per subscriber, with a web page for every issue, imports from Substack and Mailchimp, and a hosted or self-host option.
+- **Why for you:** Cheap way to email users of a musings app or a Daily Reader-style digest.
+- **Public why:** Lets you send updates to your app's users and grow a mailing list without a monthly per-subscriber bill.
+- **Jobs:** automate routine work, make podcasts and content, make it production-ready
+- **Use when:** want to email my app's users, adding a signup form for updates, moving off a pricey newsletter tool
+- **Pairs with:** sums001/OpenInbox
+- **First try:** Sign up for the hosted version, create a newsletter and copy its signup form link. (https://mailcheap.ai)
+
 ### [tfeldmann/organize](https://github.com/tfeldmann/organize) · evergreen · needs setup · status: new
 - **What:** A file-tidying tool that moves, renames or sorts files by rules you write once, like 'move every PDF in Downloads to Reports'.
 - **Why for you:** Keeps incoming CSVs, decks and DRHP PDFs sorted into project folders without manual dragging.
@@ -1465,6 +1676,16 @@ While building, search it with `python radar.py find <words>`.
 - **First try:** Ask Claude Code to install organize-tool and write one rule moving PDFs from Downloads to a Reports folder, then run a simulation.
 
 ## k. Make content
+
+### [ad-aures/castopod](https://github.com/ad-aures/castopod) · evergreen · needs setup · status: new
+- **What:** A self-hosted podcast hosting platform that publishes your episodes and RSS feed, with listener stats and fediverse comments.
+- **Why for you:** A place to host NotebookLM-made episodes with your own feed and stats.
+- **Public why:** Host your own podcast with a proper RSS feed for Apple and Spotify, plus listener stats, without a paid host. The GitHub repo is a read-only mirror of code.castopod.org.
+- **Jobs:** make podcasts and content, make it production-ready
+- **Use when:** I have episodes to publish, need a podcast RSS feed, leave a paid podcast host
+- **Pairs with:** audacity/audacity, souzatharsis/podcastfy
+- **First try:** Read the install guide on castopod.org and pick a one-click host or Docker. (https://castopod.org)
+- **Notes:** The GitHub repo is a read-only mirror of code.castopod.org.
 
 ### [audacity/audacity](https://github.com/audacity/audacity) · evergreen · install once · status: new
 - **What:** Free audio recorder and editor for cutting, cleaning up noise and levelling voice recordings.
@@ -1483,6 +1704,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** a quick walkthrough video, async updates instead of a meeting, sharing a demo link
 - **Pairs with:** NickeManarin/ScreenToGif, obsproject/obs-studio
 - **First try:** Download the Windows app from cap.so, record a one-minute walkthrough of a deck and copy the link. (https://cap.so)
+
+### [HamSanders/soundbox](https://github.com/HamSanders/soundbox) · new · install once · status: new
+- **What:** Mirli: a free desktop app that makes sound effects, music with lyrics, text-to-speech and voice clones on your own computer, with no account or credits.
+- **Why for you:** Game SFX for last-bencher and voices for frontrow personas, offline.
+- **Public why:** Adds sound to a silent game or app (clicks, ambience, music, voiced lines) for free, without paying per sound.
+- **Jobs:** make games, make podcasts and content, use open AI models
+- **Use when:** my game has no sound, need button and UI sounds, want a voice for my app
+- **Pairs with:** Sunghwan0112/spritecast
+- **First try:** Install it, type a short sound description (e.g. 'wooden desk drawer slam, small room') and export the WAV. (https://mirli.app/)
 
 ### [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) · evergreen · install once · status: new
 - **What:** Type a topic and it writes a script, adds voiceover, stock footage, subtitles and music to make a short vertical video.
@@ -1623,6 +1853,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** digitalmethodsinitiative/4cat, egbertbouman/youtube-comment-downloader
 - **First try:** In Claude Code: /plugin marketplace add mvanhorn/last30days-skill, then /plugin install last30days, then ask for the last 30 days on 'protein snacks India'.
 
+### [punkpeye/awesome-remote-mcp-servers](https://github.com/punkpeye/awesome-remote-mcp-servers) · new · click and use · status: new
+- **What:** A curated list of hosted connectors (remote MCP servers) your AI tool can plug into with just a URL and sign-in, nothing to install.
+- **Why for you:** Find no-install connectors to try in Claude sessions.
+- **Public why:** Lets your AI builder talk to services you already use (docs, databases, payments, analytics) by pasting a link, no setup.
+- **Jobs:** extend Claude
+- **Use when:** want my AI to read my other tools, connect a service without installing, looking for a connector
+- **Pairs with:** punkpeye/awesome-mcp-servers
+- **First try:** Search the list for a service you already use and follow its 'how to connect' step. (https://glama.ai/mcp/connectors)
+
 ### [taylorwilsdon/google_workspace_mcp](https://github.com/taylorwilsdon/google_workspace_mcp) · evergreen · needs setup · status: new
 - **What:** A connector that gives Claude access to Gmail, Drive, Docs, Sheets, Slides, Calendar, Forms and Tasks.
 - **Why for you:** Automate inbox triage, pull survey Forms results into Sheets and draft emails for your newsletter and podcast workflow.
@@ -1634,6 +1873,15 @@ While building, search it with `python radar.py find <words>`.
 
 ## m. Make it production-ready
 
+### [altcha-org/altcha](https://github.com/altcha-org/altcha) · evergreen · install once · status: new
+- **What:** A free, privacy-friendly 'I'm not a robot' check for your forms that blocks spam bots without picture puzzles or tracking.
+- **Why for you:** Stops bot spam on survey or sign-up forms without Google reCAPTCHA.
+- **Public why:** Stops spam sign-ups and junk form entries with a light check: no Google tracking and no annoying picture puzzles.
+- **Jobs:** make it production-ready
+- **Use when:** my sign-up form gets spam, bots fill my contact form, want a captcha without tracking
+- **Pairs with:** better-auth/better-auth
+- **First try:** Try the widget on altcha.org, then ask your AI builder to add it to one form. (https://altcha.org)
+
 ### [arthelokyo/astrowind](https://github.com/arthelokyo/astrowind) · evergreen · install once · status: new
 - **What:** A free website template with landing, pricing, about and blog pages already built, fast and SEO-ready.
 - **Why for you:** Quick launch page for a musing so friends and testers see a real product page.
@@ -1643,6 +1891,24 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** decaporg/decap-cms, PaulleDemon/awesome-landing-pages
 - **First try:** Click the deploy button in the README to get your own copy live on Vercel or Netlify, then change the headline. (https://astrowind.vercel.app)
 
+### [better-auth/better-auth](https://github.com/better-auth/better-auth) · evergreen · install once · status: new
+- **What:** A sign-in library that adds email and password, Google login, magic links and two-step login, keeping users in your own database.
+- **Why for you:** Adds proper logins to any small tool without paying for a sign-in service.
+- **Public why:** Gives your app real accounts (sign up, log in, Google sign-in, password reset) without a paid sign-in service.
+- **Jobs:** make it production-ready
+- **Use when:** friends need their own accounts, add Google sign-in, keep each person's data private
+- **Pairs with:** resend/react-email, supabase/supabase
+- **First try:** Ask your AI builder to add email and Google sign-in following the Better Auth quick start. (https://better-auth.com)
+
+### [binwiederhier/ntfy](https://github.com/binwiederhier/ntfy) · evergreen · click and use · status: new
+- **What:** A simple free service that sends push notifications to your phone or computer with one web request.
+- **Why for you:** Simplest way to get a phone ping when a script, export or digest finishes.
+- **Public why:** The easiest way to get push alerts on your phone from your app (new sign-up, error, finished job) with no account needed.
+- **Jobs:** make it production-ready, automate routine work
+- **Use when:** want a phone alert when something happens, push notifications without building a phone app, alert me when a task finishes
+- **Pairs with:** louislam/uptime-kuma, triggerdotdev/trigger.dev
+- **First try:** Install the ntfy phone app, subscribe to a topic name, then send a test message to it from ntfy.sh. (https://ntfy.sh)
+
 ### [chatwoot/chatwoot](https://github.com/chatwoot/chatwoot) · evergreen · install once · status: new
 - **What:** An open-source customer support inbox with a chat bubble for your site, plus email and WhatsApp messages in one place.
 - **Why for you:** Lets panel members or retailers reach you from inside an app, including over WhatsApp.
@@ -1650,6 +1916,15 @@ While building, search it with `python radar.py find <words>`.
 - **Jobs:** make it production-ready, collect consumer voice
 - **Use when:** users need a way to contact me, I want a chat bubble on my site, support messages are scattered
 - **First try:** Sign up for Chatwoot Cloud, create a website inbox and paste the chat widget snippet into your site. (https://www.chatwoot.com)
+
+### [colyseus/colyseus](https://github.com/colyseus/colyseus) · evergreen · install once · status: new
+- **What:** A multiplayer game server for JavaScript that keeps players in a room in sync, with clients for web, Unity, Godot and more.
+- **Why for you:** Could turn last-bencher into a play-with-friends classroom game.
+- **Public why:** Adds real-time multiplayer rooms to your small game so friends can play together, with matchmaking and shared game state.
+- **Jobs:** make games, build an app faster
+- **Use when:** my game should be multiplayer, friends join the same room, real-time party game
+- **Pairs with:** heroiclabs/nakama
+- **First try:** Run npm create colyseus-app@latest, start it, and open the example room in two browser tabs. (https://docs.colyseus.io/)
 
 ### [coollabsio/coolify](https://github.com/coollabsio/coolify) · evergreen · needs setup · status: new
 - **What:** A self-hosted alternative to Vercel and Heroku: put it on one cheap server and deploy apps, databases and tools from a web dashboard.
@@ -1660,6 +1935,16 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** n8n-io/n8n, supabase/supabase, umami-software/umami
 - **First try:** Rent a small VPS, run the one-line Coolify install command from coolify.io and open the dashboard. (https://coolify.io)
 
+### [cosinekitty/astronomy](https://github.com/cosinekitty/astronomy) · evergreen · install once · status: new
+- **What:** A small, accurate library that calculates where the Sun, Moon and planets are, plus moon phases, sunrise and sunset, and eclipses.
+- **Why for you:** A permissive (MIT) base for sky or moon-phase features in a small game or app.
+- **Public why:** Lets your app show moon phases, sunrise times, planet positions or eclipse dates with a permissive licence and no paid service.
+- **Jobs:** build an app faster
+- **Use when:** showing moon phase or sunrise, a stargazing or sky app, an astrology app that must avoid AGPL
+- **Pairs with:** AstroDraw/AstroChart, g-battaglia/kerykeion
+- **First try:** npm install astronomy-engine and print tonight's moon phase and sunrise for your city.
+- **Notes:** Finished library, last updated Jan 2025; still the permissive (MIT) choice for astronomy maths.
+
 ### [decaporg/decap-cms](https://github.com/decaporg/decap-cms) · evergreen · install once · status: new
 - **What:** A free content editor added to a static website so you can write and edit pages and posts in a browser, no server needed.
 - **Why for you:** Lets you or a teammate update a musing's site or a reading list without touching code.
@@ -1669,6 +1954,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** arthelokyo/astrowind, satnaing/astro-paper
 - **First try:** Deploy the Decap starter template from decapcms.org to Netlify and log in at /admin to edit a page. (https://decapcms.org)
 
+### [diegomura/react-pdf](https://github.com/diegomura/react-pdf) · evergreen · install once · status: new
+- **What:** A library that creates nicely laid-out PDF files (invoices, certificates, reports) from inside your app.
+- **Why for you:** Turns survey or audit results into a downloadable PDF report.
+- **Public why:** Adds a 'Download as PDF' button that produces a clean, designed document like a receipt, certificate or report.
+- **Jobs:** build an app faster, make slides and visuals
+- **Use when:** users want to download a report, need invoices or certificates, print-ready summary of results
+- **Pairs with:** lovell/sharp
+- **First try:** Try the live playground on react-pdf.org and edit the sample document. (https://react-pdf.org)
+
 ### [duplicati/duplicati](https://github.com/duplicati/duplicati) · evergreen · install once · status: new
 - **What:** A free backup app with a simple screen that saves encrypted copies of your files to Google Drive, OneDrive, S3 and more on a schedule.
 - **Why for you:** Scheduled, encrypted backups of project folders and outlet/panel CSVs to OneDrive or Drive, set once and forgotten.
@@ -1676,6 +1970,33 @@ While building, search it with `python radar.py find <words>`.
 - **Jobs:** make it production-ready, automate routine work
 - **Use when:** what if I lose my data, back up my database, nightly backups
 - **First try:** Install Duplicati, add a backup job for one project folder to Google Drive or OneDrive, and run it once. (https://duplicati.com)
+
+### [erkamyaman/safe-anything](https://github.com/erkamyaman/safe-anything) · new · install once · status: new
+- **What:** A one-command security check that finds leaked keys, unsafe code, risky settings and outdated packages in your project, with the line, the reason and the fix for each.
+- **Why for you:** Safety check before pushing any musings repo to public GitHub.
+- **Public why:** Catches the mistakes AI builders often make, like API keys left in the code, before strangers find them.
+- **Jobs:** make it production-ready
+- **Use when:** before making my repo public, before launching, worried about leaked keys
+- **Pairs with:** mikehasa/golive-skill
+- **First try:** Run the check once on your project folder and read the high and critical findings.
+
+### [firefly-iii/firefly-iii](https://github.com/firefly-iii/firefly-iii) · evergreen · needs setup · status: new
+- **What:** A self-hosted personal finance manager for tracking spending, budgets, categories and reports.
+- **Why for you:** Reference for budgets and spend reports if a money-tracking musing comes up.
+- **Public why:** Run it for your own money, or study how budgets, categories, recurring bills and reports should work in a finance app.
+- **Jobs:** build an app faster, analyse data
+- **Use when:** building a budget or expense app, need a reference for money reports
+- **Pairs with:** actualbudget/actual
+- **First try:** Open demo.firefly-iii.org and add a budget and three transactions to see the reports. (https://demo.firefly-iii.org/)
+
+### [fullcalendar/fullcalendar](https://github.com/fullcalendar/fullcalendar) · evergreen · install once · status: new
+- **What:** A full calendar view (month, week, day) with drag-and-drop events for your app.
+- **Why for you:** Calendar view for scheduling visits, posts or episodes.
+- **Public why:** Adds a real calendar screen where users see their events, bookings or habits and drag them around.
+- **Jobs:** build an app faster
+- **Use when:** show items on a calendar, users book or schedule things, drag events to new dates
+- **Pairs with:** triggerdotdev/trigger.dev
+- **First try:** Open the FullCalendar demos and drag an event to a new day in month view. (https://fullcalendar.io)
 
 ### [getsentry/sentry](https://github.com/getsentry/sentry) · evergreen · install once · status: new
 - **What:** Catches errors your users hit, with the exact screen and line, and emails you; use the free hosted plan rather than running it yourself.
@@ -1705,6 +2026,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** harlan-zw/unlighthouse
 - **First try:** Drop your largest image into squoosh.app, choose WebP, and compare the before and after size. (https://squoosh.app)
 
+### [gorse-io/gorse](https://github.com/gorse-io/gorse) · evergreen · needs setup · status: new
+- **What:** A ready recommendation engine: feed it your users, items and likes, and it returns 'you might also like' lists for each person.
+- **Why for you:** Could rank ideas or readings for each user in a hobby app without writing any maths.
+- **Public why:** Gives your app real 'recommended for you' and 'similar items' lists without building a recommender yourself.
+- **Jobs:** build an app faster, make it production-ready
+- **Use when:** my app needs 'you might also like', matching people or items, showing a personal feed
+- **Pairs with:** supabase/supabase
+- **First try:** Open the playground at play.gorse.io and look at how items, users and feedback turn into recommendations. (https://play.gorse.io/)
+
 ### [harlan-zw/unlighthouse](https://github.com/harlan-zw/unlighthouse) · evergreen · install once · status: new
 - **What:** Runs Google's speed, SEO and accessibility check on every page of your site at once and shows the scores in a clean dashboard.
 - **Why for you:** One scan shows which musing pages are slow or invisible to Google before you share them.
@@ -1723,6 +2053,24 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** louislam/uptime-kuma, n8n-io/n8n
 - **First try:** Make a free healthchecks.io account, create a check with a daily schedule, and paste its ping URL at the end of one scheduled job. (https://healthchecks.io)
 
+### [heroiclabs/nakama](https://github.com/heroiclabs/nakama) · evergreen · needs setup · status: new
+- **What:** A ready game backend with player accounts, leaderboards, tournaments, chat, friends and matchmaking.
+- **Why for you:** Leaderboards and accounts for a game like last-bencher without building them.
+- **Public why:** Gives your game the social parts players expect (scores, leaderboards, friends, chat) in one server instead of building each one.
+- **Jobs:** make games, make it production-ready
+- **Use when:** my game needs a leaderboard, player accounts and friends, weekly tournaments
+- **Pairs with:** colyseus/colyseus
+- **First try:** Run Nakama with its docker-compose file and open the developer console in the browser. (https://heroiclabs.com/docs)
+
+### [instantdb/instant](https://github.com/instantdb/instant) · evergreen · install once · status: new
+- **What:** A ready backend where your app's data updates live on every phone and laptop at once, with sign-in and offline support built in.
+- **Why for you:** Lets a quick app prototype share live data across a team without building a server.
+- **Public why:** Turns a single-device hobby app into one friends can use together, with changes showing up instantly for everyone.
+- **Jobs:** build an app faster, make it production-ready
+- **Use when:** friends should see each other's updates live, app data is stuck in one browser, want sync without running a server
+- **Pairs with:** better-auth/better-auth, ueberdosis/tiptap
+- **First try:** Create a free app on instantdb.com and copy the app ID into your project. (https://www.instantdb.com)
+
 ### [JonasHiltl/openchangelog](https://github.com/JonasHiltl/openchangelog) · evergreen · needs setup · status: new
 - **What:** Turns a folder of simple Markdown notes into a tidy 'What's new' changelog page for your app.
 - **Why for you:** Shows friends what changed in each musing release without writing a blog.
@@ -1731,6 +2079,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** users ask what's new, I ship updates often, I want my app to look maintained
 - **Pairs with:** getfider/fider
 - **First try:** Look at the demo on openchangelog.com, then write your first release note as a Markdown file in a changelog folder. (https://openchangelog.com)
+
+### [kozakdenys/qr-code-styling](https://github.com/kozakdenys/qr-code-styling) · evergreen · install once · status: new
+- **What:** A library that makes good-looking QR codes with your logo, colours and rounded dots, downloadable as images.
+- **Why for you:** Branded QR codes for sampling cards, events or a podcast page.
+- **Public why:** Lets your app create branded QR codes (with logo and colours) for sharing a page, invite or ticket.
+- **Jobs:** build an app faster, make it look good
+- **Use when:** share my app with a QR code, make tickets or invites, want a QR with my logo
+- **Pairs with:** dubinc/dub.link
+- **First try:** Design a QR code with your logo on qr-code-styling.com and download it. (https://qr-code-styling.com)
 
 ### [logto-io/logto](https://github.com/logto-io/logto) · evergreen · install once · status: new
 - **What:** A sign-in service with ready-made login pages, Google/email log-in and a dashboard to manage users, hosted free or self-hosted.
@@ -1750,6 +2107,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** healthchecks/healthchecks, upptime/upptime
 - **First try:** Open the live demo, add your site's URL as an HTTP monitor, and watch the green heartbeat bars fill in. (https://demo.kuma.pet/start-demo)
 
+### [lovell/sharp](https://github.com/lovell/sharp) · evergreen · install once · status: new
+- **What:** A fast image tool that resizes, compresses and converts uploaded photos (for example to small WebP files) inside your app.
+- **Why for you:** Shrinks shelf or audit photos before storing them.
+- **Public why:** Makes user-uploaded photos load fast by resizing and compressing them automatically, saving storage and bandwidth.
+- **Jobs:** make it production-ready
+- **Use when:** uploaded photos are huge, pages load slowly because of images, need thumbnails
+- **Pairs with:** diegomura/react-pdf, transloadit/uppy
+- **First try:** Ask your AI builder to add sharp and resize one test image to an 800px-wide WebP. (https://sharp.pixelplumbing.com)
+
 ### [mdn/mdn-http-observatory](https://github.com/mdn/mdn-http-observatory) · evergreen · click and use · status: new
 - **What:** Mozilla's free website check that grades your site's security settings from A to F and says what to fix.
 - **Why for you:** Paste a musing's Vercel URL and get a grade plus a to-do list in under a minute.
@@ -1758,6 +2124,24 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** quick security check, my hosting asks about security headers, I want an A grade
 - **Pairs with:** zaproxy/zaproxy
 - **First try:** Open the MDN Observatory page, enter your site URL, and read the failed tests. (https://developer.mozilla.org/en-US/observatory/)
+
+### [mealie-recipes/mealie](https://github.com/mealie-recipes/mealie) · evergreen · needs setup · status: new
+- **What:** A self-hosted recipe manager with meal planning and shopping lists, which can import a recipe just from its web link.
+- **Why for you:** A full reference for any food or meal-planning musing, and a ready app to run for yourself.
+- **Public why:** Run it as your recipe and meal-plan app, or study it for how recipe import, weekly plans and shopping lists should work.
+- **Jobs:** build an app faster
+- **Use when:** building a recipe or meal-plan app, want a shopping list from recipes
+- **Pairs with:** hhursev/recipe-scrapers, openfoodfacts/openfoodfacts-server
+- **First try:** Open demo.mealie.io, import a recipe from a URL and add it to a weekly meal plan. (https://demo.mealie.io/)
+
+### [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) · evergreen · needs setup · status: new
+- **What:** A fast search engine that gives your app a search box with typo-tolerant, instant results.
+- **Why for you:** Good for searching big outlet or product lists by name, even with misspellings.
+- **Public why:** Gives your app a proper search bar that forgives typos and shows results as you type, once your data grows large.
+- **Jobs:** build an app faster, make it production-ready
+- **Use when:** search finds nothing when users misspell, thousands of items to search, want search-as-you-type
+- **Pairs with:** oramasearch/orama
+- **First try:** Start the free cloud trial (or one Docker command), add a sample JSON file and search it in the built-in preview. (https://www.meilisearch.com)
 
 ### [microsoft/accessibility-insights-web](https://github.com/microsoft/accessibility-insights-web) · evergreen · click and use · status: new
 - **What:** A free Chrome/Edge extension that highlights accessibility problems on any page, like missing labels or low-contrast text.
@@ -1768,6 +2152,16 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** harlan-zw/unlighthouse
 - **First try:** Install it from the Chrome Web Store, open your site, and run FastPass to get a list of issues. (https://accessibilityinsights.io)
 
+### [mikehasa/golive-skill](https://github.com/mikehasa/golive-skill) · new · install once · status: new
+- **What:** An add-on for AI builders that takes a finished app live on your own accounts: hosting, database, sign-in, domain, email and test payments, asking before every change.
+- **Why for you:** Path from a local musings build to a live Vercel app with a domain.
+- **Public why:** Covers the scary part between 'it works on my laptop' and 'real people can use it', step by step, with your approval at each write. Early alpha.
+- **Jobs:** make it production-ready, extend Claude
+- **Use when:** app works locally, want it online, adding a domain and email, setting up payments in test mode
+- **Pairs with:** erkamyaman/safe-anything, supabase/supabase
+- **First try:** Install the skill and ask it only to plan (not apply) what your app needs to go live; read the plan. (https://trytofu.ai/)
+- **Notes:** Early alpha; it asks before each change to your accounts.
+
 ### [nisrulz/app-privacy-policy-generator](https://github.com/nisrulz/app-privacy-policy-generator) · evergreen · click and use · status: new
 - **What:** A free web wizard that writes a privacy policy and terms for your app based on the data you tick.
 - **Why for you:** Fast privacy and terms pages for any musing that collects emails or logins.
@@ -1776,6 +2170,43 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** the app store wants a privacy policy, Google sign-in asks for a policy URL, I collect emails
 - **Pairs with:** orestbida/cookieconsent
 - **First try:** Open the site, fill in your app name and tick what data you collect, then download the Markdown. (https://app-privacy-policy-generator.nisrulz.com/)
+
+### [novuhq/novu](https://github.com/novuhq/novu) · evergreen · needs setup · status: new
+- **What:** A notification service that sends in-app alerts, emails, SMS and push messages from one place, with a ready bell-icon inbox you drop into your app.
+- **Why for you:** One place to send reminders and alerts from any small app by email or in-app.
+- **Public why:** Adds a proper notification bell plus email and push reminders to your app without wiring each channel yourself.
+- **Jobs:** make it production-ready
+- **Use when:** users should get reminders, want a notification bell in my app, send email and in-app alerts together
+- **Pairs with:** binwiederhier/ntfy, resend/react-email, triggerdotdev/trigger.dev
+- **First try:** Create a free Novu cloud account and send a test in-app notification from the dashboard. (https://novu.co)
+
+### [open-meteo/open-meteo](https://github.com/open-meteo/open-meteo) · evergreen · click and use · status: new
+- **What:** A free weather service with forecasts, past weather and air quality for any latitude and longitude, with no API key needed.
+- **Why for you:** Weather by lat-long to join with outlet or visit data.
+- **Public why:** Adds weather forecasts or history to your app with no sign-up or key. Free for non-commercial use; commercial use needs a paid plan.
+- **Jobs:** build an app faster, find data
+- **Use when:** my app shows weather, weather for a location, past weather for my data
+- **Pairs with:** keplergl/kepler.gl
+- **First try:** Open the docs at open-meteo.com, pick your city and copy the sample forecast URL. (https://open-meteo.com)
+- **Notes:** The free API is for non-commercial use; data is CC BY 4.0.
+
+### [open-spaced-repetition/ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) · evergreen · install once · status: new
+- **What:** A small library that schedules flashcard reviews with FSRS, the modern spaced-repetition method used by Anki.
+- **Why for you:** Spaced repetition for a learning or quiz musing in one install.
+- **Public why:** Gives your learning or quiz app smart review timing, so users see each card right before they would forget it.
+- **Jobs:** build an app faster
+- **Use when:** building a flashcard app, users should review at the right time, language or exam practice app
+- **Pairs with:** ankitects/anki, mawoka-myblock/ClassQuiz
+- **First try:** npm install ts-fsrs and schedule a sample card through four ratings.
+
+### [oramasearch/orama](https://github.com/oramasearch/orama) · evergreen · install once · status: new
+- **What:** A small search library that runs right inside the web page, so you get full search with no server to run.
+- **Why for you:** Quick search over a few thousand rows (products, notes, outlets) inside a static page.
+- **Public why:** The easiest way to add good search to a small app or static site: no server, no account, just added to the project.
+- **Jobs:** build an app faster
+- **Use when:** small app needs a search box, site is static with no backend, want search without paying for a service
+- **Pairs with:** meilisearch/meilisearch
+- **First try:** Ask your AI builder to add Orama and index the app's existing list of items. (https://orama.com)
 
 ### [orestbida/cookieconsent](https://github.com/orestbida/cookieconsent) · evergreen · install once · status: new
 - **What:** A light, good-looking cookie banner that lets visitors accept or refuse tracking, and actually blocks scripts until they agree.
@@ -1850,6 +2281,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** decaporg/decap-cms
 - **First try:** Open the demo, then use the template button on GitHub to copy it and deploy it free on Vercel or Netlify. (https://astro-paper.pages.dev)
 
+### [seanmorley15/AdventureLog](https://github.com/seanmorley15/AdventureLog) · evergreen · needs setup · status: new
+- **What:** A self-hosted travel app for planning trips day by day, logging places visited and seeing them on a world map.
+- **Why for you:** A reference for map-plus-itinerary screens in any travel musing.
+- **Public why:** Run it for your trips, or study how a good trip planner handles itineraries, flights, lodging, checklists and shared maps.
+- **Jobs:** build an app faster, map locations
+- **Use when:** building a trip planner, show visited places on a map, plan a multi-day itinerary
+- **Pairs with:** umap-project/umap
+- **First try:** Open demo.adventurelog.app and build a three-day trip with places on the map. (https://demo.adventurelog.app)
+
 ### [sethcottle/littlelink](https://github.com/sethcottle/littlelink) · evergreen · click and use · status: new
 - **What:** A free, self-hosted link-in-bio page like Linktree, with 100+ ready brand buttons.
 - **Why for you:** One page linking all musings, the blog, Substack and podcasts, hosted free on Vercel.
@@ -1858,6 +2298,25 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** I want a link in my bio, one page for all my projects, Linktree without paying
 - **Pairs with:** dubinc/dub.link
 - **First try:** Fork the repo, edit index.html with your links, and deploy it on Vercel or GitHub Pages. (https://littlelink.io)
+
+### [sherotree/free-backlink-sources](https://github.com/sherotree/free-backlink-sources) · new · click and use · status: new
+- **What:** A ranked list of 284 free or freemium places to submit a new product (launch sites, tool directories, communities), with traffic, domain rating and submit links.
+- **Why for you:** Launch checklist for a finished musings app.
+- **Public why:** Once your app is live, this tells you where to list it so people can find it, starting with the places worth the effort.
+- **Jobs:** make it production-ready, build an app faster
+- **Use when:** app is live, nobody knows, planning a launch day, want my app found on Google
+- **Pairs with:** boringmarketer/boring-marketing-skills
+- **First try:** Open the live directory, filter to free, and prepare a tagline, short description, logo and screenshots for the top five. (https://www.uwarp.design/launch)
+
+### [sums001/OpenInbox](https://github.com/sums001/OpenInbox) · new · needs setup · status: new
+- **What:** Free business email (you@yourapp.com) with unlimited mailboxes and aliases, deployed with one click into your own free Cloudflare account. Still in beta.
+- **Why for you:** A hello@ address for each musings project without paying per inbox.
+- **Public why:** Your app gets a professional support or hello address on its own domain for free, which makes it look trustworthy.
+- **Jobs:** make it production-ready
+- **Use when:** need a support email for my app, have a domain, no email, multiple projects need addresses
+- **Pairs with:** marclou/mailcheap
+- **First try:** Try the one-click Deploy to Cloudflare on a spare domain and create one hello@ mailbox.
+- **Notes:** Beta; try it on a spare domain first.
 
 ### [supabase/supabase](https://github.com/supabase/supabase) · evergreen · install once · status: new
 - **What:** A ready backend with a database, user sign-in, file storage and an admin dashboard, free to start in the browser.
@@ -1885,6 +2344,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** supabase/supabase
 - **First try:** Open the live examples on uppy.io and try the Dashboard uploader with a photo from your phone. (https://uppy.io)
 
+### [triggerdotdev/trigger.dev](https://github.com/triggerdotdev/trigger.dev) · evergreen · needs setup · status: new
+- **What:** A service for running tasks in the background or on a schedule, like morning emails or slow AI jobs, with retries and a dashboard.
+- **Why for you:** Runs a daily digest or scheduled data pull without keeping a computer on.
+- **Public why:** Lets your app do things on a timer or in the background (daily reminders, weekly summaries, slow AI jobs) without timing out.
+- **Jobs:** make it production-ready, automate routine work
+- **Use when:** send a reminder every morning, a slow task keeps timing out, run something every week
+- **Pairs with:** binwiederhier/ntfy, novuhq/novu
+- **First try:** Sign up for Trigger.dev cloud and run the hello-world task from its quick start. (https://trigger.dev)
+
 ### [tw93/Pake](https://github.com/tw93/Pake) · evergreen · install once · status: new
 - **What:** Turns any website into a small desktop app for Mac, Windows or Linux with one command.
 - **Why for you:** Packages a dashboard or internal tool as a desktop app for colleagues who prefer an icon.
@@ -1894,6 +2362,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** pwa-builder/PWABuilder
 - **First try:** Download one of the ready-made apps from the Releases page to see the result, then package your own URL. (https://github.com/tw93/Pake/releases)
 
+### [ueberdosis/tiptap](https://github.com/ueberdosis/tiptap) · evergreen · install once · status: new
+- **What:** A rich-text editor you add to your app so users can write with bold, lists, headings, links and images, like a mini Notion.
+- **Why for you:** A proper writing box for a notes, journal or script-drafting app.
+- **Public why:** Replaces a plain text box with a proper writing editor (formatting, lists, images) that feels professional.
+- **Jobs:** build an app faster, make it look good
+- **Use when:** users write notes or posts, plain text box feels basic, want Notion-like editing
+- **Pairs with:** instantdb/instant, yjs/yjs
+- **First try:** Try the editor on tiptap.dev, then ask your AI builder to swap one text box for it. (https://tiptap.dev)
+
 ### [upptime/upptime](https://github.com/upptime/upptime) · evergreen · install once · status: new
 - **What:** A free uptime checker and public status page that runs entirely on GitHub, with no server to rent.
 - **Why for you:** Your musings already live on GitHub and Vercel, so this adds a status page for them at zero cost and no box to maintain.
@@ -1902,6 +2379,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** I want a free status page, I don't want to run a server, people ask if my app is down
 - **Pairs with:** louislam/uptime-kuma
 - **First try:** Click 'Use this template' on the repo, put your site URL in .upptimerc.yml, and let the first check run. (https://upptime.js.org)
+
+### [usememos/memos](https://github.com/usememos/memos) · evergreen · install once · status: new
+- **What:** A lightweight self-hosted notes and journal app that keeps short entries on a personal timeline, private or shared.
+- **Why for you:** A quick self-hosted journal, and a reference for timeline-style entry apps.
+- **Public why:** A ready journal or quick-notes app you can run, or a reference for timeline entries, tags and sharing in your own journal app.
+- **Jobs:** build an app faster
+- **Use when:** building a journal app, quick daily notes, private timeline of thoughts
+- **Pairs with:** iSoron/uhabits
+- **First try:** Open demo.usememos.com and write three tagged entries. (https://demo.usememos.com)
 
 ### [useplunk/plunk](https://github.com/useplunk/plunk) · evergreen · install once · status: new
 - **What:** An open-source email service that sends app emails (sign-up, receipts) plus newsletters and simple email automations, hosted cheaply or self-hosted.
@@ -1929,6 +2415,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** users keep asking the same questions, I need a help page, I want docs for my tool
 - **First try:** Have your AI builder create a Starlight site, write a 'Getting started' page in Markdown, and deploy it to Vercel. (https://starlight.astro.build)
 
+### [yjs/yjs](https://github.com/yjs/yjs) · evergreen · install once · status: new
+- **What:** A library that lets several people edit the same text, board or list at the same time without overwriting each other.
+- **Why for you:** Useful if a shared notes or planning tool ever needs Google-Docs-style co-editing.
+- **Public why:** Adds real-time co-editing, like Google Docs, to a notes, whiteboard or planner app.
+- **Jobs:** build an app faster
+- **Use when:** two people edit the same document, want live cursors and co-editing, changes keep overwriting each other
+- **Pairs with:** instantdb/instant, ueberdosis/tiptap
+- **First try:** Open the demos on yjs.dev and try the shared text editor in two browser tabs. (https://yjs.dev)
+
 ### [YUZU-Hub/appscreen](https://github.com/YUZU-Hub/appscreen) · evergreen · click and use · status: new
 - **What:** A free browser tool to make App Store and Play Store screenshots with backgrounds, captions and 3D phone frames.
 - **Why for you:** Quick store-ready visuals for a musing game like last-bencher, in the same craft as your decks.
@@ -1949,6 +2444,24 @@ While building, search it with `python radar.py find <words>`.
 
 ## n. Open models and AI parts
 
+### [chroma-core/chroma](https://github.com/chroma-core/chroma) · evergreen · install once · status: new
+- **What:** An easy database for AI search: store text as meaning-vectors and find the closest matches.
+- **Why for you:** Search across notes or survey verbatims by meaning, not exact words.
+- **Public why:** The simplest way to add 'search by meaning' or 'find similar items' to an app; runs locally or on a hosted free credit.
+- **Jobs:** build an app faster, use open AI models
+- **Use when:** I want search that understands what people mean, my chatbot should answer from my own documents, show similar items
+- **Pairs with:** hf:sentence-transformers/all-MiniLM-L6-v2, vercel/ai
+- **First try:** Have your AI builder load 50 of your notes into a local Chroma collection and run one search. (https://www.trychroma.com)
+
+### [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) · evergreen · install once · status: new
+- **What:** Google's ready AI parts that detect faces, hands, body pose and objects live from a camera, in the browser or on a phone.
+- **Why for you:** Hand or face gestures as game controls.
+- **Public why:** Adds camera tricks to an app (hand gestures, face filters, pose for fitness counts) that run on the user's device for free.
+- **Jobs:** make games, use open AI models
+- **Use when:** control my game with hand gestures, count exercise reps from the camera, add face filters
+- **Pairs with:** huggingface/transformers.js
+- **First try:** Open the web demos, try hand tracking, then ask your AI builder to add it to one page. (https://google-ai-edge.github.io/mediapipe-samples-web/#/home)
+
 ### [gradio-app/gradio](https://github.com/gradio-app/gradio) · evergreen · install once · status: new
 - **What:** Builds a simple web page for any AI model or script in a few lines, and can share it with a public link.
 - **Why for you:** Fast way to give colleagues a click-to-try page for a model or analysis without building a full app.
@@ -1957,6 +2470,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** show my AI idea to friends, quick demo page for a model, put my tool on a free Space
 - **Pairs with:** hf:openai/whisper-large-v3-turbo, hf:ZhengPeng7/BiRefNet
 - **First try:** Ask your AI builder for a Gradio page that wraps one model, run it, and open the share link. (https://www.gradio.app)
+
+### [hf:ACE-Music/Ace-Step-v1.5](https://huggingface.co/spaces/ACE-Music/Ace-Step-v1.5) · evergreen · click and use · status: new
+- **What:** A free online demo of an open music generator that makes full songs or instrumentals from a text description.
+- **Why for you:** Background music for a game or a podcast intro.
+- **Public why:** Make background music, jingles or game soundtracks for your project from a description, with an MIT-licensed model.
+- **Jobs:** make games, make podcasts and content
+- **Use when:** my game needs background music, a jingle for my app or podcast, sound loops for a video
+- **Pairs with:** audacity/audacity
+- **First try:** Open the Space, describe a 30-second calm instrumental, and download it.
 
 ### [hf:ai4bharat/indic-conformer-600m-multilingual](https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual) · evergreen · needs setup · status: new
 - **What:** A speech-to-text model built for 22 Indian languages, from the AI4Bharat lab at IIT Madras.
@@ -2014,6 +2536,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** egbertbouman/youtube-comment-downloader, hyp1231/AmazonReviews2023
 - **First try:** Paste three reviews into the model page's test box and check the labels it gives.
 
+### [hf:facebook/bart-large-cnn](https://huggingface.co/facebook/bart-large-cnn) · evergreen · install once · status: new
+- **What:** A well-known model that shortens long articles or notes into a short summary.
+- **Why for you:** Shorten long notes or articles into digest-sized blurbs.
+- **Public why:** A free, offline way to give an app 'summarise this' for articles, reviews or notes without paying for an AI service.
+- **Jobs:** use open AI models, make podcasts and content
+- **Use when:** summarise long articles in my app, short previews for saved links, TL;DR for user notes
+- **Pairs with:** hf:sentence-transformers/all-MiniLM-L6-v2
+- **First try:** Ask your AI builder to summarise one long article with it and compare to the original.
+
 ### [hf:facebook/bart-large-mnli](https://huggingface.co/facebook/bart-large-mnli) · evergreen · install once · status: new
 - **What:** A model that sorts text into any categories you name, with no training needed.
 - **Why for you:** Tags open-ended survey answers or reviews into your own themes like price, smell or packaging.
@@ -2022,6 +2553,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** sort feedback into my own categories, auto-tag notes or tickets
 - **Pairs with:** hf:cardiffnlp/twitter-roberta-base-sentiment-latest
 - **First try:** In the model page's test box, paste one review with the labels price, quality, delivery and see the scores.
+
+### [hf:Falconsai/nsfw_image_detection](https://huggingface.co/Falconsai/nsfw_image_detection) · evergreen · install once · status: new
+- **What:** A small model that flags adult images so they can be blocked before showing in an app.
+- **Why for you:** Safety check for any app where people upload photos.
+- **Public why:** A simple safety filter for apps where users upload pictures, such as profiles, galleries or photo contests.
+- **Jobs:** use open AI models, make it production-ready
+- **Use when:** users can upload photos, I need to keep my app family-friendly, moderate profile pictures
+- **Pairs with:** hf:Qwen/Qwen3Guard-Gen-0.6B, transloadit/uppy
+- **First try:** Ask your AI builder to check five test images and print safe or unsafe for each.
 
 ### [hf:finegrain/finegrain-image-enhancer](https://huggingface.co/spaces/finegrain/finegrain-image-enhancer) · evergreen · click and use · status: new
 - **What:** A free web page that upscales and sharpens small or blurry images.
@@ -2041,6 +2581,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** hf:Qwen/Qwen3.5-4B, ollama/ollama
 - **First try:** Download Gemma 4 E4B in a local model app and ask it to describe a photo from your phone.
 
+### [hf:google/siglip2-base-patch16-224](https://huggingface.co/google/siglip2-base-patch16-224) · evergreen · install once · status: new
+- **What:** Sorts images into any labels you type (like 'shoe', 'bottle', 'receipt') without training a model.
+- **Why for you:** Auto-tag product or shelf photos by category.
+- **Public why:** Lets an app auto-tag or sort photos into your own categories right away, and search photos with words.
+- **Jobs:** use open AI models, run field audits
+- **Use when:** auto-tag uploaded photos, sort pictures into my own categories, search images by typing words
+- **Pairs with:** hf:vikhyatk/moondream2, qdrant/qdrant
+- **First try:** Ask your AI builder to score three photos against five labels you write.
+
 ### [hf:hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) · evergreen · click and use · status: new
 - **What:** A tiny text-to-speech model with natural voices that runs even on a laptop without a graphics card.
 - **Why for you:** Free narration for NotebookLM-style podcast scripts and voiceovers for game characters in last-bencher.
@@ -2049,6 +2598,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** my app should read text aloud, add voiceover to a game or video, make a podcast from a script
 - **Pairs with:** remsky/Kokoro-FastAPI, souzatharsis/podcastfy
 - **First try:** Open the Kokoro-TTS Space, paste a paragraph, try three voices and download the audio. (https://huggingface.co/spaces/hexgrad/Kokoro-TTS)
+
+### [hf:HuggingFaceTB/SmolVLM-256M-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct) · evergreen · install once · status: new
+- **What:** A tiny image-and-text model that can describe pictures and read simple documents, small enough for a browser or phone.
+- **Why for you:** Image descriptions on weak hardware or offline.
+- **Public why:** The smallest useful model for describing images or reading simple pages, so photo features work offline or in the browser.
+- **Jobs:** use open AI models
+- **Use when:** image captions that work offline, describe photos on a phone or cheap laptop, read a simple document photo
+- **Pairs with:** hf:vikhyatk/moondream2, huggingface/transformers.js
+- **First try:** Ask your AI builder to caption one image with it and time how long it takes.
 
 ### [hf:microsoft/Florence-2-large](https://huggingface.co/microsoft/Florence-2-large) · evergreen · needs setup · status: new
 - **What:** A small Microsoft vision model that captions photos, finds and boxes objects, and reads text in images.
@@ -2059,6 +2617,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** hf:ZhengPeng7/BiRefNet, HumanSignal/label-studio
 - **First try:** Ask your AI builder to run Florence-2 on one photo with the caption and object-detection tasks.
 
+### [hf:microsoft/Phi-4-mini-instruct](https://huggingface.co/microsoft/Phi-4-mini-instruct) · evergreen · install once · status: new
+- **What:** A small open language model that runs on a laptop and is good at following instructions and giving neat JSON answers.
+- **Why for you:** Turn messy text into clean structured fields offline.
+- **Public why:** A free local model for turning messy text into tidy fields (names, dates, amounts) your app can save, with no API bill.
+- **Jobs:** use open AI models, analyse data
+- **Use when:** pull fields out of messy text, my app needs AI but no paid API, fill a form from a pasted message
+- **Pairs with:** ollama/ollama, vercel/ai
+- **First try:** Run it through a local model app and ask for JSON from one messy paragraph.
+
 ### [hf:openai/whisper-large-v3-turbo](https://huggingface.co/openai/whisper-large-v3-turbo) · evergreen · install once · status: new
 - **What:** A fast, accurate speech-to-text model that turns recordings in about 100 languages into text.
 - **Why for you:** Transcribes consumer interviews, store-visit voice notes and podcast drafts before you code or summarise them.
@@ -2067,6 +2634,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** add voice notes to my app, transcribe interviews or calls, make captions from audio
 - **Pairs with:** chidiwilliams/buzz, Zackriya-Solutions/meetily
 - **First try:** Open the openai/whisper Space, upload a 1-minute voice note and check the transcript quality. (https://huggingface.co/spaces/openai/whisper)
+
+### [hf:papluca/xlm-roberta-base-language-detection](https://huggingface.co/papluca/xlm-roberta-base-language-detection) · evergreen · install once · status: new
+- **What:** A model that tells which of 20 languages a piece of text is written in.
+- **Why for you:** Sort mixed-language comments before analysis.
+- **Public why:** Lets an app spot the language of a message so it can route, translate or filter it, useful for multilingual users.
+- **Jobs:** use open AI models, collect consumer voice
+- **Use when:** users write in different languages, sort feedback by language, send text to the right translator
+- **Pairs with:** hf:ai4bharat/indictrans2-en-indic-1B
+- **First try:** Ask your AI builder to label ten sample sentences in different languages.
 
 ### [hf:Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) · evergreen · install once · status: new
 - **What:** A small open AI model from Alibaba that chats, writes and reads images, small enough to run on a good laptop.
@@ -2077,6 +2653,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** janhq/jan, ollama/ollama
 - **First try:** Install a local model app, download Qwen3.5 4B, and ask it to summarise one page of your notes.
 
+### [hf:Qwen/Qwen3Guard-Gen-0.6B](https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B) · evergreen · install once · status: new
+- **What:** A small safety model that checks text, from users or from an AI, and labels it safe, unsafe or borderline.
+- **Why for you:** Keep a public persona chat or comment box clean.
+- **Public why:** Lets an app with user posts or an AI chat block harmful or abusive text, in many languages, with a model small enough for a laptop.
+- **Jobs:** use open AI models, make it production-ready
+- **Use when:** people can post comments in my app, my AI chat must not say harmful things, I need basic content moderation
+- **Pairs with:** hf:Falconsai/nsfw_image_detection, vercel/ai
+- **First try:** Ask your AI builder to run 10 sample messages through it and show the safety label for each.
+
 ### [hf:ResembleAI/chatterbox](https://huggingface.co/ResembleAI/chatterbox) · evergreen · click and use · status: new
 - **What:** An open text-to-speech model that can copy a voice from a short sample and lets you dial emotion up or down.
 - **Why for you:** Gives frontrow comedy personas distinct, expressive voices instead of one flat narrator.
@@ -2086,6 +2671,24 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** hf:hexgrad/Kokoro-82M
 - **First try:** Open the Chatterbox Space, record 10 seconds of your voice, and have it read a line in that voice. (https://huggingface.co/spaces/ResembleAI/Chatterbox)
 
+### [hf:sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) · evergreen · install once · status: new
+- **What:** A small, fast model that turns sentences into numbers so you can find texts that mean the same thing.
+- **Why for you:** Group similar consumer comments or match product names across lists.
+- **Public why:** The most-used small model for 'find similar', duplicate spotting and matching; runs on a laptop or even in the browser.
+- **Jobs:** use open AI models, analyse data
+- **Use when:** find duplicate or similar entries, match items between two lists, power search by meaning
+- **Pairs with:** chroma-core/chroma, huggingface/transformers.js, qdrant/qdrant
+- **First try:** Ask your AI builder to embed 20 sample sentences and print the 3 closest matches for one of them.
+
+### [hf:Tongyi-MAI/Z-Image-Turbo](https://huggingface.co/spaces/Tongyi-MAI/Z-Image-Turbo) · evergreen · click and use · status: new
+- **What:** A free online demo of a fast, open image generator that makes realistic pictures and handles text in images well.
+- **Why for you:** Quick art and icons for games and decks.
+- **Public why:** Make images for your app (backgrounds, illustrations, placeholder product shots) for free, with a licence that allows commercial use.
+- **Jobs:** make it look good, make games, make slides and visuals
+- **Use when:** I need images for my app, make a hero picture for my landing page, game art placeholders
+- **Pairs with:** hf:ZhengPeng7/BiRefNet, upscayl/upscayl
+- **First try:** Open the Space, type a description of one app image, and download the best result.
+
 ### [hf:TTS-AGI/TTS-Arena-V2](https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2) · evergreen · click and use · status: new
 - **What:** A free web page where you hear two voice models read the same text, vote for the better one, and see a ranking.
 - **Why for you:** Quick way to pick the right voice model for podcast scripts before wiring one in.
@@ -2094,6 +2697,15 @@ While building, search it with `python radar.py find <words>`.
 - **Use when:** choosing a voice for my app, which text-to-speech sounds best
 - **Pairs with:** hf:hexgrad/Kokoro-82M, hf:ResembleAI/chatterbox
 - **First try:** Open the Space, do five blind votes, then check the leaderboard tab for open models near the top.
+
+### [hf:vikhyatk/moondream2](https://huggingface.co/vikhyatk/moondream2) · evergreen · install once · status: new
+- **What:** A small vision model that describes images, answers questions about them and finds objects, and runs on a laptop.
+- **Why for you:** Describe shelf or store photos, or caption game art.
+- **Public why:** Adds 'what's in this photo?' to an app (captions, questions, counting things) with a model small enough for an ordinary laptop.
+- **Jobs:** use open AI models, run field audits
+- **Use when:** auto-caption uploaded images, ask questions about a photo, count items in a picture
+- **Pairs with:** hf:microsoft/Florence-2-large, ollama/ollama
+- **First try:** Ask your AI builder to run it on one photo and ask 'what is in this image?'.
 
 ### [hf:ZhengPeng7/BiRefNet](https://huggingface.co/ZhengPeng7/BiRefNet) · evergreen · click and use · status: new
 - **What:** A high-quality background-removal model that cuts people or products cleanly out of photos.
@@ -2113,6 +2725,34 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** hf:BAAI/bge-m3, hf:openai/whisper-large-v3-turbo
 - **First try:** Open one of the online demos linked in the README to see a model running in your browser. (https://huggingface.co/docs/transformers.js)
 
+### [imgly/background-removal-js](https://github.com/imgly/background-removal-js) · evergreen · install once · status: new
+- **What:** Removes the background from photos right in the browser, no server needed.
+- **Why for you:** Clean product shots or avatars for a game or deck.
+- **Public why:** Gives an app one-click cut-out photos (product shots, avatars, stickers) on the user's device. Note: AGPL licence, so free for open-source apps; closed apps need a paid licence.
+- **Jobs:** make it look good, build an app faster
+- **Use when:** users upload product or profile photos, make stickers or cut-outs, I want backgrounds removed for free
+- **Pairs with:** hf:ZhengPeng7/BiRefNet
+- **First try:** Try the interactive demo with one photo, then check whether the AGPL licence suits your app. (https://img.ly/showcases/cesdk/web/background-removal/web)
+- **Notes:** AGPL-3.0: a public app using it may need to share its code.
+
+### [moonshine-ai/moonshine](https://github.com/moonshine-ai/moonshine) · evergreen · install once · status: new
+- **What:** Fast speech-to-text and text-to-speech models that run on the device, including in the browser, with no account or keys.
+- **Why for you:** Live voice input for an app, private and free.
+- **Public why:** Lets an app take live voice input or read text aloud on the user's device, quickly and privately, without paid APIs.
+- **Jobs:** use open AI models, make podcasts and content
+- **Use when:** users should talk instead of type, live captions in my app, I want voice features with no API bill
+- **Pairs with:** hf:hexgrad/Kokoro-82M, hf:openai/whisper-large-v3-turbo
+- **First try:** Ask your AI builder to install it and transcribe 30 seconds from your microphone. (https://moonshine.ai)
+
+### [naptha/tesseract.js](https://github.com/naptha/tesseract.js) · evergreen · install once · status: new
+- **What:** Reads text from photos and scans right inside the web browser, in over 100 languages.
+- **Why for you:** Read printed text off receipts, bills or shelf photos without a server.
+- **Public why:** Lets an app read text from a receipt, label or scanned page on the user's device, with no server or paid API.
+- **Jobs:** build an app faster, use open AI models
+- **Use when:** scan receipts in my expense app, pull text out of a photo, read labels without sending images anywhere
+- **Pairs with:** transloadit/uppy
+- **First try:** Try the demo site with a receipt photo, then ask your AI builder to add the same to your app. (https://tesseract.projectnaptha.com)
+
 ### [ollama/ollama](https://github.com/ollama/ollama) · evergreen · install once · status: new
 - **What:** A simple app that downloads and runs open AI models on your own computer, one command per model.
 - **Why for you:** Run Qwen or Gemma locally to tag private consumer data and test prompts without API bills.
@@ -2131,6 +2771,15 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** hiroi-sora/Umi-OCR, opendatalab/MinerU
 - **First try:** Install it with one pip command and run it on a photo of a receipt; check the text it returns. (https://aistudio.baidu.com/paddleocr)
 
+### [qdrant/qdrant](https://github.com/qdrant/qdrant) · evergreen · needs setup · status: new
+- **What:** A fast vector database with a free cloud tier, built for search by meaning and 'recommend items like this'.
+- **Why for you:** Recommend similar products or outlets from liked and disliked examples.
+- **Public why:** Good when your app needs recommendations ('more like this, less like that') or search by meaning that keeps working as data grows.
+- **Jobs:** build an app faster, use open AI models
+- **Use when:** I want 'you may also like' suggestions, search by meaning over thousands of items, I need a hosted free tier
+- **Pairs with:** chroma-core/chroma, hf:sentence-transformers/all-MiniLM-L6-v2
+- **First try:** Create a free Qdrant Cloud cluster and ask your AI builder to load 100 items and try its recommend feature. (https://cloud.qdrant.io)
+
 ### [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) · evergreen · install once · status: new
 - **What:** The best-known YOLO toolkit for spotting and counting objects in photos and video, with ready-made models.
 - **Why for you:** Counting facings or products on shelf photos in an audit prototype; AGPL licence, so commercial use needs care.
@@ -2140,3 +2789,12 @@ While building, search it with `python radar.py find <words>`.
 - **Pairs with:** cvat-ai/cvat, HumanSignal/label-studio
 - **First try:** Install with pip and run the ready model on one photo; look at the boxed result image. (https://docs.ultralytics.com)
 - **Notes:** AGPL-3.0: if your app uses it and is shared publicly, your code may need to be open too.
+
+### [vercel/ai](https://github.com/vercel/ai) · evergreen · install once · status: new
+- **What:** A free library that adds a chat box or AI replies to a web app, working with most AI model providers.
+- **Why for you:** Quick way to put a persona chat into a game or tool, e.g. a comedy-persona bot.
+- **Public why:** The standard way to add a streaming AI chat or AI feature to a web app without locking into one provider.
+- **Jobs:** build an app faster, use open AI models
+- **Use when:** I want a chat assistant inside my app, my app should write or answer things with AI, I want to switch AI providers later
+- **Pairs with:** chroma-core/chroma, ollama/ollama
+- **First try:** Ask your AI builder to add a one-page chat to your app with the AI SDK and test one message. (https://ai-sdk.dev)

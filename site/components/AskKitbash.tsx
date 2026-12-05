@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import CopyButton from "./CopyButton";
 
-type Tool = { id: string; name: string; why: string; prompt: string; url: string; effort: string };
-type Answer = { iWantTo: string; lead?: string; picks: Tool[]; combined: string; noMatch: boolean; instead: string; related: Tool[]; mode: string };
+type Tool = { id: string; name: string; why: string; prompt: string; url: string; effort: string; forNeed?: string };
+type Answer = { iWantTo: string; lead?: string; picks: Tool[]; gaps?: string[]; combined: string; noMatch: boolean; instead: string; related: Tool[]; mode: string };
 type Msg =
   | { role: "you"; text: string }
   | { role: "kit"; state: "working" }
@@ -18,7 +18,7 @@ const EXAMPLES = [
   "My pitch deck looks like every other AI-made deck.",
 ];
 const STARTERS = ["My deck looks generic", "My survey gets few replies", "My app breaks and I don't notice"];
-const STEPS = ["Reading what you wrote", "Looking through every tool in Kitbash", "Picking the ones that fit best"];
+const STEPS = ["Understanding what you want to build", "Breaking it into parts", "Finding the best tool for each part"];
 
 // Hero (browse on the left, the ask box on the right). Asking opens a full-screen chat you can keep talking in.
 export default function AskKitbash({ left }: { left: ReactNode }) {
@@ -224,10 +224,13 @@ function Reply({ answer, last, busy, onMore, onEasy }: { answer: Answer; last: b
         </>
       ) : (
         <>
-          <p className="lead-in">{answer.picks.length === 1 ? "This is the tool that fits best:" : `These ${answer.picks.length} tools fit best. Start with the first.`}</p>
+          <p className="lead-in">{answer.picks.some((p) => p.forNeed)
+            ? "Here's a tool for each part, most important first:"
+            : answer.picks.length === 1 ? "This is the tool that fits best:" : `These ${answer.picks.length} tools fit best. Start with the first.`}</p>
           <div className="cards">
             {answer.picks.map((p) => (
               <div className="card" key={p.id}>
+                {p.forNeed && <p className="for">For {p.forNeed.replace(/\.$/, "")}</p>}
                 <div className="card-head">
                   <span className="time">{TIME[p.effort] ?? "?"}</span>
                   <h3><a href={`/tool/${p.id}`} target="_blank" rel="noreferrer">{p.name}</a></h3>
@@ -240,6 +243,14 @@ function Reply({ answer, last, busy, onMore, onEasy }: { answer: Answer; last: b
               </div>
             ))}
           </div>
+          {answer.gaps && answer.gaps.length > 0 && (
+            <div className="gaps">
+              <b>No tool in Kitbash for {answer.gaps.length === 1 ? "this part" : "these parts"} yet:</b>
+              <ul>{answer.gaps.map((g) => <li key={g}>{g}</li>)}</ul>
+              <p>Ask your AI builder to build {answer.gaps.length === 1 ? "it" : "them"} directly. We&apos;ve noted it, so Kitbash can look for a tool.</p>
+            </div>
+          )}
+          {answer.instead && <p className="instead">{answer.instead}</p>}
           {answer.picks.length > 1 && (
             <details className="together">
               <summary>Want them all at once? Get one combined prompt</summary>

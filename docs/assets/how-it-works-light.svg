@@ -11,10 +11,10 @@
 <text x="385.0" y="130" text-anchor="middle" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="13" font-weight="400" letter-spacing="0" fill="#5a606a">your words</text>
 <rect x="440" y="40" width="320" height="200" fill="#ffffff" stroke="#1b1e23" stroke-width="2.5"/>
 <text x="458" y="76" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#1b1e23">2  KITBASH PICKS</text>
-<text x="458" y="108" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#5a606a">Code shortlists ~25 of 234</text>
-<text x="458" y="134" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#5a606a">hand-checked tools.</text>
-<text x="458" y="160" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#5a606a">The AI picks the best 3,</text>
-<text x="458" y="186" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#5a606a">only from that shortlist.</text>
+<text x="458" y="108" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#5a606a">Breaks your goal into parts.</text>
+<text x="458" y="134" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#5a606a">Code shortlists tools per part</text>
+<text x="458" y="160" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#5a606a">from 306 hand-checked ones;</text>
+<text x="458" y="186" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#5a606a">the AI picks one per part.</text>
 <line x1="760" y1="140" x2="860" y2="140" stroke="#1b1e23" stroke-width="2.5"/>
 <path d="M870 140 l-12 -7 v14 z" fill="#1b1e23"/>
 <text x="815.0" y="130" text-anchor="middle" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="13" font-weight="400" letter-spacing="0" fill="#5a606a">3 tools</text>

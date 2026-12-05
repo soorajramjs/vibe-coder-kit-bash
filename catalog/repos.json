@@ -367,6 +367,36 @@
     "prompt": "Draft five questions for a short quiz for my app launch, then walk me through building it as a one-question-at-a-time form in HeyForm (github.com/heyform/heyform) on its free hosted version."
   },
   {
+    "repo": "hhursev/recipe-scrapers",
+    "try_url": "https://docs.recipe-scrapers.com/",
+    "lane": "a",
+    "type": "evergreen",
+    "what": "A Python library that pulls the title, ingredients, steps and timings out of recipe pages on hundreds of cooking websites.",
+    "why_for_you": "Clean recipe data from links for any food app idea.",
+    "public_why": "Lets users paste a recipe link and get clean ingredients and steps in your app, without writing a reader for each site.",
+    "jobs": [
+      "build an app faster",
+      "find data"
+    ],
+    "pairs_with": [
+      "mealie-recipes/mealie"
+    ],
+    "use_when": [
+      "users paste recipe links",
+      "need ingredient lists from websites"
+    ],
+    "effort": "install once",
+    "first_try": "pip install recipe-scrapers, then pull the ingredients from one recipe URL.",
+    "prompt": "Add recipe-scrapers (github.com/hhursev/recipe-scrapers) to this project so when a user pastes a recipe link, my app saves the title, ingredients and steps. Respect each website's terms of use.",
+    "license": "MIT",
+    "url": "https://github.com/hhursev/recipe-scrapers",
+    "stars_at_pick": 2271,
+    "created": "2015-09-14",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "hiroi-sora/Umi-OCR",
     "lane": "a",
     "type": "evergreen",
@@ -1224,6 +1254,37 @@
     "prompt": "Add AntV Infographic (github.com/antvis/Infographic) to this project so it turns my short text, like a five-step process or a timeline, into a designed infographic I can put on a slide or page."
   },
   {
+    "repo": "AstroDraw/AstroChart",
+    "try_url": "https://astrodraw.github.io/",
+    "lane": "c",
+    "type": "evergreen",
+    "what": "A drawing library that turns planet positions into a clean astrology wheel picture on a web page.",
+    "why_for_you": "Pairs with an MIT astronomy engine to show a horoscope wheel without AGPL code.",
+    "public_why": "Draws the familiar astrology chart wheel in your web app from positions you already have; it does no calculations itself.",
+    "jobs": [
+      "make it look good",
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "cosinekitty/astronomy",
+      "g-battaglia/kerykeion"
+    ],
+    "use_when": [
+      "showing a horoscope wheel",
+      "my astrology app looks plain"
+    ],
+    "effort": "install once",
+    "first_try": "Add the library to a test page and draw the sample chart from its README data.",
+    "prompt": "Add AstroChart (github.com/AstroDraw/AstroChart) to my app and draw a birth chart wheel from the planet positions my app already calculates, sized to fit well on phones.",
+    "license": "MIT",
+    "url": "https://github.com/AstroDraw/AstroChart",
+    "stars_at_pick": 427,
+    "created": "2021-02-28",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "bradtraversy/design-resources-for-developers",
     "try_url": "https://github.com/bradtraversy/design-resources-for-developers",
     "lane": "c",
@@ -1282,6 +1343,36 @@
     "picked_on": "2026-12-05",
     "status": "new",
     "notes": ""
+  },
+  {
+    "repo": "deeplethe/solid-glass",
+    "try_url": "https://deeplethe.github.io/solid-glass",
+    "lane": "c",
+    "what": "A ready-made visual style (a single stylesheet) with a soft, solid-glass look for apps built on the popular shadcn/ui components, light and dark.",
+    "why_for_you": "A distinct look for AI-style tools like claude-coach.",
+    "public_why": "Gives an AI or chat app a premium, tactile look in one step if it already uses shadcn/ui components.",
+    "jobs": [
+      "make it look good"
+    ],
+    "pairs_with": [
+      "heydamir/unslop"
+    ],
+    "use_when": [
+      "my AI app looks plain",
+      "want a glass look that stays readable",
+      "app uses shadcn/ui"
+    ],
+    "effort": "install once",
+    "first_try": "Open the blocks gallery on the demo site and pick the screen closest to your app.",
+    "prompt": "Check whether this project uses shadcn/ui; if it does, add the Solid Glass style (github.com/deeplethe/solid-glass) so my app gets its glass look in light and dark mode, and tell me before changing anything.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/deeplethe/solid-glass",
+    "stars_at_pick": 2259,
+    "created": "2026-10-12",
+    "notes": "Works only in apps built with shadcn/ui.",
+    "picked_on": "2026-12-06",
+    "status": "new"
   },
   {
     "repo": "dicebear/dicebear",
@@ -1409,6 +1500,37 @@
     "prompt": "Use game-icons.net (github.com/game-icons/icons) to pick icons for my game's items and achievement badges, recolour them to match my theme, add them to the project, and include the credit line their licence requires."
   },
   {
+    "repo": "heydamir/unslop",
+    "lane": "c",
+    "what": "A design add-on for AI builders that finds what makes an app look AI-made (purple gradients, glows, emoji labels, uneven spacing) and redesigns the screen pass by pass.",
+    "why_for_you": "Quick polish pass for any musings game or tool before it goes public.",
+    "public_why": "If your app looks like every other vibecoded app, this gives it a designed look with its own character without you learning design.",
+    "jobs": [
+      "make it look good",
+      "extend Claude"
+    ],
+    "pairs_with": [
+      "Leonxlnx/taste-skill",
+      "oil-oil/oil-ui"
+    ],
+    "use_when": [
+      "my app looks generic or AI-made",
+      "before showing the app to friends",
+      "landing page feels cheap"
+    ],
+    "effort": "install once",
+    "first_try": "Install the plugin, open your project and ask it to unslop your main screen; review the before/after.",
+    "prompt": "Install the unslop design skill (github.com/heydamir/unslop) in this project, then use it on my main screen to remove the AI-made look and give it a clear style. Show me before and after.",
+    "license": "CC-BY-4.0",
+    "type": "latest",
+    "url": "https://github.com/heydamir/unslop",
+    "stars_at_pick": 26500,
+    "created": "2026-10-29",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "jdan/98.css",
     "try_url": "https://jdan.github.io/98.css",
     "lane": "c",
@@ -1472,6 +1594,68 @@
     "prompt": "Help me install draw.io desktop (github.com/jgraph/drawio-desktop) on my computer, then draft a flowchart of my project's main steps as a file I can open there and tidy up myself."
   },
   {
+    "repo": "kaankiziltug/logo-design-skill",
+    "lane": "c",
+    "what": "A logo-design add-on for AI builders that takes you from a short brief to tested logo concepts, a final SVG logo and a full favicon and app-icon set.",
+    "why_for_you": "Gives each musings app a proper logo and icon set instead of an emoji.",
+    "public_why": "Your app gets a real logo, favicon and app icons that look right at every size, without hiring a designer.",
+    "jobs": [
+      "make it look good",
+      "make it production-ready",
+      "extend Claude"
+    ],
+    "pairs_with": [
+      "kubai087/kubai-icons"
+    ],
+    "use_when": [
+      "my app has no logo",
+      "need a favicon and app icon",
+      "making the app look official"
+    ],
+    "effort": "install once",
+    "first_try": "Install the skill, describe your app in two lines and ask for three logo concepts; pick one and ask for the favicon set.",
+    "prompt": "Install the logo design skill (github.com/kaankiziltug/logo-design-skill) and design three logo ideas for my app from a short brief, then turn my favourite into an SVG logo plus favicon and app icons added to this project.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/kaankiziltug/logo-design-skill",
+    "stars_at_pick": 8573,
+    "created": "2026-09-26",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "kubai087/kubai-icons",
+    "try_url": "https://icons.kubai.design",
+    "lane": "c",
+    "what": "5,300+ free animated icons in one consistent style, with a website to search, recolour and download them, plus an add-on that draws new icons in the same style.",
+    "why_for_you": "Consistent icon set for game menus and tool dashboards.",
+    "public_why": "Swaps mismatched or emoji icons for one matching set, which makes an app look finished.",
+    "jobs": [
+      "make it look good"
+    ],
+    "pairs_with": [
+      "kaankiziltug/logo-design-skill",
+      "lucide-icons/lucide"
+    ],
+    "use_when": [
+      "icons don't match",
+      "using emoji as icons",
+      "need an icon that doesn't exist"
+    ],
+    "effort": "click and use",
+    "first_try": "Search icons.kubai.design for the five icons your app's menu needs and download them as SVG.",
+    "prompt": "Replace the icons in my app with matching ones from Kubai Icons (github.com/kubai087/kubai-icons), keeping one consistent style across every screen, and list which icon went where.",
+    "license": "unclear",
+    "type": "latest",
+    "url": "https://github.com/kubai087/kubai-icons",
+    "stars_at_pick": 1765,
+    "created": "2026-11-03",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "Leonxlnx/taste-skill",
     "try_url": "https://github.com/Leonxlnx/taste-skill",
     "lane": "c",
@@ -1501,6 +1685,38 @@
     "status": "new",
     "notes": "",
     "prompt": "Add Taste Skill (github.com/Leonxlnx/taste-skill) to this project and follow its design rules to restyle my homepage with a bolder layout and type, and tell me before changing anything."
+  },
+  {
+    "repo": "lucas-martinic/polyfork-catalog",
+    "try_url": "https://polyfork.dev/assets",
+    "lane": "c",
+    "what": "3,850 free low-poly 3D models and 40 themed kits for web games and 3D scenes, as GLB files or as code you can tweak (colour, season, parts).",
+    "why_for_you": "Ready 3D props for a game like last-bencher if it goes 3D.",
+    "public_why": "Fills an empty 3D game or scene with matching free models in minutes, usable in commercial projects.",
+    "jobs": [
+      "make games",
+      "make it look good"
+    ],
+    "pairs_with": [
+      "game-icons/icons",
+      "Sunghwan0112/spritecast"
+    ],
+    "use_when": [
+      "my 3D game looks empty",
+      "need matching props",
+      "building a three.js scene"
+    ],
+    "effort": "click and use",
+    "first_try": "Browse the kits on polyfork.dev and pick one that matches your game's theme.",
+    "prompt": "Add free low-poly models from Polyfork (github.com/lucas-martinic/polyfork-catalog) to my 3D scene, choosing one themed kit so they match, and keep each model's credit line.",
+    "license": "CC-BY-4.0",
+    "type": "latest",
+    "url": "https://github.com/lucas-martinic/polyfork-catalog",
+    "stars_at_pick": 976,
+    "created": "2026-11-02",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
   },
   {
     "repo": "lucide-icons/lucide",
@@ -1719,6 +1935,37 @@
     "picked_on": "2026-12-05",
     "status": "new",
     "prompt": "Add NES.css (github.com/nostalgic-css/NES.css) to my web app so the buttons, boxes and dialogs look like an 8-bit Nintendo game, and show me the main screen before changing anything else."
+  },
+  {
+    "repo": "oil-oil/oil-ui",
+    "try_url": "https://ui.oiloil.org",
+    "lane": "c",
+    "what": "A design add-on for AI builders that mocks up three different visual directions for your app side by side so you can pick one before it builds.",
+    "why_for_you": "Pick a look for a new game or tool before committing to it.",
+    "public_why": "Lets you choose your app's look from real options instead of accepting the first design your AI makes.",
+    "jobs": [
+      "make it look good",
+      "extend Claude"
+    ],
+    "pairs_with": [
+      "heydamir/unslop"
+    ],
+    "use_when": [
+      "starting a new app's look",
+      "can't decide on a style",
+      "redesigning an old screen"
+    ],
+    "effort": "install once",
+    "first_try": "Browse the 141 examples on ui.oiloil.org, then install the skill and ask for a three-direction comparison of your home screen.",
+    "prompt": "Install Oil UI (github.com/oil-oil/oil-ui) in this project and make a side-by-side page with three different visual directions for my home screen, so I can pick one before you build it.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/oil-oil/oil-ui",
+    "stars_at_pick": 4295,
+    "created": "2026-09-30",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
   },
   {
     "repo": "Orama-Interactive/Pixelorama",
@@ -2006,6 +2253,37 @@
     "prompt": "Add the Departure Mono font (github.com/rektdeckard/departure-mono) to my app for headings and buttons to give it a retro-tech look, and show me a before and after."
   },
   {
+    "repo": "Seokwoooo/lucian-uxui-prompt",
+    "try_url": "https://lucianlabs.dev/uxui-prompt/",
+    "lane": "c",
+    "what": "A live gallery of 480 ready UI pieces, from sign-in screens, cookie banners, pricing and FAQ to charts and animations, each copyable as code or as a prompt.",
+    "why_for_you": "Fast source of sign-in, pricing and FAQ blocks for any musings app.",
+    "public_why": "The boring-but-needed parts of a real app (sign-in, cookie banner, pricing, FAQ, toasts) ready to drop in, with no extra libraries.",
+    "jobs": [
+      "make it look good",
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "heydamir/unslop"
+    ],
+    "use_when": [
+      "need a sign-in or pricing page",
+      "adding a cookie banner",
+      "want a nicer section fast"
+    ],
+    "effort": "click and use",
+    "first_try": "Open the live gallery, find the cookie banner or sign-in element and copy its prompt.",
+    "prompt": "Look at the Lucian UX/UI Prompt gallery (github.com/Seokwoooo/lucian-uxui-prompt) and add a matching cookie banner, FAQ section and sign-in screen to my app in its current style, keeping the credit comments.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/Seokwoooo/lucian-uxui-prompt",
+    "stars_at_pick": 478,
+    "created": "2026-10-12",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "skyzhao1223/free-for-creators",
     "try_url": "https://skyzhao1223.github.io/free-for-creators/",
     "lane": "c",
@@ -2037,6 +2315,37 @@
       "mocasus/unprompted"
     ],
     "prompt": "Use the Free for Creators list (github.com/skyzhao1223/free-for-creators) to find free music, sound effects and fonts for my game that are safe to use in something I sell, noting each one's licence and attribution needs."
+  },
+  {
+    "repo": "Sunghwan0112/spritecast",
+    "lane": "c",
+    "what": "An add-on for AI builders that turns one character drawing into 2D game sprites that walk, fight and cast in 8 directions, with shadows, ready for common game engines.",
+    "why_for_you": "Animated characters for a 2D game like last-bencher.",
+    "public_why": "Gives your 2D game proper animated characters from a single picture; paid image steps show their cost first (roughly $0.50 to $3 a character) and there is a free manual route.",
+    "jobs": [
+      "make games",
+      "extend Claude"
+    ],
+    "pairs_with": [
+      "HamSanders/soundbox",
+      "lucas-martinic/polyfork-catalog"
+    ],
+    "use_when": [
+      "my game character doesn't move",
+      "need 8-direction walking sprites",
+      "want pixel-art characters"
+    ],
+    "effort": "needs setup",
+    "first_try": "Install the plugin and give it one character image, asking for a walk in 8 directions using the free manual-drawing route.",
+    "prompt": "Install SpriteCast (github.com/Sunghwan0112/spritecast) and turn my character image into walking sprites in 8 directions for my game. Show me the cost of any paid step before running it.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/Sunghwan0112/spritecast",
+    "stars_at_pick": 631,
+    "created": "2026-11-03",
+    "notes": "Paid image steps cost about $0.50-$3 per character unless you use its free manual route.",
+    "picked_on": "2026-12-06",
+    "status": "new"
   },
   {
     "repo": "AienTech/dossier",
@@ -2124,6 +2433,68 @@
     "status": "new",
     "notes": "",
     "prompt": "Help me install Buzz (github.com/chidiwilliams/buzz) on my computer, then transcribe my video recording offline, translate it into English, and save the text as a file next to the video."
+  },
+  {
+    "repo": "duolicious/duolicious",
+    "try_url": "https://duolicious.app",
+    "lane": "d",
+    "type": "evergreen",
+    "what": "A complete open-source dating app that matches people on their answers to personality questions instead of photos, with chat, web and mobile apps.",
+    "why_for_you": "A full reference for matching and chat flows if a musing ever touches people-matching.",
+    "public_why": "A working dating app you can study or run, showing how question-based matching, profiles, chat and moderation fit together. AGPL licence.",
+    "jobs": [
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "gorse-io/gorse"
+    ],
+    "use_when": [
+      "building a dating or friend-matching app",
+      "matching people by questionnaire",
+      "need a reference for chat and profiles"
+    ],
+    "effort": "needs setup",
+    "first_try": "Try duolicious.app in the browser to see the question-based matching flow, then read the README.",
+    "prompt": "Study Duolicious (github.com/duolicious/duolicious) and explain how its question-based matching works, then suggest a simple version of that matching for my app. Tell me before copying any code, since it is AGPL.",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/duolicious/duolicious",
+    "stars_at_pick": 199,
+    "created": "2023-05-26",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "g-battaglia/kerykeion",
+    "try_url": "https://www.kerykeion.net/",
+    "lane": "d",
+    "type": "evergreen",
+    "what": "A Python astrology engine that works out planet and house positions, aspects and compatibility, and draws natal and synastry chart images.",
+    "why_for_you": "The core engine for any horoscope or compatibility musing, with chart images ready to show.",
+    "public_why": "Handles the hard astrology maths (birth charts, compatibility between two people, transits) so your app can focus on the experience. AGPL licence: share your code, buy a licence, or use their hosted API.",
+    "jobs": [
+      "build an app faster",
+      "try AI apps"
+    ],
+    "pairs_with": [
+      "AstroDraw/AstroChart",
+      "cosinekitty/astronomy"
+    ],
+    "use_when": [
+      "building a horoscope app",
+      "compatibility between two people",
+      "drawing a birth chart"
+    ],
+    "effort": "install once",
+    "first_try": "pip install kerykeion, then make a natal chart image for one birth date, time and city.",
+    "prompt": "Add Kerykeion (github.com/g-battaglia/kerykeion) to this project so a user can enter birth date, time and place and see their birth chart image. Note its AGPL licence and tell me what that means for my app.",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/g-battaglia/kerykeion",
+    "stars_at_pick": 742,
+    "created": "2020-08-01",
+    "notes": "AGPL-3.0: a public app using it may need to share its code, or buy the commercial licence / use their hosted API.",
+    "picked_on": "2026-12-06",
+    "status": "new"
   },
   {
     "repo": "invoke-ai/InvokeAI",
@@ -2577,6 +2948,38 @@
     "prompt": "Help me install Meetily (github.com/Zackriya-Solutions/meetily) on my computer, then record and transcribe my next interview and get a short summary, keeping everything on my own machine."
   },
   {
+    "repo": "boringmarketer/boring-marketing-skills",
+    "try_url": "https://boringmarketing.com",
+    "lane": "e",
+    "what": "32 free marketing add-ons for AI builders: research, positioning, copy, landing pages, SEO, AI search, ads, email and content, built from real campaigns.",
+    "why_for_you": "Positioning and launch copy for any musings app; also handy for brand work.",
+    "public_why": "Helps you explain your app clearly and get it found, with landing-page copy, SEO and launch posts written from your product.",
+    "jobs": [
+      "extend Claude",
+      "study a brand or market",
+      "make podcasts and content"
+    ],
+    "pairs_with": [
+      "sherotree/free-backlink-sources"
+    ],
+    "use_when": [
+      "landing page copy is weak",
+      "don't know how to describe my app",
+      "planning a launch"
+    ],
+    "effort": "install once",
+    "first_try": "Install the pack, run the start-here step on your app's site and follow the next skill it recommends.",
+    "prompt": "Install Boring Marketing Skills (github.com/boringmarketer/boring-marketing-skills), read my app and its landing page, then rewrite the headline and page copy so a stranger understands what it does in five seconds.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/boringmarketer/boring-marketing-skills",
+    "stars_at_pick": 977,
+    "created": "2026-11-16",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "dansugc/reverse-engineer-marketing",
     "lane": "e",
     "type": "latest",
@@ -2790,6 +3193,36 @@
     "notes": ""
   },
   {
+    "repo": "invoiceninja/invoiceninja",
+    "try_url": "https://www.invoiceninja.com",
+    "lane": "e",
+    "type": "evergreen",
+    "what": "An invoicing app for quotes, invoices, payments, expenses and a client portal, available hosted or self-hosted.",
+    "why_for_you": "Simple invoicing if a side project starts taking paid work.",
+    "public_why": "Lets a small business or freelancer send professional invoices and take online payments without building billing. Source-available (Elastic licence), not fully open source.",
+    "jobs": [
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "polarsource/polar"
+    ],
+    "use_when": [
+      "I need to send invoices",
+      "clients should pay online",
+      "track paid and unpaid bills"
+    ],
+    "effort": "click and use",
+    "first_try": "Create an account on invoiceninja.com and send yourself a test invoice.",
+    "prompt": "Walk me through setting up Invoice Ninja (github.com/invoiceninja/invoiceninja) for my small business: add my logo, create a client, and send a test invoice that can be paid online.",
+    "license": "Elastic-2.0",
+    "url": "https://github.com/invoiceninja/invoiceninja",
+    "stars_at_pick": 10650,
+    "created": "2013-11-26",
+    "notes": "Elastic-2.0 licence: source-available, not open source.",
+    "picked_on": "2026-12-06",
+    "status": "new"
+  },
+  {
     "repo": "knadh/listmonk",
     "try_url": "https://listmonk.app",
     "lane": "e",
@@ -2910,6 +3343,36 @@
     "prompt": "Use the free Open Food Facts API (github.com/openfoodfacts/openfoodfacts-server) in my app so entering a barcode shows the product's name, ingredients and nutrition, and tell me before changing anything."
   },
   {
+    "repo": "opensourcepos/opensourcepos",
+    "try_url": "https://demo.opensourcepos.org/",
+    "lane": "e",
+    "type": "evergreen",
+    "what": "A web-based point-of-sale system for small shops with sales, stock, receipts, barcodes and reports.",
+    "why_for_you": "Reference for retail counter flows when thinking about small-shop apps.",
+    "public_why": "A working shop till for a small store, or a reference for how billing, stock and receipts fit together in a POS app.",
+    "jobs": [
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "inventree/InvenTree"
+    ],
+    "use_when": [
+      "building a billing app for a shop",
+      "need a simple till",
+      "printing receipts and barcodes"
+    ],
+    "effort": "needs setup",
+    "first_try": "Log into the public demo at demo.opensourcepos.org and ring up a test sale.",
+    "prompt": "Help me run Open Source Point of Sale (github.com/opensourcepos/opensourcepos) the simplest way for my small shop, add ten products with barcodes, and print a test receipt. Explain each step.",
+    "license": "MIT",
+    "url": "https://github.com/opensourcepos/opensourcepos",
+    "stars_at_pick": 4544,
+    "created": "2013-11-26",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "StJudeWasHere/seonaut",
     "lane": "e",
     "type": "evergreen",
@@ -2967,6 +3430,36 @@
     "status": "new",
     "notes": "",
     "prompt": "Show me the simplest free way to run SerpBear (github.com/towfiqi/serpbear) and set it up step by step to track where my site ranks on Google for my ten main keywords, with email alerts."
+  },
+  {
+    "repo": "twentyhq/twenty",
+    "try_url": "https://twenty.com",
+    "lane": "e",
+    "type": "evergreen",
+    "what": "A modern open-source CRM for tracking contacts, companies and deals, with a hosted version or self-hosting.",
+    "why_for_you": "A clean way to track brand or retailer contacts and follow-ups.",
+    "public_why": "Gives a small business or side project a proper customer list and sales pipeline that looks like modern paid CRMs.",
+    "jobs": [
+      "make it production-ready",
+      "automate routine work"
+    ],
+    "pairs_with": [
+      "n8n-io/n8n"
+    ],
+    "use_when": [
+      "tracking customers and leads",
+      "my business needs a simple sales pipeline"
+    ],
+    "effort": "click and use",
+    "first_try": "Sign up at twenty.com, import a CSV of contacts and make a deals board.",
+    "prompt": "Walk me through setting up Twenty (github.com/twentyhq/twenty) for my small business: import my contacts CSV, create a sales pipeline with four stages, and show me how to log follow-ups.",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/twentyhq/twenty",
+    "stars_at_pick": 61920,
+    "created": "2022-12-01",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
   },
   {
     "repo": "woocommerce/woocommerce",
@@ -3299,6 +3792,38 @@
     "status": "new",
     "notes": "",
     "prompt": "Help me install Karakeep (github.com/karakeep-app/karakeep) in the simplest way, then import my saved links so they get auto-tagged and summarised, and explain each step as we go."
+  },
+  {
+    "repo": "KnifeLemon/Filee",
+    "try_url": "https://filee.sh",
+    "lane": "f",
+    "what": "A free desktop file converter: drag files and drop them on a format to convert images, PDF, Word, Excel, PowerPoint, e-books, fonts and more, offline.",
+    "why_for_you": "Quick offline conversion of decks, PDFs and images without upload.",
+    "public_why": "Turns images, documents and fonts into the format your app needs (e.g. smaller web images) without uploading files anywhere.",
+    "jobs": [
+      "automate routine work",
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "microsoft/markitdown",
+      "Stirling-Tools/Stirling-PDF"
+    ],
+    "use_when": [
+      "images too big for my site",
+      "need a file in another format",
+      "don't want to upload private files"
+    ],
+    "effort": "install once",
+    "first_try": "Install it, select your app's images, and drop them on the WebP option to shrink them.",
+    "prompt": "Help me install Filee (github.com/KnifeLemon/Filee) on my computer, then convert my app's images to WebP so my pages load faster, and update the image links in this project.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/KnifeLemon/Filee",
+    "stars_at_pick": 34097,
+    "created": "2026-09-29",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
   },
   {
     "repo": "LinkStackOrg/LinkStack",
@@ -3818,6 +4343,37 @@
     "prompt": "Help me install Tad (github.com/antonycourtney/tad) on my computer, then open my large CSV file in it and show me how to filter it and pivot it by one column."
   },
   {
+    "repo": "apache/echarts",
+    "try_url": "https://echarts.apache.org",
+    "lane": "g",
+    "type": "evergreen",
+    "what": "A powerful free chart library with dozens of chart types, including heatmaps, funnels, gauges and animated dashboards.",
+    "why_for_you": "Handles heatmaps, funnels and cohort-style grids that simpler chart libraries skip.",
+    "public_why": "Use when you need fancier charts than the basics: heatmaps, funnels, gauges, calendars or charts with thousands of points.",
+    "jobs": [
+      "analyse data",
+      "make slides and visuals"
+    ],
+    "pairs_with": [
+      "recharts/recharts"
+    ],
+    "use_when": [
+      "need a heatmap or funnel chart",
+      "lots of data points",
+      "want an eye-catching dashboard"
+    ],
+    "effort": "install once",
+    "first_try": "Browse the ECharts examples gallery, pick one and edit it live in the browser.",
+    "prompt": "Add Apache ECharts (github.com/apache/echarts) to my app and build a calendar heatmap showing daily activity for the past year, styled to match my app's colours.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/apache/echarts",
+    "stars_at_pick": 67874,
+    "created": "2013-04-03",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "appsmithorg/appsmith",
     "lane": "g",
     "type": "evergreen",
@@ -4072,6 +4628,37 @@
     "prompt": "Help me install OpenRefine (github.com/OpenRefine/OpenRefine) on my computer, then load my messy spreadsheet and merge names that are spelt different ways, explaining each step before I export the clean file."
   },
   {
+    "repo": "recharts/recharts",
+    "try_url": "https://recharts.org",
+    "lane": "g",
+    "type": "evergreen",
+    "what": "A chart library for React apps that makes line, bar, pie and area charts from your data.",
+    "why_for_you": "Quick repeat, churn or sales-trend charts inside a small dashboard app.",
+    "public_why": "The go-to way to add clean charts (progress over time, totals by category) to a React app.",
+    "jobs": [
+      "analyse data",
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "apache/echarts"
+    ],
+    "use_when": [
+      "show progress over time",
+      "need a dashboard chart",
+      "users want stats at a glance"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to add a line chart of one number your app already tracks.",
+    "prompt": "Add Recharts (github.com/recharts/recharts) to this project and build a stats page with a line chart of activity over the last 30 days and a bar chart by category.",
+    "license": "MIT",
+    "url": "https://github.com/recharts/recharts",
+    "stars_at_pick": 27886,
+    "created": "2015-08-07",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "simonw/datasette",
     "try_url": "https://lite.datasette.io/",
     "lane": "g",
@@ -4261,6 +4848,37 @@
     "status": "new",
     "notes": "",
     "prompt": "Help me install Label Studio (github.com/HumanSignal/label-studio) on my computer, then set up a project to tag my open-ended survey answers by theme, and show me how to export the labels."
+  },
+  {
+    "repo": "inventree/InvenTree",
+    "try_url": "https://demo.inventree.org/",
+    "lane": "h",
+    "type": "evergreen",
+    "what": "An inventory system for tracking stock, parts, locations and suppliers, with a phone app for barcode scanning.",
+    "why_for_you": "A ready stock tracker to study for any outlet or sampling-stock idea.",
+    "public_why": "Gives a small shop or maker a real stock-tracking system with barcodes and a phone app, instead of a spreadsheet.",
+    "jobs": [
+      "make it production-ready",
+      "run field audits"
+    ],
+    "pairs_with": [
+      "opensourcepos/opensourcepos"
+    ],
+    "use_when": [
+      "tracking stock in a small shop",
+      "barcode scanning stock",
+      "know when stock runs low"
+    ],
+    "effort": "needs setup",
+    "first_try": "Open demo.inventree.org and add a stock item with a location.",
+    "prompt": "Help me run InvenTree (github.com/inventree/InvenTree) the simplest free way, add my products and storage locations, and set up low-stock alerts. Explain each step.",
+    "license": "MIT",
+    "url": "https://github.com/inventree/InvenTree",
+    "stars_at_pick": 8030,
+    "created": "2017-03-23",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
   },
   {
     "repo": "kobotoolbox/kpi",
@@ -4517,6 +5135,38 @@
     "prompt": "Prepare a CSV from my data with latitude and longitude columns and tell me how to load it into kepler.gl (github.com/keplergl/kepler.gl) to see my points as a heatmap I can filter."
   },
   {
+    "repo": "Leaflet/Leaflet",
+    "try_url": "https://leafletjs.com",
+    "lane": "i",
+    "type": "evergreen",
+    "what": "The most popular simple library for putting an interactive map with pins and pop-ups in your app.",
+    "why_for_you": "Plots outlet or store lat-longs on a clickable map inside any small tool.",
+    "public_why": "Adds a zoomable map with pins and pop-ups to your app in minutes, using free map tiles.",
+    "jobs": [
+      "map locations",
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "keplergl/kepler.gl",
+      "maplibre/maplibre-gl-js"
+    ],
+    "use_when": [
+      "show places on a map",
+      "users pick a location",
+      "map of my saved spots"
+    ],
+    "effort": "install once",
+    "first_try": "Open the Leaflet quick-start example and change the starting point to your city.",
+    "prompt": "Add Leaflet (github.com/Leaflet/Leaflet) to this project and show a map with a pin for each place saved in my app, with a pop-up showing its name when tapped.",
+    "license": "BSD-2-Clause",
+    "url": "https://github.com/Leaflet/Leaflet",
+    "stars_at_pick": 46041,
+    "created": "2010-09-22",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "mapbox/geojson.io",
     "try_url": "https://geojson.io",
     "lane": "i",
@@ -4547,6 +5197,38 @@
     "status": "new",
     "notes": "",
     "prompt": "Walk me through drawing my area on a map in geojson.io (github.com/mapbox/geojson.io), or importing my KML file, and exporting it as a GeoJSON file I can use in this project."
+  },
+  {
+    "repo": "maplibre/maplibre-gl-js",
+    "try_url": "https://maplibre.org",
+    "lane": "i",
+    "type": "evergreen",
+    "what": "A free library for smooth, modern-looking maps with 3D tilt, custom styles and lots of points.",
+    "why_for_you": "Better for big point sets, like thousands of outlets, with smooth zooming.",
+    "public_why": "Use instead of a basic map when you want a sleek, custom-styled map or need to show thousands of points smoothly.",
+    "jobs": [
+      "map locations",
+      "make it look good"
+    ],
+    "pairs_with": [
+      "keplergl/kepler.gl",
+      "Leaflet/Leaflet"
+    ],
+    "use_when": [
+      "want a stylish custom map",
+      "thousands of points on a map",
+      "need a free Google Maps alternative"
+    ],
+    "effort": "install once",
+    "first_try": "Open the MapLibre examples page and try 'Display a map' with a free style.",
+    "prompt": "Add MapLibre GL JS (github.com/maplibre/maplibre-gl-js) to my app with a free map style and show all my saved locations as clustered points, and explain which free map tiles you chose.",
+    "license": "BSD-3-Clause",
+    "url": "https://github.com/maplibre/maplibre-gl-js",
+    "stars_at_pick": 12260,
+    "created": "2020-12-08",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
   },
   {
     "repo": "mbloch/mapshaper",
@@ -4895,6 +5577,38 @@
     "prompt": "Walk me through creating a Rallly poll (github.com/lukevella/rallly) with time slots for my next group meeting, and draft a short message I can send so people tick the times that work."
   },
   {
+    "repo": "marclou/mailcheap",
+    "try_url": "https://mailcheap.ai",
+    "lane": "j",
+    "what": "A newsletter app where you pay per email sent rather than per subscriber, with a web page for every issue, imports from Substack and Mailchimp, and a hosted or self-host option.",
+    "why_for_you": "Cheap way to email users of a musings app or a Daily Reader-style digest.",
+    "public_why": "Lets you send updates to your app's users and grow a mailing list without a monthly per-subscriber bill.",
+    "jobs": [
+      "automate routine work",
+      "make podcasts and content",
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "sums001/OpenInbox"
+    ],
+    "use_when": [
+      "want to email my app's users",
+      "adding a signup form for updates",
+      "moving off a pricey newsletter tool"
+    ],
+    "effort": "click and use",
+    "first_try": "Sign up for the hosted version, create a newsletter and copy its signup form link.",
+    "prompt": "Help me set up a MailCheap (github.com/marclou/mailcheap) newsletter for my app and add its signup form to my landing page, so visitors can join a mailing list. Explain each step.",
+    "license": "AGPL-3.0",
+    "type": "latest",
+    "url": "https://github.com/marclou/mailcheap",
+    "stars_at_pick": 1815,
+    "created": "2026-10-10",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "tfeldmann/organize",
     "lane": "j",
     "type": "evergreen",
@@ -4922,6 +5636,38 @@
     "status": "new",
     "notes": "",
     "prompt": "Help me install organize (github.com/tfeldmann/organize) the simplest way, then write a rules file that moves every PDF in my Downloads folder into a Reports folder, and show me a test run first."
+  },
+  {
+    "repo": "ad-aures/castopod",
+    "try_url": "https://castopod.org",
+    "lane": "k",
+    "type": "evergreen",
+    "what": "A self-hosted podcast hosting platform that publishes your episodes and RSS feed, with listener stats and fediverse comments.",
+    "why_for_you": "A place to host NotebookLM-made episodes with your own feed and stats.",
+    "public_why": "Host your own podcast with a proper RSS feed for Apple and Spotify, plus listener stats, without a paid host. The GitHub repo is a read-only mirror of code.castopod.org.",
+    "jobs": [
+      "make podcasts and content",
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "audacity/audacity",
+      "souzatharsis/podcastfy"
+    ],
+    "use_when": [
+      "I have episodes to publish",
+      "need a podcast RSS feed",
+      "leave a paid podcast host"
+    ],
+    "effort": "needs setup",
+    "first_try": "Read the install guide on castopod.org and pick a one-click host or Docker.",
+    "prompt": "Help me run Castopod (github.com/ad-aures/castopod) the simplest affordable way, create my podcast, upload one episode and get the RSS feed link to submit to Apple Podcasts and Spotify.",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/ad-aures/castopod",
+    "stars_at_pick": 884,
+    "created": "2020-10-26",
+    "notes": "The GitHub repo is a read-only mirror of code.castopod.org.",
+    "picked_on": "2026-12-06",
+    "status": "new"
   },
   {
     "repo": "audacity/audacity",
@@ -4986,6 +5732,38 @@
     "status": "new",
     "notes": "",
     "prompt": "Help me install Cap (github.com/CapSoftware/Cap) on my computer, then record a short walkthrough of my app, trim it, and get a share link I can post alongside my project."
+  },
+  {
+    "repo": "HamSanders/soundbox",
+    "try_url": "https://mirli.app/",
+    "lane": "k",
+    "what": "Mirli: a free desktop app that makes sound effects, music with lyrics, text-to-speech and voice clones on your own computer, with no account or credits.",
+    "why_for_you": "Game SFX for last-bencher and voices for frontrow personas, offline.",
+    "public_why": "Adds sound to a silent game or app (clicks, ambience, music, voiced lines) for free, without paying per sound.",
+    "jobs": [
+      "make games",
+      "make podcasts and content",
+      "use open AI models"
+    ],
+    "pairs_with": [
+      "Sunghwan0112/spritecast"
+    ],
+    "use_when": [
+      "my game has no sound",
+      "need button and UI sounds",
+      "want a voice for my app"
+    ],
+    "effort": "install once",
+    "first_try": "Install it, type a short sound description (e.g. 'wooden desk drawer slam, small room') and export the WAV.",
+    "prompt": "Help me install Mirli (github.com/HamSanders/soundbox) on my computer, then make five sound effects for my game's buttons, win and lose moments, and add them to this project.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/HamSanders/soundbox",
+    "stars_at_pick": 294,
+    "created": "2026-10-13",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
   },
   {
     "repo": "harry0703/MoneyPrinterTurbo",
@@ -5464,6 +6242,36 @@
     "prompt": "Add the last30days skill (github.com/mvanhorn/last30days-skill) to my setup, then run it on my topic to get one sourced brief of what people said about it this month on Reddit, YouTube and more."
   },
   {
+    "repo": "punkpeye/awesome-remote-mcp-servers",
+    "try_url": "https://glama.ai/mcp/connectors",
+    "lane": "l",
+    "what": "A curated list of hosted connectors (remote MCP servers) your AI tool can plug into with just a URL and sign-in, nothing to install.",
+    "why_for_you": "Find no-install connectors to try in Claude sessions.",
+    "public_why": "Lets your AI builder talk to services you already use (docs, databases, payments, analytics) by pasting a link, no setup.",
+    "jobs": [
+      "extend Claude"
+    ],
+    "pairs_with": [
+      "punkpeye/awesome-mcp-servers"
+    ],
+    "use_when": [
+      "want my AI to read my other tools",
+      "connect a service without installing",
+      "looking for a connector"
+    ],
+    "effort": "click and use",
+    "first_try": "Search the list for a service you already use and follow its 'how to connect' step.",
+    "prompt": "Use the Awesome Remote MCP Servers list (github.com/punkpeye/awesome-remote-mcp-servers) to find hosted connectors for the services my app uses, and walk me through connecting the most useful one.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/punkpeye/awesome-remote-mcp-servers",
+    "stars_at_pick": 4962,
+    "created": "2026-09-08",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "taylorwilsdon/google_workspace_mcp",
     "lane": "l",
     "type": "evergreen",
@@ -5493,6 +6301,36 @@
     "status": "new",
     "notes": "",
     "prompt": "Show me the simplest way to set up the Google Workspace connector (github.com/taylorwilsdon/google_workspace_mcp) step by step so you can read my Gmail, Drive and Calendar, and tell me before it sends or changes anything."
+  },
+  {
+    "repo": "altcha-org/altcha",
+    "try_url": "https://altcha.org",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A free, privacy-friendly 'I'm not a robot' check for your forms that blocks spam bots without picture puzzles or tracking.",
+    "why_for_you": "Stops bot spam on survey or sign-up forms without Google reCAPTCHA.",
+    "public_why": "Stops spam sign-ups and junk form entries with a light check: no Google tracking and no annoying picture puzzles.",
+    "jobs": [
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "better-auth/better-auth"
+    ],
+    "use_when": [
+      "my sign-up form gets spam",
+      "bots fill my contact form",
+      "want a captcha without tracking"
+    ],
+    "effort": "install once",
+    "first_try": "Try the widget on altcha.org, then ask your AI builder to add it to one form.",
+    "prompt": "Add ALTCHA (github.com/altcha-org/altcha) to the sign-up and contact forms in this project so bots are blocked, including the small server check it needs, and test that real submissions still work.",
+    "license": "MIT",
+    "url": "https://github.com/altcha-org/altcha",
+    "stars_at_pick": 2940,
+    "created": "2023-11-18",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
   },
   {
     "repo": "arthelokyo/astrowind",
@@ -5527,6 +6365,69 @@
     "notes": ""
   },
   {
+    "repo": "better-auth/better-auth",
+    "try_url": "https://better-auth.com",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A sign-in library that adds email and password, Google login, magic links and two-step login, keeping users in your own database.",
+    "why_for_you": "Adds proper logins to any small tool without paying for a sign-in service.",
+    "public_why": "Gives your app real accounts (sign up, log in, Google sign-in, password reset) without a paid sign-in service.",
+    "jobs": [
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "resend/react-email",
+      "supabase/supabase"
+    ],
+    "use_when": [
+      "friends need their own accounts",
+      "add Google sign-in",
+      "keep each person's data private"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to add email and Google sign-in following the Better Auth quick start.",
+    "prompt": "Add Better Auth (github.com/better-auth/better-auth) to this project with email sign-up and Google sign-in, so each user only sees their own data, and explain each step.",
+    "license": "MIT",
+    "url": "https://github.com/better-auth/better-auth",
+    "stars_at_pick": 30997,
+    "created": "2024-05-19",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "binwiederhier/ntfy",
+    "try_url": "https://ntfy.sh",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A simple free service that sends push notifications to your phone or computer with one web request.",
+    "why_for_you": "Simplest way to get a phone ping when a script, export or digest finishes.",
+    "public_why": "The easiest way to get push alerts on your phone from your app (new sign-up, error, finished job) with no account needed.",
+    "jobs": [
+      "make it production-ready",
+      "automate routine work"
+    ],
+    "pairs_with": [
+      "louislam/uptime-kuma",
+      "triggerdotdev/trigger.dev"
+    ],
+    "use_when": [
+      "want a phone alert when something happens",
+      "push notifications without building a phone app",
+      "alert me when a task finishes"
+    ],
+    "effort": "click and use",
+    "first_try": "Install the ntfy phone app, subscribe to a topic name, then send a test message to it from ntfy.sh.",
+    "prompt": "Use ntfy (github.com/binwiederhier/ntfy) so my app sends a push notification to my phone whenever a new user signs up, and walk me through subscribing on my phone first.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/binwiederhier/ntfy",
+    "stars_at_pick": 35918,
+    "created": "2021-10-23",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "chatwoot/chatwoot",
     "try_url": "https://www.chatwoot.com",
     "lane": "m",
@@ -5552,6 +6453,37 @@
     "stars_at_pick": 41043,
     "created": "2019-08-14",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "colyseus/colyseus",
+    "try_url": "https://docs.colyseus.io/",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A multiplayer game server for JavaScript that keeps players in a room in sync, with clients for web, Unity, Godot and more.",
+    "why_for_you": "Could turn last-bencher into a play-with-friends classroom game.",
+    "public_why": "Adds real-time multiplayer rooms to your small game so friends can play together, with matchmaking and shared game state.",
+    "jobs": [
+      "make games",
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "heroiclabs/nakama"
+    ],
+    "use_when": [
+      "my game should be multiplayer",
+      "friends join the same room",
+      "real-time party game"
+    ],
+    "effort": "install once",
+    "first_try": "Run npm create colyseus-app@latest, start it, and open the example room in two browser tabs.",
+    "prompt": "Add Colyseus (github.com/colyseus/colyseus) to my game so two players in different browsers can join the same room and see each other's moves live. Explain how to host it cheaply.",
+    "license": "MIT",
+    "url": "https://github.com/colyseus/colyseus",
+    "stars_at_pick": 7627,
+    "created": "2015-11-22",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -5588,6 +6520,36 @@
     "notes": ""
   },
   {
+    "repo": "cosinekitty/astronomy",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A small, accurate library that calculates where the Sun, Moon and planets are, plus moon phases, sunrise and sunset, and eclipses.",
+    "why_for_you": "A permissive (MIT) base for sky or moon-phase features in a small game or app.",
+    "public_why": "Lets your app show moon phases, sunrise times, planet positions or eclipse dates with a permissive licence and no paid service.",
+    "jobs": [
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "AstroDraw/AstroChart",
+      "g-battaglia/kerykeion"
+    ],
+    "use_when": [
+      "showing moon phase or sunrise",
+      "a stargazing or sky app",
+      "an astrology app that must avoid AGPL"
+    ],
+    "effort": "install once",
+    "first_try": "npm install astronomy-engine and print tonight's moon phase and sunrise for your city.",
+    "prompt": "Add Astronomy Engine (github.com/cosinekitty/astronomy) to my app so it shows today's moon phase, sunrise and sunset for the user's location, and explain where the numbers come from.",
+    "license": "MIT",
+    "url": "https://github.com/cosinekitty/astronomy",
+    "stars_at_pick": 1140,
+    "created": "2019-04-07",
+    "notes": "Finished library, last updated Jan 2025; still the permissive (MIT) choice for astronomy maths.",
+    "picked_on": "2026-12-06",
+    "status": "new"
+  },
+  {
     "repo": "decaporg/decap-cms",
     "try_url": "https://decapcms.org",
     "lane": "m",
@@ -5620,6 +6582,37 @@
     "notes": ""
   },
   {
+    "repo": "diegomura/react-pdf",
+    "try_url": "https://react-pdf.org",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A library that creates nicely laid-out PDF files (invoices, certificates, reports) from inside your app.",
+    "why_for_you": "Turns survey or audit results into a downloadable PDF report.",
+    "public_why": "Adds a 'Download as PDF' button that produces a clean, designed document like a receipt, certificate or report.",
+    "jobs": [
+      "build an app faster",
+      "make slides and visuals"
+    ],
+    "pairs_with": [
+      "lovell/sharp"
+    ],
+    "use_when": [
+      "users want to download a report",
+      "need invoices or certificates",
+      "print-ready summary of results"
+    ],
+    "effort": "install once",
+    "first_try": "Try the live playground on react-pdf.org and edit the sample document.",
+    "prompt": "Add react-pdf (github.com/diegomura/react-pdf) to this project and create a 'Download PDF' button that turns the current results page into a neat one-page PDF with my app's name at the top.",
+    "license": "MIT",
+    "url": "https://github.com/diegomura/react-pdf",
+    "stars_at_pick": 16873,
+    "created": "2016-10-18",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "duplicati/duplicati",
     "try_url": "https://duplicati.com",
     "lane": "m",
@@ -5645,6 +6638,95 @@
     "stars_at_pick": 15245,
     "created": "2014-08-05",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "erkamyaman/safe-anything",
+    "lane": "m",
+    "what": "A one-command security check that finds leaked keys, unsafe code, risky settings and outdated packages in your project, with the line, the reason and the fix for each.",
+    "why_for_you": "Safety check before pushing any musings repo to public GitHub.",
+    "public_why": "Catches the mistakes AI builders often make, like API keys left in the code, before strangers find them.",
+    "jobs": [
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "mikehasa/golive-skill"
+    ],
+    "use_when": [
+      "before making my repo public",
+      "before launching",
+      "worried about leaked keys"
+    ],
+    "effort": "install once",
+    "first_try": "Run the check once on your project folder and read the high and critical findings.",
+    "prompt": "Run safe-anything (github.com/erkamyaman/safe-anything) on this project, explain each high or critical problem in plain words, and fix leaked keys and unsafe code first. Tell me before changing anything.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/erkamyaman/safe-anything",
+    "stars_at_pick": 1015,
+    "created": "2026-11-22",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "firefly-iii/firefly-iii",
+    "try_url": "https://demo.firefly-iii.org/",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A self-hosted personal finance manager for tracking spending, budgets, categories and reports.",
+    "why_for_you": "Reference for budgets and spend reports if a money-tracking musing comes up.",
+    "public_why": "Run it for your own money, or study how budgets, categories, recurring bills and reports should work in a finance app.",
+    "jobs": [
+      "build an app faster",
+      "analyse data"
+    ],
+    "pairs_with": [
+      "actualbudget/actual"
+    ],
+    "use_when": [
+      "building a budget or expense app",
+      "need a reference for money reports"
+    ],
+    "effort": "needs setup",
+    "first_try": "Open demo.firefly-iii.org and add a budget and three transactions to see the reports.",
+    "prompt": "Help me run Firefly III (github.com/firefly-iii/firefly-iii) the simplest free way, import my bank CSV, and set up monthly budgets with a spending report. Explain each step.",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/firefly-iii/firefly-iii",
+    "stars_at_pick": 25408,
+    "created": "2014-06-28",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "fullcalendar/fullcalendar",
+    "try_url": "https://fullcalendar.io",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A full calendar view (month, week, day) with drag-and-drop events for your app.",
+    "why_for_you": "Calendar view for scheduling visits, posts or episodes.",
+    "public_why": "Adds a real calendar screen where users see their events, bookings or habits and drag them around.",
+    "jobs": [
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "triggerdotdev/trigger.dev"
+    ],
+    "use_when": [
+      "show items on a calendar",
+      "users book or schedule things",
+      "drag events to new dates"
+    ],
+    "effort": "install once",
+    "first_try": "Open the FullCalendar demos and drag an event to a new day in month view.",
+    "prompt": "Add FullCalendar (github.com/fullcalendar/fullcalendar) to my app, using the free version, showing my saved items on a month view where users can drag them to a new date and it saves.",
+    "license": "MIT",
+    "url": "https://github.com/fullcalendar/fullcalendar",
+    "stars_at_pick": 20819,
+    "created": "2009-11-22",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -5739,6 +6821,37 @@
     "notes": ""
   },
   {
+    "repo": "gorse-io/gorse",
+    "try_url": "https://play.gorse.io/",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A ready recommendation engine: feed it your users, items and likes, and it returns 'you might also like' lists for each person.",
+    "why_for_you": "Could rank ideas or readings for each user in a hobby app without writing any maths.",
+    "public_why": "Gives your app real 'recommended for you' and 'similar items' lists without building a recommender yourself.",
+    "jobs": [
+      "build an app faster",
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "supabase/supabase"
+    ],
+    "use_when": [
+      "my app needs 'you might also like'",
+      "matching people or items",
+      "showing a personal feed"
+    ],
+    "effort": "needs setup",
+    "first_try": "Open the playground at play.gorse.io and look at how items, users and feedback turn into recommendations.",
+    "prompt": "Set up Gorse (github.com/gorse-io/gorse) for my app the simplest free way, load my items and user likes into it, and show a 'recommended for you' list on the home page. Explain each step.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/gorse-io/gorse",
+    "stars_at_pick": 9949,
+    "created": "2018-08-14",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "harlan-zw/unlighthouse",
     "try_url": "https://unlighthouse.dev",
     "lane": "m",
@@ -5802,6 +6915,69 @@
     "notes": ""
   },
   {
+    "repo": "heroiclabs/nakama",
+    "try_url": "https://heroiclabs.com/docs",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A ready game backend with player accounts, leaderboards, tournaments, chat, friends and matchmaking.",
+    "why_for_you": "Leaderboards and accounts for a game like last-bencher without building them.",
+    "public_why": "Gives your game the social parts players expect (scores, leaderboards, friends, chat) in one server instead of building each one.",
+    "jobs": [
+      "make games",
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "colyseus/colyseus"
+    ],
+    "use_when": [
+      "my game needs a leaderboard",
+      "player accounts and friends",
+      "weekly tournaments"
+    ],
+    "effort": "needs setup",
+    "first_try": "Run Nakama with its docker-compose file and open the developer console in the browser.",
+    "prompt": "Set up Nakama (github.com/heroiclabs/nakama) for my game the simplest way, then add player sign-in and a global leaderboard that shows the top ten scores. Explain each step.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/heroiclabs/nakama",
+    "stars_at_pick": 13815,
+    "created": "2017-01-13",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "instantdb/instant",
+    "try_url": "https://www.instantdb.com",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A ready backend where your app's data updates live on every phone and laptop at once, with sign-in and offline support built in.",
+    "why_for_you": "Lets a quick app prototype share live data across a team without building a server.",
+    "public_why": "Turns a single-device hobby app into one friends can use together, with changes showing up instantly for everyone.",
+    "jobs": [
+      "build an app faster",
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "better-auth/better-auth",
+      "ueberdosis/tiptap"
+    ],
+    "use_when": [
+      "friends should see each other's updates live",
+      "app data is stuck in one browser",
+      "want sync without running a server"
+    ],
+    "effort": "install once",
+    "first_try": "Create a free app on instantdb.com and copy the app ID into your project.",
+    "prompt": "Add InstantDB (github.com/instantdb/instant) to this project so my app's data saves online and updates live on every signed-in device, then show me two browser windows staying in sync.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/instantdb/instant",
+    "stars_at_pick": 10588,
+    "created": "2024-08-19",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "JonasHiltl/openchangelog",
     "try_url": "https://openchangelog.com",
     "lane": "m",
@@ -5828,6 +7004,37 @@
     "stars_at_pick": 346,
     "created": "2024-04-21",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "kozakdenys/qr-code-styling",
+    "try_url": "https://qr-code-styling.com",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A library that makes good-looking QR codes with your logo, colours and rounded dots, downloadable as images.",
+    "why_for_you": "Branded QR codes for sampling cards, events or a podcast page.",
+    "public_why": "Lets your app create branded QR codes (with logo and colours) for sharing a page, invite or ticket.",
+    "jobs": [
+      "build an app faster",
+      "make it look good"
+    ],
+    "pairs_with": [
+      "dubinc/dub.link"
+    ],
+    "use_when": [
+      "share my app with a QR code",
+      "make tickets or invites",
+      "want a QR with my logo"
+    ],
+    "effort": "install once",
+    "first_try": "Design a QR code with your logo on qr-code-styling.com and download it.",
+    "prompt": "Add QR Code Styling (github.com/kozakdenys/qr-code-styling) to this project so each item gets a share QR code with my logo and colours, plus a button to download it as a PNG.",
+    "license": "MIT",
+    "url": "https://github.com/kozakdenys/qr-code-styling",
+    "stars_at_pick": 2997,
+    "created": "2019-08-07",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -5893,6 +7100,37 @@
     "notes": ""
   },
   {
+    "repo": "lovell/sharp",
+    "try_url": "https://sharp.pixelplumbing.com",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A fast image tool that resizes, compresses and converts uploaded photos (for example to small WebP files) inside your app.",
+    "why_for_you": "Shrinks shelf or audit photos before storing them.",
+    "public_why": "Makes user-uploaded photos load fast by resizing and compressing them automatically, saving storage and bandwidth.",
+    "jobs": [
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "diegomura/react-pdf",
+      "transloadit/uppy"
+    ],
+    "use_when": [
+      "uploaded photos are huge",
+      "pages load slowly because of images",
+      "need thumbnails"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to add sharp and resize one test image to an 800px-wide WebP.",
+    "prompt": "Add sharp (github.com/lovell/sharp) to this project so every photo users upload is resized to a sensible width and saved as a small WebP file with a thumbnail.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/lovell/sharp",
+    "stars_at_pick": 32899,
+    "created": "2013-08-19",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "mdn/mdn-http-observatory",
     "try_url": "https://developer.mozilla.org/en-US/observatory/",
     "lane": "m",
@@ -5919,6 +7157,67 @@
     "stars_at_pick": 150,
     "created": "2024-06-25",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "mealie-recipes/mealie",
+    "try_url": "https://demo.mealie.io/",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A self-hosted recipe manager with meal planning and shopping lists, which can import a recipe just from its web link.",
+    "why_for_you": "A full reference for any food or meal-planning musing, and a ready app to run for yourself.",
+    "public_why": "Run it as your recipe and meal-plan app, or study it for how recipe import, weekly plans and shopping lists should work.",
+    "jobs": [
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "hhursev/recipe-scrapers",
+      "openfoodfacts/openfoodfacts-server"
+    ],
+    "use_when": [
+      "building a recipe or meal-plan app",
+      "want a shopping list from recipes"
+    ],
+    "effort": "needs setup",
+    "first_try": "Open demo.mealie.io, import a recipe from a URL and add it to a weekly meal plan.",
+    "prompt": "Help me run Mealie (github.com/mealie-recipes/mealie) the simplest free way, then import five recipes from links and build a weekly meal plan with a shopping list. Explain each step.",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/mealie-recipes/mealie",
+    "stars_at_pick": 14086,
+    "created": "2020-12-07",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "meilisearch/meilisearch",
+    "try_url": "https://www.meilisearch.com",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A fast search engine that gives your app a search box with typo-tolerant, instant results.",
+    "why_for_you": "Good for searching big outlet or product lists by name, even with misspellings.",
+    "public_why": "Gives your app a proper search bar that forgives typos and shows results as you type, once your data grows large.",
+    "jobs": [
+      "build an app faster",
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "oramasearch/orama"
+    ],
+    "use_when": [
+      "search finds nothing when users misspell",
+      "thousands of items to search",
+      "want search-as-you-type"
+    ],
+    "effort": "needs setup",
+    "first_try": "Start the free cloud trial (or one Docker command), add a sample JSON file and search it in the built-in preview.",
+    "prompt": "Set up Meilisearch (github.com/meilisearch/meilisearch) the simplest free way and connect it to my app so the search box shows instant, typo-tolerant results, step by step.",
+    "license": "MIT",
+    "url": "https://github.com/meilisearch/meilisearch",
+    "stars_at_pick": 60119,
+    "created": "2018-04-23",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -5953,6 +7252,38 @@
     "notes": ""
   },
   {
+    "repo": "mikehasa/golive-skill",
+    "try_url": "https://trytofu.ai/",
+    "lane": "m",
+    "what": "An add-on for AI builders that takes a finished app live on your own accounts: hosting, database, sign-in, domain, email and test payments, asking before every change.",
+    "why_for_you": "Path from a local musings build to a live Vercel app with a domain.",
+    "public_why": "Covers the scary part between 'it works on my laptop' and 'real people can use it', step by step, with your approval at each write. Early alpha.",
+    "jobs": [
+      "make it production-ready",
+      "extend Claude"
+    ],
+    "pairs_with": [
+      "erkamyaman/safe-anything",
+      "supabase/supabase"
+    ],
+    "use_when": [
+      "app works locally, want it online",
+      "adding a domain and email",
+      "setting up payments in test mode"
+    ],
+    "effort": "install once",
+    "first_try": "Install the skill and ask it only to plan (not apply) what your app needs to go live; read the plan.",
+    "prompt": "Install GoLive (github.com/mikehasa/golive-skill) and make a plan to put my app online with hosting, a database and a custom domain. Show me the plan and wait for my approval before changing any account.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/mikehasa/golive-skill",
+    "stars_at_pick": 1658,
+    "created": "2026-09-23",
+    "notes": "Early alpha; it asks before each change to your accounts.",
+    "picked_on": "2026-12-06",
+    "status": "new"
+  },
+  {
     "repo": "nisrulz/app-privacy-policy-generator",
     "try_url": "https://app-privacy-policy-generator.nisrulz.com/",
     "lane": "m",
@@ -5979,6 +7310,129 @@
     "stars_at_pick": 5018,
     "created": "2017-02-21",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "novuhq/novu",
+    "try_url": "https://novu.co",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A notification service that sends in-app alerts, emails, SMS and push messages from one place, with a ready bell-icon inbox you drop into your app.",
+    "why_for_you": "One place to send reminders and alerts from any small app by email or in-app.",
+    "public_why": "Adds a proper notification bell plus email and push reminders to your app without wiring each channel yourself.",
+    "jobs": [
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "binwiederhier/ntfy",
+      "resend/react-email",
+      "triggerdotdev/trigger.dev"
+    ],
+    "use_when": [
+      "users should get reminders",
+      "want a notification bell in my app",
+      "send email and in-app alerts together"
+    ],
+    "effort": "needs setup",
+    "first_try": "Create a free Novu cloud account and send a test in-app notification from the dashboard.",
+    "prompt": "Set up Novu (github.com/novuhq/novu) on its free cloud plan and add a notification bell to my app that shows a welcome message when someone signs up, step by step.",
+    "license": "MIT",
+    "url": "https://github.com/novuhq/novu",
+    "stars_at_pick": 40468,
+    "created": "2021-08-26",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "open-meteo/open-meteo",
+    "try_url": "https://open-meteo.com",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A free weather service with forecasts, past weather and air quality for any latitude and longitude, with no API key needed.",
+    "why_for_you": "Weather by lat-long to join with outlet or visit data.",
+    "public_why": "Adds weather forecasts or history to your app with no sign-up or key. Free for non-commercial use; commercial use needs a paid plan.",
+    "jobs": [
+      "build an app faster",
+      "find data"
+    ],
+    "pairs_with": [
+      "keplergl/kepler.gl"
+    ],
+    "use_when": [
+      "my app shows weather",
+      "weather for a location",
+      "past weather for my data"
+    ],
+    "effort": "click and use",
+    "first_try": "Open the docs at open-meteo.com, pick your city and copy the sample forecast URL.",
+    "prompt": "Add Open-Meteo (github.com/open-meteo/open-meteo) to my app so it shows a 7-day forecast for the user's location, with the required credit line, for non-commercial use.",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/open-meteo/open-meteo",
+    "stars_at_pick": 6774,
+    "created": "2021-06-24",
+    "notes": "The free API is for non-commercial use; data is CC BY 4.0.",
+    "picked_on": "2026-12-06",
+    "status": "new"
+  },
+  {
+    "repo": "open-spaced-repetition/ts-fsrs",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A small library that schedules flashcard reviews with FSRS, the modern spaced-repetition method used by Anki.",
+    "why_for_you": "Spaced repetition for a learning or quiz musing in one install.",
+    "public_why": "Gives your learning or quiz app smart review timing, so users see each card right before they would forget it.",
+    "jobs": [
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "ankitects/anki",
+      "mawoka-myblock/ClassQuiz"
+    ],
+    "use_when": [
+      "building a flashcard app",
+      "users should review at the right time",
+      "language or exam practice app"
+    ],
+    "effort": "install once",
+    "first_try": "npm install ts-fsrs and schedule a sample card through four ratings.",
+    "prompt": "Add ts-fsrs (github.com/open-spaced-repetition/ts-fsrs) to my flashcard app so each card's next review date is set from the user's Again, Hard, Good or Easy answer and saved per user.",
+    "license": "MIT",
+    "url": "https://github.com/open-spaced-repetition/ts-fsrs",
+    "stars_at_pick": 904,
+    "created": "2023-03-05",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "oramasearch/orama",
+    "try_url": "https://orama.com",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A small search library that runs right inside the web page, so you get full search with no server to run.",
+    "why_for_you": "Quick search over a few thousand rows (products, notes, outlets) inside a static page.",
+    "public_why": "The easiest way to add good search to a small app or static site: no server, no account, just added to the project.",
+    "jobs": [
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "meilisearch/meilisearch"
+    ],
+    "use_when": [
+      "small app needs a search box",
+      "site is static with no backend",
+      "want search without paying for a service"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to add Orama and index the app's existing list of items.",
+    "prompt": "Add Orama (github.com/oramasearch/orama) to this project so my app has a search box that finds items by any word, even with small typos, without needing a server.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/oramasearch/orama",
+    "stars_at_pick": 10633,
+    "created": "2022-05-10",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -6229,6 +7683,37 @@
     "notes": ""
   },
   {
+    "repo": "seanmorley15/AdventureLog",
+    "try_url": "https://demo.adventurelog.app",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A self-hosted travel app for planning trips day by day, logging places visited and seeing them on a world map.",
+    "why_for_you": "A reference for map-plus-itinerary screens in any travel musing.",
+    "public_why": "Run it for your trips, or study how a good trip planner handles itineraries, flights, lodging, checklists and shared maps.",
+    "jobs": [
+      "build an app faster",
+      "map locations"
+    ],
+    "pairs_with": [
+      "umap-project/umap"
+    ],
+    "use_when": [
+      "building a trip planner",
+      "show visited places on a map",
+      "plan a multi-day itinerary"
+    ],
+    "effort": "needs setup",
+    "first_try": "Open demo.adventurelog.app and build a three-day trip with places on the map.",
+    "prompt": "Help me run AdventureLog (github.com/seanmorley15/AdventureLog) the simplest free way, then plan a three-day trip with places on the map and invite a friend to edit it.",
+    "license": "GPL-3.0",
+    "url": "https://github.com/seanmorley15/AdventureLog",
+    "stars_at_pick": 3937,
+    "created": "2024-03-29",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "sethcottle/littlelink",
     "try_url": "https://littlelink.io",
     "lane": "m",
@@ -6258,6 +7743,66 @@
     "picked_on": "2026-12-05",
     "status": "new",
     "notes": ""
+  },
+  {
+    "repo": "sherotree/free-backlink-sources",
+    "try_url": "https://www.uwarp.design/launch",
+    "lane": "m",
+    "what": "A ranked list of 284 free or freemium places to submit a new product (launch sites, tool directories, communities), with traffic, domain rating and submit links.",
+    "why_for_you": "Launch checklist for a finished musings app.",
+    "public_why": "Once your app is live, this tells you where to list it so people can find it, starting with the places worth the effort.",
+    "jobs": [
+      "make it production-ready",
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "boringmarketer/boring-marketing-skills"
+    ],
+    "use_when": [
+      "app is live, nobody knows",
+      "planning a launch day",
+      "want my app found on Google"
+    ],
+    "effort": "click and use",
+    "first_try": "Open the live directory, filter to free, and prepare a tagline, short description, logo and screenshots for the top five.",
+    "prompt": "Use the Free Backlink Sources list (github.com/sherotree/free-backlink-sources) to pick the ten best free places to launch my app, and write the tagline, short description and submission text for each.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/sherotree/free-backlink-sources",
+    "stars_at_pick": 55,
+    "created": "2026-09-07",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "sums001/OpenInbox",
+    "lane": "m",
+    "what": "Free business email (you@yourapp.com) with unlimited mailboxes and aliases, deployed with one click into your own free Cloudflare account. Still in beta.",
+    "why_for_you": "A hello@ address for each musings project without paying per inbox.",
+    "public_why": "Your app gets a professional support or hello address on its own domain for free, which makes it look trustworthy.",
+    "jobs": [
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "marclou/mailcheap"
+    ],
+    "use_when": [
+      "need a support email for my app",
+      "have a domain, no email",
+      "multiple projects need addresses"
+    ],
+    "effort": "needs setup",
+    "first_try": "Try the one-click Deploy to Cloudflare on a spare domain and create one hello@ mailbox.",
+    "prompt": "Walk me through setting up OpenInbox (github.com/sums001/OpenInbox) on my free Cloudflare account so my app's domain gets a hello@ email address, step by step. It is in beta, so start with a spare domain.",
+    "license": "MIT",
+    "type": "latest",
+    "url": "https://github.com/sums001/OpenInbox",
+    "stars_at_pick": 471,
+    "created": "2026-10-23",
+    "notes": "Beta; try it on a spare domain first.",
+    "picked_on": "2026-12-06",
+    "status": "new"
   },
   {
     "repo": "supabase/supabase",
@@ -6351,6 +7896,38 @@
     "notes": ""
   },
   {
+    "repo": "triggerdotdev/trigger.dev",
+    "try_url": "https://trigger.dev",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A service for running tasks in the background or on a schedule, like morning emails or slow AI jobs, with retries and a dashboard.",
+    "why_for_you": "Runs a daily digest or scheduled data pull without keeping a computer on.",
+    "public_why": "Lets your app do things on a timer or in the background (daily reminders, weekly summaries, slow AI jobs) without timing out.",
+    "jobs": [
+      "make it production-ready",
+      "automate routine work"
+    ],
+    "pairs_with": [
+      "binwiederhier/ntfy",
+      "novuhq/novu"
+    ],
+    "use_when": [
+      "send a reminder every morning",
+      "a slow task keeps timing out",
+      "run something every week"
+    ],
+    "effort": "needs setup",
+    "first_try": "Sign up for Trigger.dev cloud and run the hello-world task from its quick start.",
+    "prompt": "Set up Trigger.dev (github.com/triggerdotdev/trigger.dev) on its free cloud plan so my app sends a summary email every morning at 8, step by step, and tell me before changing anything.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/triggerdotdev/trigger.dev",
+    "stars_at_pick": 16894,
+    "created": "2022-11-30",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "tw93/Pake",
     "try_url": "https://github.com/tw93/Pake/releases",
     "lane": "m",
@@ -6376,6 +7953,38 @@
     "stars_at_pick": 64258,
     "created": "2022-10-14",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "ueberdosis/tiptap",
+    "try_url": "https://tiptap.dev",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A rich-text editor you add to your app so users can write with bold, lists, headings, links and images, like a mini Notion.",
+    "why_for_you": "A proper writing box for a notes, journal or script-drafting app.",
+    "public_why": "Replaces a plain text box with a proper writing editor (formatting, lists, images) that feels professional.",
+    "jobs": [
+      "build an app faster",
+      "make it look good"
+    ],
+    "pairs_with": [
+      "instantdb/instant",
+      "yjs/yjs"
+    ],
+    "use_when": [
+      "users write notes or posts",
+      "plain text box feels basic",
+      "want Notion-like editing"
+    ],
+    "effort": "install once",
+    "first_try": "Try the editor on tiptap.dev, then ask your AI builder to swap one text box for it.",
+    "prompt": "Add Tiptap (github.com/ueberdosis/tiptap) to this project, using only the free open-source parts, so the notes box supports bold, headings, lists and links, and saves the formatted text.",
+    "license": "MIT",
+    "url": "https://github.com/ueberdosis/tiptap",
+    "stars_at_pick": 39225,
+    "created": "2018-08-20",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -6406,6 +8015,36 @@
     "stars_at_pick": 17225,
     "created": "2020-08-08",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "usememos/memos",
+    "try_url": "https://demo.usememos.com",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A lightweight self-hosted notes and journal app that keeps short entries on a personal timeline, private or shared.",
+    "why_for_you": "A quick self-hosted journal, and a reference for timeline-style entry apps.",
+    "public_why": "A ready journal or quick-notes app you can run, or a reference for timeline entries, tags and sharing in your own journal app.",
+    "jobs": [
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "iSoron/uhabits"
+    ],
+    "use_when": [
+      "building a journal app",
+      "quick daily notes",
+      "private timeline of thoughts"
+    ],
+    "effort": "install once",
+    "first_try": "Open demo.usememos.com and write three tagged entries.",
+    "prompt": "Help me run Memos (github.com/usememos/memos) the simplest free way as my private journal, set up tags for mood and work, and show me how to back it up.",
+    "license": "MIT",
+    "url": "https://github.com/usememos/memos",
+    "stars_at_pick": 64902,
+    "created": "2021-12-08",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -6500,6 +8139,37 @@
     "notes": ""
   },
   {
+    "repo": "yjs/yjs",
+    "try_url": "https://yjs.dev",
+    "lane": "m",
+    "type": "evergreen",
+    "what": "A library that lets several people edit the same text, board or list at the same time without overwriting each other.",
+    "why_for_you": "Useful if a shared notes or planning tool ever needs Google-Docs-style co-editing.",
+    "public_why": "Adds real-time co-editing, like Google Docs, to a notes, whiteboard or planner app.",
+    "jobs": [
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "instantdb/instant",
+      "ueberdosis/tiptap"
+    ],
+    "use_when": [
+      "two people edit the same document",
+      "want live cursors and co-editing",
+      "changes keep overwriting each other"
+    ],
+    "effort": "install once",
+    "first_try": "Open the demos on yjs.dev and try the shared text editor in two browser tabs.",
+    "prompt": "Add Yjs (github.com/yjs/yjs) to this project so two people can edit the same note at once without losing changes, using the simplest free sync option, and explain each step.",
+    "license": "MIT",
+    "url": "https://github.com/yjs/yjs",
+    "stars_at_pick": 23143,
+    "created": "2014-07-29",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "YUZU-Hub/appscreen",
     "try_url": "https://yuzu-hub.github.io/appscreen/",
     "lane": "m",
@@ -6561,6 +8231,69 @@
     "notes": ""
   },
   {
+    "repo": "chroma-core/chroma",
+    "try_url": "https://www.trychroma.com",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "An easy database for AI search: store text as meaning-vectors and find the closest matches.",
+    "why_for_you": "Search across notes or survey verbatims by meaning, not exact words.",
+    "public_why": "The simplest way to add 'search by meaning' or 'find similar items' to an app; runs locally or on a hosted free credit.",
+    "jobs": [
+      "build an app faster",
+      "use open AI models"
+    ],
+    "pairs_with": [
+      "hf:sentence-transformers/all-MiniLM-L6-v2",
+      "vercel/ai"
+    ],
+    "use_when": [
+      "I want search that understands what people mean",
+      "my chatbot should answer from my own documents",
+      "show similar items"
+    ],
+    "effort": "install once",
+    "first_try": "Have your AI builder load 50 of your notes into a local Chroma collection and run one search.",
+    "prompt": "Add Chroma (github.com/chroma-core/chroma) to my app so users can search my saved notes by meaning, start with a local database and 50 sample entries, and show me one test search.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/chroma-core/chroma",
+    "stars_at_pick": 29831,
+    "created": "2022-10-05",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "google-ai-edge/mediapipe",
+    "try_url": "https://google-ai-edge.github.io/mediapipe-samples-web/#/home",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "Google's ready AI parts that detect faces, hands, body pose and objects live from a camera, in the browser or on a phone.",
+    "why_for_you": "Hand or face gestures as game controls.",
+    "public_why": "Adds camera tricks to an app (hand gestures, face filters, pose for fitness counts) that run on the user's device for free.",
+    "jobs": [
+      "make games",
+      "use open AI models"
+    ],
+    "pairs_with": [
+      "huggingface/transformers.js"
+    ],
+    "use_when": [
+      "control my game with hand gestures",
+      "count exercise reps from the camera",
+      "add face filters"
+    ],
+    "effort": "install once",
+    "first_try": "Open the web demos, try hand tracking, then ask your AI builder to add it to one page.",
+    "prompt": "Add MediaPipe (github.com/google-ai-edge/mediapipe) hand tracking to my web app so the webcam detects a raised hand and triggers an action, running fully in the browser, and explain each step.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/google-ai-edge/mediapipe",
+    "stars_at_pick": 38037,
+    "created": "2019-06-13",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "gradio-app/gradio",
     "try_url": "https://www.gradio.app",
     "lane": "n",
@@ -6589,6 +8322,37 @@
     "stars_at_pick": 44243,
     "created": "2018-12-19",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "hf:ACE-Music/Ace-Step-v1.5",
+    "url": "https://huggingface.co/spaces/ACE-Music/Ace-Step-v1.5",
+    "hf_kind": "space",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A free online demo of an open music generator that makes full songs or instrumentals from a text description.",
+    "why_for_you": "Background music for a game or a podcast intro.",
+    "public_why": "Make background music, jingles or game soundtracks for your project from a description, with an MIT-licensed model.",
+    "jobs": [
+      "make games",
+      "make podcasts and content"
+    ],
+    "pairs_with": [
+      "audacity/audacity"
+    ],
+    "use_when": [
+      "my game needs background music",
+      "a jingle for my app or podcast",
+      "sound loops for a video"
+    ],
+    "effort": "click and use",
+    "first_try": "Open the Space, describe a 30-second calm instrumental, and download it.",
+    "prompt": "Write three music descriptions for my project (menu loop, win jingle, calm background), then walk me through making them in the ACE-Step demo (huggingface.co/spaces/ACE-Music/Ace-Step-v1.5) and adding them to my app.",
+    "license": "mit",
+    "stars_at_pick": 604,
+    "created": "2026-01-24",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -6785,6 +8549,37 @@
     "notes": ""
   },
   {
+    "repo": "hf:facebook/bart-large-cnn",
+    "url": "https://huggingface.co/facebook/bart-large-cnn",
+    "hf_kind": "model",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A well-known model that shortens long articles or notes into a short summary.",
+    "why_for_you": "Shorten long notes or articles into digest-sized blurbs.",
+    "public_why": "A free, offline way to give an app 'summarise this' for articles, reviews or notes without paying for an AI service.",
+    "jobs": [
+      "use open AI models",
+      "make podcasts and content"
+    ],
+    "pairs_with": [
+      "hf:sentence-transformers/all-MiniLM-L6-v2"
+    ],
+    "use_when": [
+      "summarise long articles in my app",
+      "short previews for saved links",
+      "TL;DR for user notes"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to summarise one long article with it and compare to the original.",
+    "prompt": "Add BART summarisation (huggingface.co/facebook/bart-large-cnn) to my project so each saved article gets a three-sentence summary, and show me the result for one example article.",
+    "license": "mit",
+    "stars_at_pick": 1653,
+    "created": "2022-03-02",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "hf:facebook/bart-large-mnli",
     "url": "https://huggingface.co/facebook/bart-large-mnli",
     "hf_kind": "model",
@@ -6812,6 +8607,38 @@
     "stars_at_pick": 1634,
     "created": "2022-03-02",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "hf:Falconsai/nsfw_image_detection",
+    "url": "https://huggingface.co/Falconsai/nsfw_image_detection",
+    "hf_kind": "model",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A small model that flags adult images so they can be blocked before showing in an app.",
+    "why_for_you": "Safety check for any app where people upload photos.",
+    "public_why": "A simple safety filter for apps where users upload pictures, such as profiles, galleries or photo contests.",
+    "jobs": [
+      "use open AI models",
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "hf:Qwen/Qwen3Guard-Gen-0.6B",
+      "transloadit/uppy"
+    ],
+    "use_when": [
+      "users can upload photos",
+      "I need to keep my app family-friendly",
+      "moderate profile pictures"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to check five test images and print safe or unsafe for each.",
+    "prompt": "Add the NSFW image detector (huggingface.co/Falconsai/nsfw_image_detection) to my app so uploaded photos are checked and unsafe ones are held back, and test it on a few sample images.",
+    "license": "apache-2.0",
+    "stars_at_pick": 1198,
+    "created": "2023-10-13",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -6880,6 +8707,38 @@
     "notes": ""
   },
   {
+    "repo": "hf:google/siglip2-base-patch16-224",
+    "url": "https://huggingface.co/google/siglip2-base-patch16-224",
+    "hf_kind": "model",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "Sorts images into any labels you type (like 'shoe', 'bottle', 'receipt') without training a model.",
+    "why_for_you": "Auto-tag product or shelf photos by category.",
+    "public_why": "Lets an app auto-tag or sort photos into your own categories right away, and search photos with words.",
+    "jobs": [
+      "use open AI models",
+      "run field audits"
+    ],
+    "pairs_with": [
+      "hf:vikhyatk/moondream2",
+      "qdrant/qdrant"
+    ],
+    "use_when": [
+      "auto-tag uploaded photos",
+      "sort pictures into my own categories",
+      "search images by typing words"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to score three photos against five labels you write.",
+    "prompt": "Add SigLIP 2 (huggingface.co/google/siglip2-base-patch16-224) to my app so uploaded photos are tagged with the best match from my own list of labels, and show results for three test photos.",
+    "license": "apache-2.0",
+    "stars_at_pick": 163,
+    "created": "2025-02-17",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "hf:hexgrad/Kokoro-82M",
     "url": "https://huggingface.co/hexgrad/Kokoro-82M",
     "hf_kind": "model",
@@ -6914,6 +8773,37 @@
     "notes": ""
   },
   {
+    "repo": "hf:HuggingFaceTB/SmolVLM-256M-Instruct",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct",
+    "hf_kind": "model",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A tiny image-and-text model that can describe pictures and read simple documents, small enough for a browser or phone.",
+    "why_for_you": "Image descriptions on weak hardware or offline.",
+    "public_why": "The smallest useful model for describing images or reading simple pages, so photo features work offline or in the browser.",
+    "jobs": [
+      "use open AI models"
+    ],
+    "pairs_with": [
+      "hf:vikhyatk/moondream2",
+      "huggingface/transformers.js"
+    ],
+    "use_when": [
+      "image captions that work offline",
+      "describe photos on a phone or cheap laptop",
+      "read a simple document photo"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to caption one image with it and time how long it takes.",
+    "prompt": "Add SmolVLM (huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct) to my app to describe uploaded pictures on the user's device without a server, and show me a caption for one test image.",
+    "license": "apache-2.0",
+    "stars_at_pick": 428,
+    "created": "2025-01-17",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "hf:microsoft/Florence-2-large",
     "url": "https://huggingface.co/microsoft/Florence-2-large",
     "hf_kind": "model",
@@ -6942,6 +8832,38 @@
     "stars_at_pick": 1864,
     "created": "2024-06-15",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "hf:microsoft/Phi-4-mini-instruct",
+    "url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+    "hf_kind": "model",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A small open language model that runs on a laptop and is good at following instructions and giving neat JSON answers.",
+    "why_for_you": "Turn messy text into clean structured fields offline.",
+    "public_why": "A free local model for turning messy text into tidy fields (names, dates, amounts) your app can save, with no API bill.",
+    "jobs": [
+      "use open AI models",
+      "analyse data"
+    ],
+    "pairs_with": [
+      "ollama/ollama",
+      "vercel/ai"
+    ],
+    "use_when": [
+      "pull fields out of messy text",
+      "my app needs AI but no paid API",
+      "fill a form from a pasted message"
+    ],
+    "effort": "install once",
+    "first_try": "Run it through a local model app and ask for JSON from one messy paragraph.",
+    "prompt": "Help me run Phi-4-mini (huggingface.co/microsoft/Phi-4-mini-instruct) on my computer and connect it to my app so pasted text is turned into clean JSON with name, date and amount fields.",
+    "license": "mit",
+    "stars_at_pick": 889,
+    "created": "2025-02-19",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -6980,6 +8902,37 @@
     "notes": ""
   },
   {
+    "repo": "hf:papluca/xlm-roberta-base-language-detection",
+    "url": "https://huggingface.co/papluca/xlm-roberta-base-language-detection",
+    "hf_kind": "model",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A model that tells which of 20 languages a piece of text is written in.",
+    "why_for_you": "Sort mixed-language comments before analysis.",
+    "public_why": "Lets an app spot the language of a message so it can route, translate or filter it, useful for multilingual users.",
+    "jobs": [
+      "use open AI models",
+      "collect consumer voice"
+    ],
+    "pairs_with": [
+      "hf:ai4bharat/indictrans2-en-indic-1B"
+    ],
+    "use_when": [
+      "users write in different languages",
+      "sort feedback by language",
+      "send text to the right translator"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to label ten sample sentences in different languages.",
+    "prompt": "Add the language detector (huggingface.co/papluca/xlm-roberta-base-language-detection) to my app so each incoming message is tagged with its language, and test it on ten sentences in different languages.",
+    "license": "mit",
+    "stars_at_pick": 377,
+    "created": "2022-03-02",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "hf:Qwen/Qwen3.5-4B",
     "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
     "hf_kind": "model",
@@ -7008,6 +8961,38 @@
     "stars_at_pick": 1286,
     "created": "2026-02-27",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "hf:Qwen/Qwen3Guard-Gen-0.6B",
+    "url": "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B",
+    "hf_kind": "model",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A small safety model that checks text, from users or from an AI, and labels it safe, unsafe or borderline.",
+    "why_for_you": "Keep a public persona chat or comment box clean.",
+    "public_why": "Lets an app with user posts or an AI chat block harmful or abusive text, in many languages, with a model small enough for a laptop.",
+    "jobs": [
+      "use open AI models",
+      "make it production-ready"
+    ],
+    "pairs_with": [
+      "hf:Falconsai/nsfw_image_detection",
+      "vercel/ai"
+    ],
+    "use_when": [
+      "people can post comments in my app",
+      "my AI chat must not say harmful things",
+      "I need basic content moderation"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to run 10 sample messages through it and show the safety label for each.",
+    "prompt": "Add Qwen3Guard (huggingface.co/Qwen/Qwen3Guard-Gen-0.6B) to my app to check user messages and AI replies before they appear, block unsafe ones, and show me results on ten test messages.",
+    "license": "apache-2.0",
+    "stars_at_pick": 98,
+    "created": "2025-09-23",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -7045,6 +9030,72 @@
     "notes": ""
   },
   {
+    "repo": "hf:sentence-transformers/all-MiniLM-L6-v2",
+    "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+    "hf_kind": "model",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A small, fast model that turns sentences into numbers so you can find texts that mean the same thing.",
+    "why_for_you": "Group similar consumer comments or match product names across lists.",
+    "public_why": "The most-used small model for 'find similar', duplicate spotting and matching; runs on a laptop or even in the browser.",
+    "jobs": [
+      "use open AI models",
+      "analyse data"
+    ],
+    "pairs_with": [
+      "chroma-core/chroma",
+      "huggingface/transformers.js",
+      "qdrant/qdrant"
+    ],
+    "use_when": [
+      "find duplicate or similar entries",
+      "match items between two lists",
+      "power search by meaning"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to embed 20 sample sentences and print the 3 closest matches for one of them.",
+    "prompt": "Add all-MiniLM-L6-v2 (huggingface.co/sentence-transformers/all-MiniLM-L6-v2) to my project to find the most similar entries in my list, and show me the top three matches for one example.",
+    "license": "apache-2.0",
+    "stars_at_pick": 5863,
+    "created": "2022-03-02",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "hf:Tongyi-MAI/Z-Image-Turbo",
+    "url": "https://huggingface.co/spaces/Tongyi-MAI/Z-Image-Turbo",
+    "hf_kind": "space",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A free online demo of a fast, open image generator that makes realistic pictures and handles text in images well.",
+    "why_for_you": "Quick art and icons for games and decks.",
+    "public_why": "Make images for your app (backgrounds, illustrations, placeholder product shots) for free, with a licence that allows commercial use.",
+    "jobs": [
+      "make it look good",
+      "make games",
+      "make slides and visuals"
+    ],
+    "pairs_with": [
+      "hf:ZhengPeng7/BiRefNet",
+      "upscayl/upscayl"
+    ],
+    "use_when": [
+      "I need images for my app",
+      "make a hero picture for my landing page",
+      "game art placeholders"
+    ],
+    "effort": "click and use",
+    "first_try": "Open the Space, type a description of one app image, and download the best result.",
+    "prompt": "Write five image prompts for my app's home screen and illustrations, then walk me through making them in the Z-Image Turbo demo (huggingface.co/spaces/Tongyi-MAI/Z-Image-Turbo) and saving them in the right sizes.",
+    "license": "apache-2.0",
+    "stars_at_pick": 1944,
+    "created": "2025-11-26",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "hf:TTS-AGI/TTS-Arena-V2",
     "url": "https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2",
     "hf_kind": "space",
@@ -7073,6 +9124,38 @@
     "stars_at_pick": 995,
     "created": "2024-01-15",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "hf:vikhyatk/moondream2",
+    "url": "https://huggingface.co/vikhyatk/moondream2",
+    "hf_kind": "model",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A small vision model that describes images, answers questions about them and finds objects, and runs on a laptop.",
+    "why_for_you": "Describe shelf or store photos, or caption game art.",
+    "public_why": "Adds 'what's in this photo?' to an app (captions, questions, counting things) with a model small enough for an ordinary laptop.",
+    "jobs": [
+      "use open AI models",
+      "run field audits"
+    ],
+    "pairs_with": [
+      "hf:microsoft/Florence-2-large",
+      "ollama/ollama"
+    ],
+    "use_when": [
+      "auto-caption uploaded images",
+      "ask questions about a photo",
+      "count items in a picture"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to run it on one photo and ask 'what is in this image?'.",
+    "prompt": "Add Moondream (huggingface.co/vikhyatk/moondream2) to my project so it writes a short caption for each uploaded photo and can answer a question about it, tested on three of my images.",
+    "license": "apache-2.0",
+    "stars_at_pick": 1442,
+    "created": "2024-03-04",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -7138,6 +9221,100 @@
     "stars_at_pick": 16476,
     "created": "2023-02-13",
     "picked_on": "2026-12-05",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "imgly/background-removal-js",
+    "try_url": "https://img.ly/showcases/cesdk/web/background-removal/web",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "Removes the background from photos right in the browser, no server needed.",
+    "why_for_you": "Clean product shots or avatars for a game or deck.",
+    "public_why": "Gives an app one-click cut-out photos (product shots, avatars, stickers) on the user's device. Note: AGPL licence, so free for open-source apps; closed apps need a paid licence.",
+    "jobs": [
+      "make it look good",
+      "build an app faster"
+    ],
+    "pairs_with": [
+      "hf:ZhengPeng7/BiRefNet"
+    ],
+    "use_when": [
+      "users upload product or profile photos",
+      "make stickers or cut-outs",
+      "I want backgrounds removed for free"
+    ],
+    "effort": "install once",
+    "first_try": "Try the interactive demo with one photo, then check whether the AGPL licence suits your app.",
+    "prompt": "Add background-removal-js (github.com/imgly/background-removal-js) to my app so users can remove a photo's background in the browser and download it as a PNG; first tell me what its AGPL licence means for my project.",
+    "license": "AGPL-3.0",
+    "url": "https://github.com/imgly/background-removal-js",
+    "stars_at_pick": 7385,
+    "created": "2023-06-23",
+    "notes": "AGPL-3.0: a public app using it may need to share its code.",
+    "picked_on": "2026-12-06",
+    "status": "new"
+  },
+  {
+    "repo": "moonshine-ai/moonshine",
+    "try_url": "https://moonshine.ai",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "Fast speech-to-text and text-to-speech models that run on the device, including in the browser, with no account or keys.",
+    "why_for_you": "Live voice input for an app, private and free.",
+    "public_why": "Lets an app take live voice input or read text aloud on the user's device, quickly and privately, without paid APIs.",
+    "jobs": [
+      "use open AI models",
+      "make podcasts and content"
+    ],
+    "pairs_with": [
+      "hf:hexgrad/Kokoro-82M",
+      "hf:openai/whisper-large-v3-turbo"
+    ],
+    "use_when": [
+      "users should talk instead of type",
+      "live captions in my app",
+      "I want voice features with no API bill"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to install it and transcribe 30 seconds from your microphone.",
+    "prompt": "Add Moonshine (github.com/moonshine-ai/moonshine) to my app so users can press a button and speak, and their words appear as text live, running on their device; explain each step.",
+    "license": "MIT",
+    "url": "https://github.com/moonshine-ai/moonshine",
+    "stars_at_pick": 11673,
+    "created": "2024-10-04",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
+    "repo": "naptha/tesseract.js",
+    "try_url": "https://tesseract.projectnaptha.com",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "Reads text from photos and scans right inside the web browser, in over 100 languages.",
+    "why_for_you": "Read printed text off receipts, bills or shelf photos without a server.",
+    "public_why": "Lets an app read text from a receipt, label or scanned page on the user's device, with no server or paid API.",
+    "jobs": [
+      "build an app faster",
+      "use open AI models"
+    ],
+    "pairs_with": [
+      "transloadit/uppy"
+    ],
+    "use_when": [
+      "scan receipts in my expense app",
+      "pull text out of a photo",
+      "read labels without sending images anywhere"
+    ],
+    "effort": "install once",
+    "first_try": "Try the demo site with a receipt photo, then ask your AI builder to add the same to your app.",
+    "prompt": "Add Tesseract.js (github.com/naptha/tesseract.js) to my app so a user can upload a receipt photo and see the text read from it in the browser, then pull out the total amount.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/naptha/tesseract.js",
+    "stars_at_pick": 38884,
+    "created": "2015-06-24",
+    "picked_on": "2026-12-06",
     "status": "new",
     "notes": ""
   },
@@ -7208,6 +9385,38 @@
     "notes": ""
   },
   {
+    "repo": "qdrant/qdrant",
+    "try_url": "https://cloud.qdrant.io",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A fast vector database with a free cloud tier, built for search by meaning and 'recommend items like this'.",
+    "why_for_you": "Recommend similar products or outlets from liked and disliked examples.",
+    "public_why": "Good when your app needs recommendations ('more like this, less like that') or search by meaning that keeps working as data grows.",
+    "jobs": [
+      "build an app faster",
+      "use open AI models"
+    ],
+    "pairs_with": [
+      "chroma-core/chroma",
+      "hf:sentence-transformers/all-MiniLM-L6-v2"
+    ],
+    "use_when": [
+      "I want 'you may also like' suggestions",
+      "search by meaning over thousands of items",
+      "I need a hosted free tier"
+    ],
+    "effort": "needs setup",
+    "first_try": "Create a free Qdrant Cloud cluster and ask your AI builder to load 100 items and try its recommend feature.",
+    "prompt": "Set up Qdrant (github.com/qdrant/qdrant) on its free cloud tier for my app, load my item list, and add a 'more like this' recommendation using liked and disliked examples, step by step.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/qdrant/qdrant",
+    "stars_at_pick": 35896,
+    "created": "2020-05-30",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
+  },
+  {
     "repo": "ultralytics/ultralytics",
     "try_url": "https://docs.ultralytics.com",
     "lane": "n",
@@ -7237,5 +9446,37 @@
     "notes": "AGPL-3.0: if your app uses it and is shared publicly, your code may need to be open too.",
     "picked_on": "2026-12-05",
     "status": "new"
+  },
+  {
+    "repo": "vercel/ai",
+    "try_url": "https://ai-sdk.dev",
+    "lane": "n",
+    "type": "evergreen",
+    "what": "A free library that adds a chat box or AI replies to a web app, working with most AI model providers.",
+    "why_for_you": "Quick way to put a persona chat into a game or tool, e.g. a comedy-persona bot.",
+    "public_why": "The standard way to add a streaming AI chat or AI feature to a web app without locking into one provider.",
+    "jobs": [
+      "build an app faster",
+      "use open AI models"
+    ],
+    "pairs_with": [
+      "chroma-core/chroma",
+      "ollama/ollama"
+    ],
+    "use_when": [
+      "I want a chat assistant inside my app",
+      "my app should write or answer things with AI",
+      "I want to switch AI providers later"
+    ],
+    "effort": "install once",
+    "first_try": "Ask your AI builder to add a one-page chat to your app with the AI SDK and test one message.",
+    "prompt": "Add the Vercel AI SDK (github.com/vercel/ai) to my app so it has a simple chat box that answers users with streaming replies, keep the API key out of the code, and explain each step.",
+    "license": "Apache-2.0",
+    "url": "https://github.com/vercel/ai",
+    "stars_at_pick": 28389,
+    "created": "2023-05-23",
+    "picked_on": "2026-12-06",
+    "status": "new",
+    "notes": ""
   }
 ]
