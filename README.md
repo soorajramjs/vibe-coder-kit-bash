@@ -1,40 +1,116 @@
-# Repo Radar
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+    <img src="docs/assets/banner-light.svg" alt="Kitbash by Sooraj Ram: your AI writes what you ask for, Kitbash shows you what to ask for" width="100%">
+  </picture>
+</p>
 
-A filtered digest of GitHub repos for a non-technical builder: 10-15 sharp picks per run, never repeated,
-chosen by interest (`profile.md`), not by what's trending. Every pick is also kept in a searchable catalog
-so it can be found again while building.
+<p align="center">
+  <a href="https://kitbash-bice.vercel.app"><img src="https://img.shields.io/badge/live-kitbash--bice.vercel.app-2350c8?style=flat-square" alt="Live site"></a>
+  <img src="https://img.shields.io/badge/tools-234%20hand--checked-1b1e23?style=flat-square" alt="234 hand-checked tools">
+  <img src="https://img.shields.io/badge/Next.js-16-1b1e23?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/AI%20spend-%E2%82%B90-2f8a3c?style=flat-square" alt="AI spend: zero">
+</p>
 
-## Files
-| File | What it is |
+<p align="center">
+  <b>Your AI writes what you ask for. Kitbash shows you what to ask for.</b><br>
+  Describe your project in plain words. Get the proven open-source tools that make it better, each with a prompt ready to paste.
+</p>
+
+<p align="center">
+  <a href="https://kitbash-bice.vercel.app">Try it</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#repo-radar">Repo Radar</a> ·
+  <a href="docs/setup.md">Setup guide</a>
+</p>
+
+<br>
+
+## What is this
+
+A lot of people now build apps with Claude Code, Cursor or Antigravity without writing code themselves. The AI does exactly what it's told. What it rarely says is: *"a free, proven tool for this already exists, and it's better than what I'm about to write."*
+
+Kitbash fills that gap. You describe what you're building, like *"my habit tracker only works on my laptop, I want friends to use it."* Kitbash reads it as **"I want to make my habit tracker ready for other people"** and suggests the right tools: free hosting, private analytics, a feedback board. Each one comes with a prompt you paste straight into your AI builder.
+
+It's for people with hobby projects who want to go the extra mile: from *works for me* to *something other people can rely on*.
+
+## Why I built it
+
+I'm not a developer. I build with Claude Code, and the biggest jumps in quality never came from better prompts. They came from finding the right open-source tool or open model at the right moment: Hugging Face for free models, a design kit for a better look, a public-API list for data.
+
+That discovery was luck. Kitbash makes it a habit: a hand-checked catalog, sorted by what you want to do, not by programming language.
+
+## Caveats
+
+- **Hand-picked, not complete.** 234 tools today (218 on GitHub, 16 on Hugging Face). If nothing fits, Kitbash says so and suggests something worth building instead.
+- **Free AI models vary.** Picks are ranked by free model tiers through the Inference Switchboard, so the same question can get slightly different picks. Code makes the shortlist, so the AI can never suggest a tool that isn't in the catalog.
+- **"5 minutes" means for a non-coder with an AI builder.** Tools marked "1 hr+" need a server or more setup.
+- **Some tools have conditions.** Scrapers for big platforms are for personal research only, and a few licences need credit (AGPL, CC-BY). Each tool's page says so.
+
+## How it works
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.svg">
+    <img src="docs/assets/how-it-works-light.svg" alt="You describe your project, Kitbash shortlists and picks tools, you paste one prompt per tool; Repo Radar keeps the catalog fresh" width="100%">
+  </picture>
+</p>
+
+1. **You describe it.** A chat opens full screen and shows each step as it works.
+2. **Kitbash picks.** Code shortlists about 25 tools by matching your words. The switchboard rewrites your ask as an "I want to…" sentence and picks up to 3 tools by ID from that shortlist only.
+3. **You paste.** Each tool has its own prompt, plus one combined prompt. Ask follow-ups such as "can people sign in with Google?", or tap "Show me other options".
+
+## What you get
+
+| | |
 |---|---|
-| `profile.md` | The filter: six lanes, three gates, picking rules. Edit this to change what gets picked. |
-| `catalog/repos.json` | Source of truth: every repo ever picked, with lane, why, "use when", effort and your status |
-| `catalog/REPOS.md` | Readable catalog grouped by lane (generated) |
-| `catalog/repos.csv` | Same, for Excel (generated) |
-| `digests/YYYY-MM-DD.md` | Each run's digest as sent |
-| `radar.py` | Adds picks, refuses repeats, searches, marks status |
-| `scout.py` | Finds fresh candidates (keyless GitHub search) into `data/` |
-| `render_email.py` | Turns a run file into the Outlook email + Markdown copy |
-| `RUN_GUIDE.md` | Step-by-step for each scheduled run (Mon/Wed/Fri) |
-| `design/` | Site plan and layout sketches |
-| `site/` | **Kitbash**, the public site (Next.js). Reads public fields from `catalog/repos.json` at build. See `site/README.md` |
+| **A chat that understands plain words** | Full-screen conversation with follow-ups, "other options" and "only quick ones" |
+| **Prompts ready to paste** | Every tool comes with a 1–2 sentence prompt for any AI builder, naming the tool and its link |
+| **16 topics to browse** | "Make it ready for other people", "Hear what customers say", "Put things on a map", "Add open AI models"… |
+| **Do it in 10 minutes** | Six small upgrades almost any project can take today, like a privacy policy, faster images or an app icon |
+| **A page for every tool** | What it is, when to use it, time to set up, licence, links, the prompt, and what it works well with |
+| **Honest time labels** | 5 min, 20 min or 1 hr+ on every tool, so you know what you're signing up for |
+| **No invented tools** | The AI ranks a code-made shortlist. Anything else it returns is thrown away |
+| **Zero spend** | Static pages plus one chat route on free AI tiers. No database, no login |
 
-**Privacy:** `catalog/repos.json` holds personal fields (`why_for_you`, `notes`, `status`). The site never shows them, but
-anyone can read them if this GitHub repo is public. Keep the repo private (Vercel deploys private repos fine).
+## Repo Radar
 
-## Commands
+Repo Radar keeps Kitbash fresh. Every Monday, Wednesday and Friday it:
+1. searches GitHub for repos created in the last 90 days, plus a few proven older ones
+2. reads each README and keeps only tools that pass the filter in [`profile.md`](profile.md): useful without real coding, no coding agents, no fake installers
+3. adds the picks to the catalog, prompts included
+
+It also emails a short digest to its owner. The site rebuilds from the catalog on the next push.
+
+```bash
+python radar.py find survey      # search the catalog
+python radar.py jobs             # tools per topic
+python radar.py mark <repo> useful "note"
 ```
-python radar.py find pixel game          # search while building
-python radar.py mark jdan/98.css useful "used in last-bencher"
-python radar.py seen                     # what's already been picked
-python radar.py add picks.json           # add a run's picks (repeats are refused)
+
+## Run it locally
+
+You need Node 22+ and Python 3.11+.
+
+```bash
+cd site
+npm install
+npm run dev        # http://localhost:3000, exports the catalog first
 ```
 
-## How a run works (today by hand, later on a schedule)
-1. Read `profile.md` and `python radar.py seen`.
-2. Search GitHub (keyless search API: repos created in the last 3 months, per lane) plus known evergreen repos.
-3. Read each candidate's README; keep only those that pass all three gates.
-4. `radar.py add` the picks, write `digests/<date>.md` in the order set in `profile.md` ("Each email"):
-   Try this one today, picks by lane, Back from the shelf, Considered and left out. Email it.
+Without switchboard settings the chat uses keyword matching only. The [setup guide](docs/setup.md) covers the switchboard key, Vercel and the radar.
 
-No API keys and no LLM API needed: the picking and "why" lines are done by Claude in a session or scheduled task.
+## Files that matter
+
+| File | What it holds |
+|---|---|
+| [`catalog/repos.json`](catalog/repos.json) | Every tool: what it is, why, topics, when to use it, time, prompt. The source of truth |
+| [`profile.md`](profile.md) | The filter: topics, gates, picking rules |
+| [`site/`](site) | The Kitbash website (Next.js). [`scripts/export-catalog.mjs`](site/scripts/export-catalog.mjs) copies public fields only |
+| [`site/app/api/match/route.ts`](site/app/api/match/route.ts) | The chat: shortlist in code, rank with the switchboard |
+| `radar.py`, `scout.py`, `render_email.py` | Repo Radar: catalog commands, fresh-repo search, the email |
+| [`RUN_GUIDE.md`](RUN_GUIDE.md) | Step by step for each scheduled radar run |
+
+## License
+
+Not decided yet; the repo is private for now. The tools Kitbash points to each keep their own licence, shown on their page.

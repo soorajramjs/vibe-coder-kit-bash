@@ -4,8 +4,8 @@ export default function NotFound() {
   return (
     <section className="first">
       <div className="sechead">
-        <h2>That part isn&apos;t in the kit</h2>
-        <p>It may have been renamed or removed. <Link href="/jobs">Browse every job</Link> or <Link href="/#ask">ask Kitbash</Link>.</p>
+        <h2>We couldn&apos;t find that page</h2>
+        <p>The tool may have been renamed or removed. <Link href="/jobs">Browse all topics</Link> or <Link href="/#ask">describe your project</Link>.</p>
       </div>
     </section>
   );

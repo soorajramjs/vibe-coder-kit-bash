@@ -20,7 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header />
           {children}
           <footer>
-            {tools.length} parts so far, each one checked by hand. Prompts work in Claude Code, Cursor, Antigravity and other AI builders. Made by Sooraj Ram.
+            {tools.length} free tools, each checked by hand, with new ones added every week. Prompts work in Claude Code, Cursor, Antigravity and other AI builders. Made by Sooraj Ram.
           </footer>
         </div>
       </body>

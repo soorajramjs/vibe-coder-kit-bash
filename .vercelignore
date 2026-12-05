@@ -1,0 +1,10 @@
+# What a CLI deploy must NOT upload (git deploys already skip these via .gitignore)
+data/
+digests/
+design/
+__pycache__/
+**/.env*
+!**/.env.example
+**/node_modules
+**/.next
+**/.vercel

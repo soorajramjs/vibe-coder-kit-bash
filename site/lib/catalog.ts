@@ -48,6 +48,19 @@ export const toolsForJob = (key: string) => tools.filter((t) => t.jobs.includes(
 export const toolById = (id: string) => tools.find((t) => t.id === id);
 export const jobLabel = (key: string) => JOBS.find((j) => j.key === key)?.label ?? key;
 
+// Short time labels shown on every tool, instead of internal part codes.
+export const TIME: Record<string, string> = { "click and use": "5 min", "install once": "20 min", "needs setup": "1 hr+" };
+
+// "Do it in 10 minutes": small upgrades almost any project can take today.
+export const QUICK: { id: string; title: string; result: string }[] = [
+  { id: "nisrulz-app-privacy-policy-generator", title: "Add a privacy policy", result: "A proper privacy page, which app stores and Google sign-in ask for." },
+  { id: "googlechromelabs-squoosh", title: "Make your pages load faster", result: "Images a fraction of their size, so your site stops feeling slow." },
+  { id: "realfavicongenerator-realfavicongenerator", title: "Give your app its own icon", result: "Your logo in browser tabs, bookmarks and phone home screens." },
+  { id: "umami-software-umami", title: "See who uses your project", result: "Daily visitors and popular pages, without Google tracking anyone." },
+  { id: "formbricks-formbricks", title: "Ask your users what they think", result: "A short feedback form inside your app, with answers you keep." },
+  { id: "keplergl-kepler-gl", title: "Turn locations into a map", result: "A clean, filterable map from any spreadsheet with latitude and longitude." },
+];
+
 export const EFFORT: Record<string, string> = {
   "click and use": "Fits in 5 minutes. Runs in your browser or a free plan.",
   "install once": "Fits in about 20 minutes. One install.",

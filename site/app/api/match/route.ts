@@ -59,23 +59,30 @@ async function askSwitchboard(text: string, candidates: Tool[]): Promise<ModelRe
   }
 }
 
-const publicTool = (t: Tool) => ({ id: t.id, name: t.name, part: t.part, why: t.why, prompt: t.prompt, url: t.url, effort: t.effort });
+const publicTool = (t: Tool) => ({ id: t.id, name: t.name, why: t.why, prompt: t.prompt, url: t.url, effort: t.effort });
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (limited(ip)) return Response.json({ error: "Too many questions in a minute. Try again shortly, or browse the jobs list." }, { status: 429 });
+  if (limited(ip)) return Response.json({ error: "That's a lot of questions in one minute. Give it a moment and try again." }, { status: 429 });
 
-  let text = "";
+  // Follow-ups: `context` = earlier asks in this chat, `exclude` = tool ids already shown, `easy` = quick tools only.
+  let text = "", context = "", exclude = new Set<string>(), easy = false;
   try {
-    text = String((await request.json())?.text ?? "").trim().slice(0, MAX_CHARS);
+    const body = await request.json();
+    text = String(body?.text ?? "").trim().slice(0, MAX_CHARS);
+    context = String(body?.context ?? "").trim().slice(0, 600);
+    exclude = new Set(Array.isArray(body?.exclude) ? body.exclude.slice(0, 30).map(String) : []);
+    easy = body?.easy === true;
   } catch {
     return Response.json({ error: "Send your project as text." }, { status: 400 });
   }
   if (text.length < 4) return Response.json({ error: "Tell us a little more about what you're building." }, { status: 400 });
 
-  const scored = shortlist(text);
+  const scored = shortlist(`${text} ${context}`, 40)
+    .filter((s) => !exclude.has(s.tool.id) && (!easy || s.tool.effort !== "needs setup"))
+    .slice(0, 25);
   const candidates = scored.map((s) => s.tool);
-  const model = await askSwitchboard(text, candidates);
+  const model = await askSwitchboard(context ? `${text}\n(Earlier in this chat they said: ${context})` : text, candidates);
 
   let picks: Tool[] = [];
   let iWantTo = "";
@@ -93,16 +100,22 @@ export async function POST(request: Request) {
   } else {
     picks = scored.filter((s) => s.score >= 4).slice(0, 3).map((s) => s.tool);
   }
-  const goal = iWantTo || "make this project better";
+  // The model sometimes returns a noun phrase ("a survey that...", "my deck to..."): then it reads "I want ...", not "I want to ...".
+  const lead = /^(a|an|my|the|our|your|this|it)\b/i.test(iWantTo) ? "I want" : "I want to";
+  const goal = iWantTo ? (lead === "I want" ? `have ${iWantTo}` : iWantTo) : "make this project better";
 
   const noMatch = picks.length === 0;
   if (noMatch) {
-    if (!instead) instead = "Nothing in the kit fits this closely yet. Try describing the part you want to improve, or browse the jobs below.";
+    if (!instead)
+      instead = exclude.size
+        ? "That's everything that fits well. Try asking about a different part of your project."
+        : "Nothing in Kitbash fits this closely yet. Try describing the one part you want to improve, like sign-in, a map or a survey.";
     console.log(JSON.stringify({ kitbash: "no-match", text, mode, at: new Date().toISOString() })); // read in Vercel logs
   }
 
   return Response.json({
     iWantTo,
+    lead,
     picks: picks.map(publicTool),
     combined: noMatch ? "" : combinedPrompt(goal, picks),
     noMatch,

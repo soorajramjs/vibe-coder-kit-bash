@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CopyButton from "@/components/CopyButton";
-import { EFFORT, JOBS, jobLabel, toolById, tools } from "@/lib/catalog";
+import { EFFORT, JOBS, TIME, jobLabel, toolById, tools } from "@/lib/catalog";
 
 export function generateStaticParams() {
   return tools.map((t) => ({ id: t.id }));
@@ -21,7 +21,7 @@ export default async function ToolPage({ params }: PageProps<"/tool/[id]">) {
   return (
     <section className="first tool">
       <div className="toolhead">
-        <div className="callout">{t.part}</div>
+        <div className="callout" title={EFFORT[t.effort]}>{TIME[t.effort] ?? "?"}</div>
         <div>
           <h1>{t.name}</h1>
           <p className="lede">{t.why}</p>
@@ -30,8 +30,8 @@ export default async function ToolPage({ params }: PageProps<"/tool/[id]">) {
       <dl className="facts">
         <dt>What it is</dt><dd>{t.what}</dd>
         <dt>Use it when</dt><dd>{t.useWhen.join(" · ")}</dd>
-        <dt>Effort</dt><dd>{EFFORT[t.effort] ?? t.effort}</dd>
-        <dt>Jobs</dt>
+        <dt>Time to set up</dt><dd>{EFFORT[t.effort] ?? t.effort}</dd>
+        <dt>Helps you</dt>
         <dd>{t.jobs.map((k, i) => {
           const j = JOBS.find((x) => x.key === k);
           return <span key={k}>{i > 0 && ", "}{j ? <Link href={`/job/${j.slug}`}>{j.label}</Link> : jobLabel(k)}</span>;
@@ -44,11 +44,11 @@ export default async function ToolPage({ params }: PageProps<"/tool/[id]">) {
         </dd>
       </dl>
       <div className="all">
-        <div className="k">Prompt, ready to paste into your AI builder <CopyButton text={t.prompt} label="Copy prompt" /></div>
+        <div className="k">Paste this into your AI builder <CopyButton text={t.prompt} label="Copy the prompt" /></div>
         <pre>{t.prompt}</pre>
       </div>
       {pairs.length > 0 && (
-        <p className="works">Pairs well with: {pairs.map((p, i) => (
+        <p className="works">Works well with: {pairs.map((p, i) => (
           <span key={p!.id}>{i > 0 && ", "}<Link href={`/tool/${p!.id}`}>{p!.name}</Link></span>
         ))}</p>
       )}

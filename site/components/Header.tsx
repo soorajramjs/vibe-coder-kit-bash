@@ -15,8 +15,8 @@ export default function Header() {
         <span className="by">by Sooraj Ram</span>
       </div>
       <nav>
-        <Link href="/jobs">All jobs</Link>
-        <Link href="/#ask">Ask Kitbash</Link>
+        <Link href="/jobs">All topics</Link>
+        <Link href="/#ask">Describe your project</Link>
       </nav>
     </header>
   );

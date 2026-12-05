@@ -43,3 +43,6 @@ next-env.d.ts
 # generated from ../catalog by scripts/export-catalog.mjs
 /data/tools.json
 !.env.example
+
+.vercel
+.env*
