@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D1 Big ask · Refit by Sooraj Ram</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* D1: the chat box IS the hero. One giant input, nothing competes with it. */
+:root{--bg:#f2f4f7;--ink:#14213d;--soft:#55607a;--line:#c9d0dc;--go:#ff5a1f;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Instrument Sans',sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font:800 26px 'Bricolage Grotesque'}.brand small{font:600 17px 'Instrument Sans';color:var(--ink);margin-left:10px;padding-left:10px;border-left:2px solid var(--ink)}
+nav a{margin-left:18px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.ask{padding:70px 0 30px;text-align:left}
+.ask h1{font:800 clamp(34px,5vw,58px)/1.02 'Bricolage Grotesque';margin:0 0 12px;max-width:16ch}
+.ask p{color:var(--soft);font-size:19px;margin:0 0 28px;max-width:38em}
+.box{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:18px 18px 14px;box-shadow:8px 8px 0 var(--ink)}
+.box textarea{width:100%;border:0;resize:none;font:500 clamp(20px,2.6vw,28px)/1.35 'Bricolage Grotesque';color:var(--ink);min-height:96px;outline:none;background:transparent}
+.box textarea::placeholder{color:#8a93a6}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1.5px solid var(--line);padding-top:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{font-size:14px;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--soft)}
+.send{font:700 17px 'Instrument Sans';background:var(--go);color:#fff;border:0;border-radius:999px;padding:12px 24px;cursor:pointer}
+.send:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.thread{padding:34px 0 60px;display:flex;flex-direction:column;gap:16px}
+.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:18px 18px 4px 18px;padding:12px 16px;max-width:70%}
+.bot{background:var(--card);border:1.5px solid var(--line);border-radius:18px 18px 18px 4px;padding:18px 20px;max-width:82%}
+.bot h3{font:800 22px/1.2 'Bricolage Grotesque';margin:0 0 12px}
+.tool{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 0;border-top:1.5px solid var(--line)}
+.tool b{font-size:17px}.tool p{margin:2px 0 0;color:var(--soft);font-size:15.5px}
+.tool button{align-self:center;font:600 14px 'Instrument Sans';border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
+</style></head><body><div class="wrap">
+<header><div class="brand">Refit<small>by Sooraj Ram</small></div><nav><a href="#">Browse tools</a><a href="#">How it works</a></nav></header>
+<div class="ask">
+  <h1>What are you building?</h1>
+  <p>Tell us in your own words. We'll find the proven open-source tools that make it better, each with a prompt to paste into your AI builder.</p>
+  <div class="box"><textarea aria-label="Describe your project" placeholder="I made a habit tracker. It works on my laptop, but I want friends to use it too."></textarea>
+    <div class="row"><div class="chips"><span>my survey gets few replies</span><span>my deck looks generic</span><span>my map looks messy</span></div><button class="send">Find tools</button></div></div>
+</div>
+<div class="thread">
+  <div class="me">I made a habit tracker. It works on my laptop, but I want friends to use it too.</div>
+  <div class="bot"><h3>You want to make your habit tracker ready for other people. Start with these three.</h3>
+    <div class="tool"><div><b>free-for-dev</b><p>Free places to put it online, so friends get a link.</p></div><button>Copy prompt</button></div>
+    <div class="tool"><div><b>Umami</b><p>See who uses it and where they drop off, without Google tracking them.</p></div><button>Copy prompt</button></div>
+    <div class="tool"><div><b>Fider</b><p>Let users suggest and vote on what you fix next.</p></div><button>Copy prompt</button></div>
+  </div>
+</div></div></body></html>

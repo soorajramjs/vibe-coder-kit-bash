@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D5 Speech bubble · Shipshape by Sooraj Ram</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* D5: the first screen is one cobalt band holding a giant white speech bubble. You can't miss where to type. */
+:root{--cobalt:#1f3bd6;--ink:#0f1222;--soft:#59607a;--paper:#f7f8fb;--line:#d6dae6;--sun:#ffcf33}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 'Public Sans',sans-serif}
+.hero{background:var(--cobalt);color:#fff;padding:22px 20px 70px}
+.top{max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.brand{font:900 30px 'Big Shoulders Display';letter-spacing:.5px}.brand span{font:600 16px 'Public Sans';margin-left:10px;color:#cdd5ff}
+.inner{max-width:860px;margin:44px auto 0}
+.inner p.lead{font-size:20px;margin:0 0 26px;color:#e3e7ff;max-width:34em}
+.bubble{position:relative;background:#fff;color:var(--ink);border-radius:28px;padding:24px 26px 18px}
+.bubble:after{content:'';position:absolute;left:54px;bottom:-26px;border:14px solid transparent;border-top:18px solid #fff;border-left:22px solid #fff}
+.bubble label{font:900 clamp(30px,4.6vw,52px)/1 'Big Shoulders Display';display:block;margin-bottom:10px}
+.bubble textarea{width:100%;border:0;outline:none;resize:none;font:400 21px/1.45 'Public Sans';min-height:80px;color:var(--ink)}
+.bubble .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bubble small{color:var(--soft)}
+.bubble button{background:var(--sun);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:11px 24px;font:700 17px 'Public Sans'}
+.answer{max-width:860px;margin:-30px auto 60px;padding:0 20px;position:relative}
+.reply{background:#fff;border:2px solid var(--ink);border-radius:24px 24px 24px 6px;padding:20px 22px;margin-left:60px}
+@media(max-width:640px){.reply{margin-left:0}}
+.reply h2{font:900 30px/1.05 'Big Shoulders Display';margin:0 0 10px}
+.t{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0;border-top:1.5px solid var(--line)}
+.t p{margin:0;color:var(--soft);font-size:15.5px}.t button{align-self:center;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 12px;font:700 14px 'Public Sans'}
+</style></head><body>
+<div class="hero"><div class="top"><div class="brand">SHIPSHAPE<span>by Sooraj Ram</span></div></div>
+  <div class="inner"><p class="lead">Your AI writes what you ask for. We show you what to ask for: the proven open-source tools that make your project better.</p>
+    <div class="bubble"><label for="q">What are you building?</label><textarea id="q">I made a habit tracker. It works on my laptop, but I want friends to use it too.</textarea>
+      <div class="row"><small>Say it like you'd say it to a friend.</small><button>Show me tools</button></div></div></div></div>
+<div class="answer"><div class="reply"><h2>You want to make it ready for other people</h2>
+  <div class="t"><div><b>free-for-dev</b><p>Free hosting, so friends get a link.</p></div><button>Copy prompt</button></div>
+  <div class="t"><div><b>Umami</b><p>See who uses it, privately.</p></div><button>Copy prompt</button></div>
+  <div class="t"><div><b>Fider</b><p>Users vote on what you fix next.</p></div><button>Copy prompt</button></div></div></div>
+</body></html>

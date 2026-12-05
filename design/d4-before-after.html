@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D4 Before and after · Extra Mile by Sooraj Ram</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* D4: the chat sits in a band; the answer is shown as your project today vs your project with these tools. */
+:root{--bg:#fff;--ink:#101828;--soft:#556070;--band:#e8eefc;--blue:#1d4ed8;--grey:#eceef1;--line:#d7dce3;--ok:#0f7b4a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Schibsted Grotesk',sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font:800 24px 'Schibsted Grotesk'}.brand span{font-weight:600;font-size:15px;color:var(--soft);margin-left:10px}
+.band{background:var(--band);padding:44px 0 40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band h1{font:800 clamp(30px,4.4vw,48px)/1.08 'Schibsted Grotesk';margin:0 0 8px;max-width:20ch}
+.band p{margin:0 0 20px;color:var(--soft);max-width:40em}
+.chatbar{display:flex;gap:10px;align-items:stretch;background:#fff;border:2px solid var(--blue);border-radius:16px;padding:8px}
+.chatbar .icon{width:46px;border-radius:10px;background:var(--blue);display:grid;place-items:center}
+.chatbar input{flex:1;min-width:0;border:0;font:500 19px 'Schibsted Grotesk';outline:none;padding:10px 6px}
+.chatbar button{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:0 22px;font:700 17px 'Schibsted Grotesk'}
+.said{margin:16px 0 0;font-size:15px;color:var(--soft)}.said b{color:var(--ink)}
+.result{padding:40px 0 70px}
+.result h2{font:800 28px/1.15 'Schibsted Grotesk';margin:0 0 20px}
+.cols{display:grid;grid-template-columns:1fr 1.25fr;gap:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.col{padding:22px}.today{background:var(--grey)}.with{background:#fff;border-left:1.5px solid var(--line)}
+.col h3{margin:0 0 12px;font-size:18px}
+.col li{margin:8px 0}.today li{color:var(--soft)}
+.with li b{color:var(--ok)}
+.with .by{display:block;font-size:14.5px;color:var(--soft)}
+.copy{margin-top:16px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:11px 16px;font:700 15px 'Schibsted Grotesk'}
+</style></head><body>
+<div class="wrap"><header><div class="brand">Extra Mile<span>by Sooraj Ram</span></div></header></div>
+<div class="band"><div class="wrap">
+  <h1>Tell us what you're building. We'll show you how to make it better.</h1>
+  <p>Describe it in your own words. You'll get the open-source tools that close the gap, each with a prompt for your AI builder.</p>
+  <form class="chatbar" onsubmit="return false"><span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M4 5h16v11H9l-5 4z"/></svg></span><input aria-label="Describe your project" value="I made a habit tracker. It works on my laptop, but I want friends to use it too."><button>Ask</button></form>
+</div></div>
+<div class="wrap result">
+  <h2>You want to make your habit tracker ready for other people.</h2>
+  <div class="cols">
+    <div class="col today"><h3>Your project today</h3><ul><li>Runs only on your laptop</li><li>No idea if anyone uses it</li><li>Feedback arrives over WhatsApp, if at all</li></ul></div>
+    <div class="col with"><h3>With three open-source tools</h3><ul>
+      <li><b>Online with its own link</b><span class="by">free-for-dev: free hosting options</span></li>
+      <li><b>You see who uses it and where they stop</b><span class="by">Umami: private analytics</span></li>
+      <li><b>Users vote on what you fix next</b><span class="by">Fider: feedback board</span></li></ul>
+      <button class="copy">Copy the three prompts</button></div>
+  </div>
+</div></body></html>

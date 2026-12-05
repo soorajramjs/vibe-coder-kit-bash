@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D2 Messenger · Trellis by Sooraj Ram</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* D2: the page is a chat app. Left: what people improve. Middle: the conversation. Right: your parts list fills up. */
+:root{--bg:#e7ecea;--pane:#fff;--ink:#17201d;--soft:#5b6762;--line:#d3dbd8;--teal:#0b7a75;--teal-l:#d9efed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',sans-serif}
+.app{display:grid;grid-template-columns:250px 1fr 290px;height:100vh;gap:1px;background:var(--line)}
+@media(max-width:980px){.app{grid-template-columns:1fr;height:auto}.side,.parts{display:none}}
+.side,.main,.parts{background:var(--pane);display:flex;flex-direction:column;min-height:0}
+.brand{padding:18px 18px 14px;border-bottom:1px solid var(--line)}.brand b{font:400 26px 'Young Serif';display:block}.brand span{font-size:14px;color:var(--soft)}
+.side h4,.parts h4{margin:16px 18px 6px;font-size:14px;color:var(--soft)}
+.side a{display:flex;justify-content:space-between;padding:9px 18px;text-decoration:none;color:var(--ink)}.side a span{color:var(--soft)}
+.side a.on{background:var(--teal-l);font-weight:700}
+.top{padding:16px 22px;border-bottom:1px solid var(--line)}.top b{font:400 22px 'Young Serif'}.top p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.log{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px;background:#f6f8f7}
+.me{align-self:flex-end;background:var(--teal);color:#fff;padding:11px 15px;border-radius:16px 16px 4px 16px;max-width:66%}
+.bot{background:#fff;border:1px solid var(--line);padding:14px 16px;border-radius:16px 16px 16px 4px;max-width:78%}
+.bot p{margin:0 0 8px}.bot ul{margin:0;padding-left:18px}.bot li{margin:4px 0}
+.typing{color:var(--soft);font-size:14px}
+.compose{display:flex;gap:10px;padding:14px 22px;border-top:1px solid var(--line)}
+.compose input{flex:1;font:16px 'Atkinson Hyperlegible';padding:13px 16px;border:2px solid var(--teal);border-radius:12px}
+.compose button{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:0 20px;font:700 16px 'Atkinson Hyperlegible'}
+.pc{margin:6px 14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}.pc b{display:block}.pc small{color:var(--soft)}
+.copyall{margin:auto 14px 16px;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px;font:700 15px 'Atkinson Hyperlegible'}
+</style></head><body>
+<div class="app">
+  <aside class="side"><div class="brand"><b>Trellis</b><span>by Sooraj Ram</span></div>
+    <h4>People are improving</h4>
+    <a class="on" href="#">Side projects for friends<span>34</span></a><a href="#">Customer feedback<span>27</span></a><a href="#">Maps and locations<span>11</span></a><a href="#">Decks and visuals<span>26</span></a><a href="#">Spreadsheets<span>15</span></a><a href="#">Podcasts and video<span>10</span></a></aside>
+  <main class="main">
+    <div class="top"><b>Tell us what you're building</b><p>In your own words. We'll point you to the open-source tools that make it better.</p></div>
+    <div class="log">
+      <div class="me">I made a habit tracker. It works on my laptop, but I want friends to use it too.</div>
+      <div class="bot"><p><b>You want to make your habit tracker ready for other people.</b> I've added three tools to your parts list:</p>
+        <ul><li><b>free-for-dev</b>: free hosting so friends get a link</li><li><b>Umami</b>: see who uses it, privately</li><li><b>Fider</b>: let users vote on what's next</li></ul></div>
+      <div class="me">Can people log in with Google?</div>
+      <div class="typing">Finding the right tool…</div>
+    </div>
+    <form class="compose" onsubmit="return false"><input aria-label="Message" placeholder="Describe your project or what's not working"><button>Send</button></form>
+  </main>
+  <aside class="parts"><h4>Your parts list</h4>
+    <div class="pc"><b>free-for-dev</b><small>Free hosting directory</small></div><div class="pc"><b>Umami</b><small>Private analytics</small></div><div class="pc"><b>Fider</b><small>Feedback board</small></div>
+    <button class="copyall">Copy all prompts</button></aside>
+</div></body></html>

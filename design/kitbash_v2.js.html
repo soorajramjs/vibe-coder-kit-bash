@@ -1,0 +1,40 @@
+<script>
+(() => {
+  const box = document.getElementById("q");
+  const examples = [
+    "I made a habit tracker. It works on my laptop, but I want friends to use it too.",
+    "My survey gets very few replies. How do I make people actually answer?",
+    "My outlet map looks messy and I can't tell where sales cluster.",
+    "My pitch deck looks like every other AI-made deck."
+  ];
+  // Typing animation in the empty prompt box, so people see they can type here. Off for reduced motion.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    box.placeholder = examples[0];
+  } else {
+    let i = 0, j = 0, back = false;
+    const tick = () => {
+      if (document.activeElement === box || box.value) {
+        box.placeholder = "Describe your project in your own words";
+        return setTimeout(tick, 600);
+      }
+      const s = examples[i];
+      box.placeholder = s.slice(0, j) + "|";
+      if (!back && j < s.length) j++;
+      else if (!back) { back = true; return setTimeout(tick, 1800); }
+      else if (j > 0) j = Math.max(0, j - 3);
+      else { back = false; i = (i + 1) % examples.length; }
+      setTimeout(tick, back ? 16 : 40);
+    };
+    tick();
+  }
+  document.querySelectorAll(".starters button").forEach(b => b.onclick = () => { box.value = b.textContent; box.focus(); });
+  const flash = b => { const t = b.textContent; b.textContent = "Copied"; setTimeout(() => (b.textContent = t), 1400); };
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => {
+    const el = b.closest(".prompt, .glue").querySelector("span, q");
+    navigator.clipboard && navigator.clipboard.writeText(el.textContent.trim());
+    flash(b);
+  });
+  const all = document.querySelector("[data-copy-all]");
+  all.onclick = () => { navigator.clipboard && navigator.clipboard.writeText(document.getElementById("allp").textContent); flash(all); };
+})();
+</script>

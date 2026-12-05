@@ -1,0 +1,49 @@
+<div class="hero">
+  <div>
+    <h1>Your AI writes what you ask for. We show you what to ask for.</h1>
+    <p class="lede">AI builders follow instructions. They rarely tell you a better, proven open-source tool already exists for what you're making. Every part here is free, checked by hand, and comes with a prompt ready to paste.</p>
+    <p class="ask">What do you want to improve?</p>
+    <div class="trays" role="list">
+      <a class="on" href="#">Make it ready for other people<span>35</span></a>
+      <a href="#">Hear what customers say<span>27</span></a>
+      <a href="#">Find data<span>40</span></a>
+      <a href="#">Make sense of a spreadsheet<span>15</span></a>
+      <a href="#">Put things on a map<span>11</span></a>
+      <a href="#">Make a deck look good<span>26</span></a>
+      <a href="#">Give an app character<span>21</span></a>
+      <a href="#">Add open AI models<span>21</span></a>
+      <a href="#">Automate the boring bits<span>15</span></a>
+      <a href="#">Make a podcast or video<span>10</span></a>
+    </div>
+  </div>
+  <form class="step1" onsubmit="return false"><span class="n">1</span>
+    <label for="q">Tell us what you're building, in your own words</label>
+    <p class="sub">We'll find the open-source tools that make it better, with prompts ready to paste.</p>
+    <textarea id="q" aria-describedby="eg"></textarea>
+    <button class="find">Find tools</button>
+    <div class="starters" id="eg"><b>Or start from:</b><button type="button">my deck looks generic</button><button type="button">my survey gets few replies</button><button type="button">my app breaks and I don't notice</button></div>
+  </form>
+</div>
+
+<div class="answer" aria-live="polite">
+  <div class="ahead"><span class="n">2</span><h2>Get the right tools</h2></div>
+  <p class="readas">Read as: I want to <em>make my habit tracker ready for other people</em></p>
+  <div class="picks">
+    <div class="pick"><span class="c">F4</span><h3>free-for-dev</h3><p>Free places to put it online, so friends get a link.</p>
+      <div class="prompt"><div class="k">Prompt <button class="copy" data-copy>Copy</button></div><span>Use the free-for-dev list (github.com/ripienaar/free-for-dev) to pick the simplest free way to put this project online with its own link, then set it up with me step by step.</span></div></div>
+    <div class="pick"><span class="c">M7</span><h3>Umami</h3><p>See who uses it and where they drop off, without Google tracking them.</p>
+      <div class="prompt"><div class="k">Prompt <button class="copy" data-copy>Copy</button></div><span>Add Umami analytics (github.com/umami-software/umami) to this project so I can see daily visitors and which pages they use. Ask me for my tracking code when you need it.</span></div></div>
+    <div class="pick"><span class="c">M9</span><h3>Fider</h3><p>A board where users suggest and vote on what you fix next.</p>
+      <div class="prompt"><div class="k">Prompt <button class="copy" data-copy>Copy</button></div><span>Set up a free Fider feedback board (github.com/getfider/fider) and add a "Suggest a feature" link to this app that opens it.</span></div></div>
+  </div>
+  <div class="ahead"><span class="n">3</span><h2>Paste it into your AI builder</h2></div>
+  <div class="all"><div class="k">All three, as one prompt <button class="copy" data-copy-all>Copy everything</button></div>
+<pre id="allp">I'm improving my habit tracker so my friends can use it. Help me with these three things, one at a time, and explain each step in plain words:
+
+1. Use the free-for-dev list (github.com/ripienaar/free-for-dev) to pick the simplest free way to put this project online with its own link, then set it up.
+2. Add Umami analytics (github.com/umami-software/umami) so I can see daily visitors and which pages they use. Ask me for my tracking code when you need it.
+3. Set up a free Fider feedback board (github.com/getfider/fider) and add a "Suggest a feature" link to the app.
+
+Before changing anything, tell me what you'll do and wait for my OK.</pre></div>
+  <p class="works">Works in Claude Code, Cursor, Antigravity and any other AI builder.</p>
+</div>
