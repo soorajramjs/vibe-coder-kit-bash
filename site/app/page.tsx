@@ -75,8 +75,8 @@ export default function Home() {
           <h2>Built by someone who listens to consumers for a living</h2>
         </div>
         <div>
-          <p>I&apos;m Sooraj Ram. I come from consumer insights. When AI builders arrived, I could finally build solutions to the problems I kept hearing about, and I kept getting the same generic apps back. Sembl is the fix I built for myself.</p>
-          <p>Next, I&apos;m bringing in a consumer tension fabric, over 11 million data points on what people struggle with, so you can start from a problem worth solving.</p>
+          <p>I&apos;m Sooraj Ram, from consumer insights ~ years of listening to consumers is how I learnt to pick problems. AI finally let me build the solutions myself. Except everything I built came back looking the same. Sembl is the step I was missing.</p>
+          <p>Next ~ a consumer tension fabric, 11 million+ data points on what people struggle with. So you start from the right problem, not just the right prompt.</p>
           <div className="about-links"><Link href="/about" className="link">Read the full story</Link><Socials compact /></div>
         </div>
       </section>

@@ -3,59 +3,65 @@ import Socials from "@/components/Socials";
 
 export const metadata = { title: "About", description: "Why I built Sembl, and what comes next." };
 
+// Written in my own voice (see Writing Studio/Voice Profile.md: measured register, tildes, brackets, short punch lines).
 export default function About() {
   return (
     <article className="about">
       <header className="about-head">
         <p className="eyebrow">About</p>
         <h1>Hi, I&apos;m Sooraj Ram</h1>
-        <p className="lede">I built Sembl because I kept running into the same problem every time I built something with AI.</p>
+        <p className="lede">I built Sembl because I kept running into the same wall ~ every single time I built something with AI.</p>
         <Socials />
       </header>
 
       <section className="about-sec">
-        <h2>Where I come from</h2>
+        <h2>Listening is the job</h2>
         <div>
-          <p>My background is in consumer insights. Over the years I&apos;ve spoken to a lot of consumers, and listening to them is how I learned to pick problems: the small frustrations people live with every day, and the workarounds they invent to get by.</p>
-          <p>For a long time, finding the problem was where my part ended. Building the solution needed a team of developers.</p>
+          <p>My background is consumer insights. Which basically means I&apos;ve spent years speaking to consumers ~ a lot of them ~ and listening for the things they don&apos;t quite say out loud.</p>
+          <p>Over time, that&apos;s how I learnt to pick problems. Not the ones people complain about the loudest ~ the ones they&apos;ve quietly built workarounds for. [The workaround is usually the tell.]</p>
+          <p>For the longest time though, finding the problem was where my part ended. Building the solution needed someone else.</p>
         </div>
       </section>
 
       <section className="about-sec">
-        <h2>Then AI came along</h2>
+        <h2>Then AI came along…</h2>
         <div>
-          <p>With AI builders like Claude Code, Cursor and Lovable, I could build solutions myself, without writing code.</p>
-          <p>But the more I built, the more I saw the same thing. The builder did exactly what I typed. It picked whatever it liked for each part, stopped at a demo, and gave everything the same look: the gradient, the emoji, the glassy cards. Everyone else&apos;s apps looked the same too, because we were all using the same few builders with the same short prompts.</p>
-          <p>That&apos;s AI slop. It isn&apos;t the builder&apos;s fault. It&apos;s what happens when nobody plans first.</p>
+          <p>And suddenly, I could build. No code, no team ~ just me and a prompt.</p>
+          <p>Except ~ everything I built looked the same. Gradient hero. Emoji for icons. A &ldquo;Get Started&rdquo; button that went nowhere. Data that vanished on refresh.</p>
+          <p>It wasn&apos;t just mine. Every app I came across looked the same, because every app was being built by the same few AI builders, from the same few lines of prompt.</p>
+          <p className="chain">Same builders → same prompts → same apps.</p>
+          <p>AI slop, at scale. And the builder isn&apos;t the problem ~ it does exactly what you ask. The problem is that nobody plans before they ask.</p>
         </div>
       </section>
 
       <section className="about-sec">
-        <h2>So I built Sembl</h2>
+        <h2>So I built the step I was missing</h2>
         <div>
-          <p>Sembl is the step I was missing between an idea and the AI builder. It talks your idea through with you, splits it into parts, picks a proven open-source component for each one, and writes the plan into one prompt your builder can follow properly.</p>
-          <p>It&apos;s free, and there&apos;s no sign-up.</p>
+          <p>Sembl sits between your idea and your AI builder. It talks the idea through with you, splits it into parts, picks a proven open-source component for each ~ and then writes all of it into one prompt your builder can actually follow.</p>
+          <p>There&apos;s a difference between an app that is generated and one that is assembled. You can usually tell the moment it opens. [Hence the name.]</p>
+          <p>It&apos;s free. No sign-up.</p>
           <Link href="/plan" className="btn primary">Plan my app</Link>
         </div>
       </section>
 
       <section className="about-next">
         <p className="eyebrow">What&apos;s next</p>
-        <h2>Helping you build the right thing, not just build it right</h2>
+        <h2>Building it right is only half the problem…</h2>
         <div className="next-grid">
           <div>
             <h3>The gap that&apos;s left</h3>
-            <p>Lovable, Claude Code and Codex build whatever you ask for, even when the idea isn&apos;t a good one or can&apos;t make money. You end up with a finished product, and then the hard part starts: finding people who actually want it.</p>
+            <p>Lovable, Claude Code, Codex ~ they&apos;ll build whatever you ask for. Even if the idea isn&apos;t a good one. Even if it can never make money. You&apos;re left with a finished product ~ and the harder job of finding someone who wants it.</p>
           </div>
           <div>
             <h3>The consumer tension fabric</h3>
-            <p>From my time in consumer insights, I&apos;ve built a consumer tension fabric: over 11 million data points on what people struggle with, what they put up with, and what they wish existed.</p>
+            <p>That&apos;s where consumer insights comes back in. Over time, I&apos;ve built a consumer tension fabric ~ 11 million+ data points on what people struggle with, put up with, and wish existed.</p>
           </div>
           <div>
             <h3>Together with Sembl</h3>
-            <p>Bringing the two together means helping you pick a problem real people have first, and then arrive at the best possible solution for it: planned with proven parts, not just AI-coded.</p>
+            <p>Plug that into Sembl, and the order flips. First the right problem / then the best possible solution for it ~ planned with proven parts, NOT just AI-coded.</p>
           </div>
         </div>
+        <p className="next-close">Are you building what people need ~ or just what the builder can make?</p>
       </section>
     </article>
   );
