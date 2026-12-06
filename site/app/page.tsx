@@ -3,6 +3,7 @@ import Headline from "@/components/Headline";
 import HomeAsk from "@/components/HomeAsk";
 import HeroSlides from "@/components/HeroSlides";
 import SlopDemo from "@/components/SlopDemo";
+import CaseStudy from "@/components/CaseStudy";
 import Socials from "@/components/Socials";
 
 const STEPS = [
@@ -42,6 +43,7 @@ export default function Home() {
           <p>Change what goes in, and you change what comes out. Here&apos;s one idea, an app where I save recipes from any website and plan my week&apos;s meals, built twice.</p>
         </div>
         <SlopDemo />
+        <CaseStudy />
       </section>
 
       <section id="how" className="hx-how">
