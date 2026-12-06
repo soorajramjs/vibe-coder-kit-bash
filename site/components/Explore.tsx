@@ -6,16 +6,20 @@ import { TIME } from "@/lib/plan";
 import type { ExploreReply } from "@/app/api/explore/route";
 
 type Msg = { id: number; q: string; r?: ExploreReply; error?: string };
+// Only questions I've checked get a solid answer from the catalog.
 const IDEAS = [
   "Is there something for adding a search bar to my app?",
   "What should I use for sign-in?",
-  "Free icon sets that don't look generic",
-  "What does PWABuilder do?",
-  "Anything to count steps?",
+  "How do I take payments in my app?",
+  "How do I send reminder emails to my users?",
+  "Can my app translate text into Hindi and Tamil?",
+  "Can my app remove the background from photos?",
+  "Which free analytics shows visitors to my site?",
+  "How do I make my app installable on phones?",
 ];
 let nextId = 1;
 
-// Chat about one need at a time. Answers come only from repos I've checked.
+// Chat about one need at a time. Answers come only from components I've checked.
 export default function Explore({ topics }: { topics: { slug: string; label: string; count: number }[] }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
@@ -44,28 +48,28 @@ export default function Explore({ topics }: { topics: { slug: string; label: str
   return (
     <div className="explore">
       <div className="ex-main">
-        <h1>Explore repos</h1>
-        <p className="lede">Ask about one thing: a feature, a kind of app, or a repo you&apos;ve heard of. I answer only from repos I&apos;ve checked by hand, and I say so when I have none.</p>
+        <h1>Explore</h1>
+        <p className="lede">Ask about one feature or component. I compare the options I&apos;ve checked, open-source projects and open AI models, tell you when to pick which, and say so plainly when I have nothing I trust.</p>
         <div className="thread">
           {msgs.map((m) => (
             <div key={m.id} className="ex-turn" id={`q${m.id}`}>
               <div className="you">{m.q}</div>
               {m.error ? <div className="kit err"><p>{m.error}</p></div>
-                : !m.r ? <div className="kit working" role="status"><ol><li className="now">Checking my repos</li></ol></div>
+                : !m.r ? <div className="think" role="status"><p><span className="shimmer">Comparing the components I&apos;ve checked</span></p></div>
                 : <Answer r={m.r} />}
             </div>
           ))}
           <div ref={end} />
         </div>
         <form className="composer" onSubmit={(e) => { e.preventDefault(); ask(text); }}>
-          <textarea rows={1} value={text} maxLength={300} aria-label="Your question" placeholder="Ask about a feature, a kind of app, or a repo name"
+          <textarea rows={1} value={text} maxLength={300} aria-label="Your question" placeholder="Ask about a feature, e.g. how do I add a search bar?"
             onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(text); } }} />
           <button className="go" disabled={busy || !text.trim()}>Ask</button>
         </form>
       </div>
       <aside className="ex-side">
         <div className="sheet">
-          <h2>Ask me things like</h2>
+          <h2>Try asking</h2>
           <div className="ideas">{IDEAS.map((i) => <button type="button" key={i} onClick={() => ask(i)} disabled={busy}>{i}</button>)}</div>
           <h2>Or browse a topic</h2>
           <div className="chips">
@@ -93,7 +97,7 @@ function Answer({ r }: { r: ExploreReply }) {
           <p className="why">{p.why}{p.when && <span className="muted"> Best when: {p.when}.</span>}</p>
           <div className="part-actions">
             <CopyButton text={p.prompt} label="Copy its prompt" />
-            <Link href={`/tool/${p.id}`} target="_blank">About this repo</Link>
+            <Link href={`/tool/${p.id}`} target="_blank">Details</Link>
           </div>
         </div>
       ))}

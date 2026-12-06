@@ -45,8 +45,8 @@ export default function Browse({ tools, topics, initialTopic = "" }: { tools: Sl
   return (
     <div className="browse">
       <div className="browse-head">
-        <h1>Browse every repo</h1>
-        <p className="lede">{tools.length} free tools I checked by hand, sorted by what they help you do. Quickest first. Not sure which you need? <Link href="/plan">Describe your project</Link> and I&apos;ll pick.</p>
+        <h1>Browse components</h1>
+        <p className="lede">Open-source projects and open AI models I&apos;ve checked by hand, sorted by what they help you do. Quickest to set up first. Not sure which you need? <Link href="/plan">Describe your project</Link> and I&apos;ll pick.</p>
       </div>
 
       <div className="filters" role="search">
@@ -59,7 +59,7 @@ export default function Browse({ tools, topics, initialTopic = "" }: { tools: Sl
           </div>
         </div>
         <div className="chips" role="group" aria-label="Topic" ref={chips}>
-          <button type="button" aria-pressed={!topic} className={!topic ? "on" : ""} onClick={() => pickTopic("")}>All <span>{tools.length}</span></button>
+          <button type="button" aria-pressed={!topic} className={!topic ? "on" : ""} onClick={() => pickTopic("")}>All</button>
           {topics.map((t) => (
             <button type="button" key={t.slug} aria-pressed={topic === t.slug} className={topic === t.slug ? "on" : ""} onClick={() => pickTopic(t.slug)}>
               {t.label} <span>{counts[t.slug]}</span>
@@ -71,7 +71,7 @@ export default function Browse({ tools, topics, initialTopic = "" }: { tools: Sl
       <div ref={listTop} className="list-top">
         <p className="count">
           {current ? <><b>{current.label}.</b> {current.blurb} </> : null}
-          Showing {list.length} of {tools.length}.
+          Showing {list.length}.
         </p>
       </div>
 
@@ -83,7 +83,7 @@ export default function Browse({ tools, topics, initialTopic = "" }: { tools: Sl
             <li key={t.id}>
               <span className="time">{TIME[t.effort] ?? "?"}</span>
               <div className="tl-main">
-                <h3><Link href={`/tool/${t.id}`}>{t.name}</Link></h3>
+                <h3><Link href={`/tool/${t.id}`}>{t.name}</Link> <span className="badge">{t.source === "huggingface" ? "Open AI model" : "Open-source project"}</span></h3>
                 <p>{t.why}</p>
               </div>
               <CopyButton text={t.prompt} label="Copy prompt" />

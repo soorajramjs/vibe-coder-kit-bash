@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
-import { Saira_Condensed, Atkinson_Hyperlegible } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header";
-import { tools } from "@/lib/catalog";
 import "./globals.css";
 
-const display = Saira_Condensed({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--display" });
-const body = Atkinson_Hyperlegible({ subsets: ["latin"], weight: ["400", "700"], variable: "--body" });
+const sans = Geist({ subsets: ["latin"], variable: "--sans" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--mono" });
 
 export const metadata: Metadata = {
   title: { default: "Sembl by Sooraj Ram", template: "%s · Sembl" },
-  description: "Plan your app from proven open-source parts. Tell me what you're building; I split it into parts, match each to a repo that already works, and write one prompt for your AI builder. No AI slop.",
+  description: "Plan your app before your AI builds it. I pick the right open-source component for each part, make sure they work together, and write one prompt your builder can follow. No AI slop.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <Header />
         <main className="wrap">{children}</main>
         <footer className="wrap">
-          Sembl by Sooraj Ram. {tools.length} open-source repos, each checked by hand, with new ones every week. Prompts work in Claude Code, Cursor, Antigravity and other AI builders.
+          <span>Sembl by Sooraj Ram</span>
+          <span>Plans and prompts for Claude Code, Cursor, Lovable and Antigravity.</span>
         </footer>
       </body>
     </html>

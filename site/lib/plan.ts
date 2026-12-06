@@ -26,7 +26,7 @@ export const KINDS: Record<Kind, { label: string; tech: string; hint: string; jo
 
 export const KIND_KEYS = Object.keys(KINDS) as Kind[];
 
-export type PlanTool = { id: string; name: string; url: string; effort: string; prompt: string; why: string };
+export type PlanTool = { id: string; name: string; url: string; effort: string; prompt: string; why: string; source?: string };
 // For a part with no repo: enough logic that the AI builder makes it properly, not a toy version.
 export type BuildSpec = { goal: string; uses: string; steps: string[]; shows: string; done: string };
 
@@ -40,6 +40,7 @@ export type PlanPart = {
   why: string; // 2 short sentences, for this app
   shapes: string; // 1 sentence: what changes in the app
   sameAs?: number; // index of the earlier part that already uses this repo
+  check?: string; // how to see it works
   task?: string; // what to ask the AI builder to do with this tool, for this app
   build?: BuildSpec;
   diy?: string; // when there is no tool: what to ask the AI builder to build directly
@@ -47,46 +48,60 @@ export type PlanPart = {
 export type Question = { q: string; options: string[] };
 
 export type ClarifyReply = { stage: "clarify"; iWantTo: string; questions: Question[] };
-export type PlanReply = { stage: "plan"; iWantTo: string; parts: PlanPart[]; mode: "ai" | "keyword"; note?: string };
+export type PlanReply = { stage: "plan"; iWantTo: string; parts: PlanPart[]; mode: "ai" | "keyword"; note?: string; together?: string };
 export type Reply = ClarifyReply | PlanReply;
 
 export const TIME: Record<string, string> = { "click and use": "5 min", "install once": "20 min", "needs setup": "1 hr+" };
 
-export function combinedPrompt(iWantTo: string, parts: PlanPart[]) {
+// The one prompt, in the shape published guides recommend for AI coding agents (Anthropic's Claude Code best practices,
+// Lovable's prompting guide, Cursor's agent guide, GitHub spec-kit): role, context, how to work, numbered build order with
+// "done when" for each step, guardrails, how to check, and where to start. Markdown headings travel across every builder.
+export function combinedPrompt(iWantTo: string, parts: PlanPart[], extra: { answers?: string[]; together?: string } = {}) {
   const goal = iWantTo || "make my project better";
+  const link = (u: string) => u.replace(/^https?:\/\//, "");
   const out: string[] = [];
-  out.push(`I want to ${goal}. I'm not a developer, so explain each step in plain words.`);
-  out.push(
-    "",
-    "I've split it into parts. Where I name an open-source project, read its README first, then use it (or follow how it does things) instead of writing that part from scratch. If one doesn't fit how my app is built, tell me why and suggest the closest alternative before changing anything. Where I name no project, build that part directly.",
-    "",
-  );
+  out.push("# Build brief", "", "## Your role",
+    "You are a senior full-stack developer and product designer building this app with me. I'm not a developer, so explain decisions in plain words.");
+  out.push("", "## What we're building", `I want to ${goal}.`);
+  if (extra.answers?.length) out.push("", "What I've decided so far:", ...extra.answers.map((a) => `- ${a}`));
+  if (extra.together) out.push("", `How the parts fit together: ${extra.together}`);
+  out.push("", "## How to work with me",
+    "1. Read this whole brief first. If anything is unclear, ask me before you assume.",
+    "2. Plan before you code: show me your plan for the current part and wait for my OK.",
+    "3. Build one part at a time, in the order below. Finish and check each part before starting the next.",
+    "4. Where I name an open-source project or model, read its README or model card first and use it instead of writing that part from scratch. If it doesn't fit how the app is built, tell me why and suggest an alternative before changing anything.");
+  out.push("", "## Build order");
   parts.forEach((p, i) => {
     const t = p.tool;
+    out.push("", `### ${i + 1}. ${p.name}`);
     if (t && p.sameAs !== undefined) {
-      out.push(`${i + 1}. ${p.name}: covered by step ${p.sameAs + 1} (${t.name}). Make sure it also does this: ${p.need.replace(/\.$/, "")}.`);
+      out.push(`- Use: ${t.name}, already set up in step ${p.sameAs + 1}.`, `- What it must do: ${p.need.replace(/\.$/, "")}.`);
     } else if (t && p.status !== "none") {
-      out.push(`${i + 1}. ${p.name}: ${t.name} (${t.url.replace(/^https?:\/\//, "")})${p.status === "closest" ? " [closest match: check it fits first]" : ""}`);
-      if (p.shapes) out.push(`   Goal: ${p.shapes}`);
-      out.push(`   Do this: ${partPrompt(p)}`);
+      out.push(`- Use: ${t.name} (${link(t.url)})${t.source === "huggingface" ? ", an open model on Hugging Face" : ""}${p.status === "closest" ? ". This is the closest match, so check it fits first" : ""}`);
+      if (p.shapes) out.push(`- Goal: ${p.shapes}`);
+      out.push(`- Task: ${partPrompt(p)}`);
+      if (p.check) out.push(`- Done when: ${p.check}`);
     } else {
-      out.push(`${i + 1}. ${p.name} (no project for this, build it directly)`);
+      out.push("- No existing project fits, so build this part directly from this spec.");
       const b = p.build;
       if (b) {
-        if (b.goal) out.push(`   End goal: ${b.goal}`);
-        if (b.uses) out.push(`   Works from: ${b.uses}`);
-        if (b.steps.length) { out.push("   How it should work:"); b.steps.forEach((st) => out.push(`   - ${st}`)); }
-        if (b.shows) out.push(`   What the user sees: ${b.shows}`);
-        if (b.done) out.push(`   Done when: ${b.done}`);
-      } else out.push(`   Do this: ${p.diy || p.need}`);
+        if (b.goal) out.push(`- Goal: ${b.goal}`);
+        if (b.uses) out.push(`- Works from: ${b.uses}`);
+        if (b.steps.length) { out.push("- Logic:"); b.steps.forEach((st, k) => out.push(`  ${k + 1}. ${st}`)); }
+        if (b.shows) out.push(`- What the user sees: ${b.shows}`);
+        if (b.done) out.push(`- Done when: ${b.done}`);
+      } else out.push(`- Task: ${p.diy || p.need}`);
     }
   });
-  out.push(
-    "",
-    "Keep it free of the generic AI look: no purple-blue gradients, glassy cards, emoji icons or stock dashboard layouts. Every screen should look designed for this app.",
-    "",
-    "Work one part at a time, in this order. Before each part, tell me what you'll change and wait for my OK. After each part, tell me how to check it works.",
-  );
+  out.push("", "## Rules",
+    "- Give the app its own look: a clear type scale, a small colour palette and one consistent icon set. Use plain, flat colours, real icons and layouts designed for this app instead of gradients, glassy cards or emoji.",
+    "- Add only the projects named above. Ask me before adding any other library or paid service.",
+    "- Design every screen's empty, loading and error states, not just the happy path.",
+    "- Keep keys and passwords in environment variables, never in the code.",
+    "- Build screens with sample data first, then connect real saved data as its own step.");
+  out.push("", "## How to check each step",
+    "After each part, tell me exactly what to click or open to see it working, and show me proof (what you ran and what happened) before moving on.");
+  out.push("", "## Start here", "Read the brief, ask me any questions you have, then show me your plan for part 1 only.");
   return out.join("\n");
 }
 
@@ -95,5 +110,6 @@ export function partPrompt(p: PlanPart) {
   if (!p.tool) return p.diy || p.need;
   if (!p.task) return p.tool.prompt;
   const link = p.tool.url.replace(/^https?:\/\//, "");
-  return p.task.includes(link) ? p.task : `${p.task.replace(/\.$/, "")} (use ${p.tool.name}: ${link}).`;
+  const task = p.task.split(p.tool.id).join(p.tool.name); // the model sometimes writes the internal id
+  return task.includes(link) || task.includes(p.tool.name) ? task : `${task.replace(/\.$/, "")} (use ${p.tool.name}: ${link}).`;
 }

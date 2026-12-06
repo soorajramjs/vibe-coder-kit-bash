@@ -18,7 +18,7 @@ export default function Header() {
         </div>
         <nav aria-label="Main">
           <Link href="/plan" className={on("/plan")}>Plan my app</Link>
-          <Link href="/explore" className={on("/explore")}>Explore repos</Link>
+          <Link href="/explore" className={on("/explore")}>Explore</Link>
           <Link href="/tools" className={on("/tools")}>Browse</Link>
           <Link href="/quick" className={on("/quick")}>Try in 10 min</Link>
         </nav>

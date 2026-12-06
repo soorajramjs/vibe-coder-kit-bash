@@ -21,7 +21,7 @@ export default async function ToolPage({ params }: PageProps<"/tool/[id]">) {
   return (
     <section className="first tool">
       <div className="toolhead">
-        <div className="callout" title={EFFORT[t.effort]}>{TIME[t.effort] ?? "?"}</div>
+        <div className="callout" title={EFFORT[t.effort]}>{t.source === "huggingface" ? "Open AI model" : "Open-source project"} · {TIME[t.effort] ?? "?"} setup</div>
         <div>
           <h1>{t.name}</h1>
           <p className="lede">{t.why}</p>
@@ -44,7 +44,7 @@ export default async function ToolPage({ params }: PageProps<"/tool/[id]">) {
         </dd>
       </dl>
       <div className="all">
-        <div className="k">Paste this into your AI builder <CopyButton text={t.prompt} label="Copy the prompt" /></div>
+        <div className="k">This component on its own <CopyButton text={t.prompt} label="Copy the prompt" /></div>
         <pre>{t.prompt}</pre>
       </div>
       {pairs.length > 0 && (

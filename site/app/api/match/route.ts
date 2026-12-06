@@ -1,6 +1,6 @@
 import { shortlist } from "@/lib/match";
 import { askJson, limited } from "@/lib/llm";
-import { jobLabel, type Tool } from "@/lib/catalog";
+import { jobLabel, toolById, type Tool } from "@/lib/catalog";
 import { KINDS, KIND_KEYS, type BuildSpec, type Kind, type PlanPart, type PlanTool, type Question, type Reply } from "@/lib/plan";
 
 // POST { text, answers?, context?, skipQuestions?, parts?, iWantTo?, exclude?, easy? } -> Reply
@@ -18,7 +18,7 @@ const MAX_CHARS = 500;
 const STRONG = 16; // keyword score that, with a clear lead over the runner-up, counts as a confident match
 type RawPart = { kind?: string; name?: string; need?: string; keywords?: unknown };
 type Understood = { i_want_to?: string; kind?: string; questions?: { q?: string; options?: unknown }[]; parts?: RawPart[] };
-type Matched = { parts?: { part?: number; id?: string | null; fit?: string; why?: string; shapes?: string; task?: string; diy?: string; build?: RawBuild }[] };
+type Matched = { together?: string; parts?: { part?: number; id?: string | null; fit?: string; why?: string; shapes?: string; task?: string; check?: string; diy?: string; build?: RawBuild }[] };
 type RawBuild = { goal?: string; uses?: string; steps?: unknown; shows?: string; done?: string };
 type BarePart = Omit<PlanPart, "status" | "why" | "shapes">;
 
@@ -55,6 +55,7 @@ const MATCH = [
   "- task: 1 or 2 sentences the person pastes into their AI builder: what to do with this tool for THIS app (their data, screens,",
   "  users), in the first person ('Add ... so my ...'). For 'closest', say to use it as a reference and borrow only what fits.",
   "- shapes: 1 sentence starting with a verb: what the person will see change in their app (e.g. 'Gives your tracker a calm, finished look').",
+  "- check: 1 sentence, how the person can see this part works in their app ('Paste a recipe link; a card with ingredients appears').",
   "- diy: only when id is null: 1 sentence telling them what to ask their AI builder to build directly for this part.",
   "- build: only when id is null: a short spec the AI builder can follow, in plain words, never naming a language or framework:",
   "  goal (the end result, 1 sentence), uses (what data or input it works from), steps (3 to 5 short steps of the actual logic,",
@@ -64,12 +65,13 @@ const MATCH = [
   "  designed, non-generic look (design rules, a theme) over a list of resources.",
   "- Saving data and sign-in should use ONE backend when a candidate does both (e.g. the same database with accounts): don't mix two.",
   "No jargon. Do not mention prices you weren't given. Use only ids listed under that part.",
-  'Reply as JSON only: {"parts": [{"part": number, "id": string|null, "fit": "good"|"closest"|"none", "why": string, "shapes": string, "task": string, "diy": string, "build": {"goal": string, "uses": string, "steps": [string], "shows": string, "done": string} | null}]}.',
+  "Also write 'together': 2 short sentences on how the chosen tools work together as one app (what stores what, what feeds what).",
+  'Reply as JSON only: {"together": string, "parts": [{"part": number, "id": string|null, "fit": "good"|"closest"|"none", "why": string, "shapes": string, "task": string, "check": string, "diy": string, "build": {"goal": string, "uses": string, "steps": [string], "shows": string, "done": string} | null}]}.',
 ].join("\n");
 
 const line = (t: Tool) =>
   `${t.id} | ${t.name} | topics: ${t.jobs.map(jobLabel).join(", ")} | setup: ${t.effort} | ${t.why} | what: ${t.what} | good when: ${t.useWhen.join("; ")}`;
-const planTool = (t: Tool): PlanTool => ({ id: t.id, name: t.name, url: t.url, effort: t.effort, prompt: t.prompt, why: t.why });
+const planTool = (t: Tool): PlanTool => ({ id: t.id, name: t.name, url: t.url, effort: t.effort, prompt: t.prompt, why: t.why, source: t.source });
 const sentences = (s: string, n: number) => ((s ?? "").trim().match(/[^.!?]+[.!?]+/g) ?? [s ?? ""]).slice(0, n).join(" ").trim();
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const isKind = (k: unknown): k is Kind => typeof k === "string" && k in KINDS;
@@ -176,16 +178,28 @@ export async function POST(request: Request) {
   const user = parts
     .map((p, i) => `PART ${i} (${KINDS[p.kind].label}): ${p.name}: ${p.need}\nCANDIDATES:\n${lists[i].map((s) => line(s.tool)).join("\n") || "(none)"}`)
     .join("\n\n");
+  // Free models sometimes return a tool's name or a slightly different id: accept those if they clearly point at one
+  // candidate on that part's shortlist. Anything else is thrown away, so nothing outside the catalog gets through.
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const resolve = (i: number, raw?: string | null) => {
+    if (!raw || !lists[i]) return undefined;
+    const r = norm(raw);
+    return lists[i].find((c) => c.tool.id === raw)?.tool
+      ?? lists[i].find((c) => [c.tool.id, c.tool.name, c.tool.repo].some((v) => norm(v) === r))?.tool
+      ?? lists[i].find((c) => r.length >= 5 && (norm(c.tool.id).endsWith(r) || norm(c.tool.repo).endsWith(r)))?.tool;
+  };
+  const resolved = (m: Matched | null) => (m?.parts ?? []).filter((x) => resolve(Number(x?.part), x?.id)).length;
   let matched = await askJson<Matched>(MATCH, `PROJECT: ${ask}\n\n${user}`);
-  // Free models sometimes return "none" for every part even with good candidates on hand: ask once more.
-  const allEmpty = (m: Matched | null) => !!m && !(m.parts ?? []).some((x) => x?.id);
-  if (allEmpty(matched) && lists.filter((l) => l.length).length >= 2) matched = (await askJson<Matched>(MATCH, `PROJECT: ${ask}\n\n${user}`)) ?? matched;
+  // Nothing usable came back although the shortlists have candidates: ask once more.
+  if (matched && resolved(matched) === 0 && lists.filter((l) => l.length).length >= 2) {
+    const again = await askJson<Matched>(MATCH, `PROJECT: ${ask}\n\n${user}\n\nUse the exact ids shown before the first "|" on each candidate line.`);
+    if (again && resolved(again) > 0) matched = again;
+  }
 
   const used = new Map<string, number>(); // tool id -> index of the part that first used it
   const all: PlanPart[] = parts.map((p, i) => {
-    const allowed = new Map(lists[i].map((s) => [s.tool.id, s.tool]));
     const m = matched?.parts?.find((x) => Number(x.part) === i);
-    let tool = m?.id ? allowed.get(m.id) : undefined;
+    let tool = resolve(i, m?.id);
     let status: PlanPart["status"] = tool ? (m?.fit === "closest" ? "closest" : "fit") : "none";
     // The main feature only gets a real fit; "the closest thing" there would mislead the whole plan.
     if (p.kind === "core" && status === "closest") { tool = undefined; status = "none"; }
@@ -202,8 +216,21 @@ export async function POST(request: Request) {
     if (tool && !why) why = tool.why;
     if (!tool) { why = ""; shapes = ""; }
     const task = tool ? sentences(m?.task ?? "", 2) || undefined : undefined;
-    return { ...p, status, tool: tool ? planTool(tool) : undefined, why, shapes, task, sameAs, diy: tool ? undefined : sentences(m?.diy ?? "", 1) || undefined, build: tool ? undefined : cleanBuild(m?.build) };
+    const check = tool ? sentences(m?.check ?? "", 1) || undefined : undefined;
+    return { ...p, status, tool: tool ? planTool(tool) : undefined, why, shapes, task, check, sameAs, diy: tool ? undefined : sentences(m?.diy ?? "", 1) || undefined, build: tool ? undefined : cleanBuild(m?.build) };
   });
+  // One backend: if saving data or sign-in has no tool, but the other one's tool is a database with accounts, it covers both.
+  const doesBoth = (id?: string) => {
+    const t = id ? toolById(id) : undefined;
+    const txt = t ? `${t.why} ${t.what} ${t.useWhen.join(" ")}` : "";
+    return /account|sign[- ]?in|log[- ]?in|auth/i.test(txt) && /data|database|sav|stor|sync/i.test(txt);
+  };
+  for (const [empty, full] of [["accounts", "data"], ["data", "accounts"]] as const) {
+    const gap = all.find((p) => p.kind === empty && !p.tool);
+    const has = all.find((p) => p.kind === full && p.tool);
+    if (gap && has?.tool && doesBoth(has.tool.id))
+      Object.assign(gap, { tool: has.tool, status: "fit", sameAs: all.indexOf(has), why: "", shapes: "", diy: undefined, build: undefined });
+  }
   // "An app like it to learn from" is optional: without a repo it is just noise.
   const out = all.filter((p) => !(p.kind === "learn" && !p.tool));
   out.forEach((p) => { if (p.sameAs !== undefined) p.sameAs = out.findIndex((q) => q.tool?.id === p.tool?.id && q.sameAs === undefined); });
@@ -212,7 +239,7 @@ export async function POST(request: Request) {
   if (gaps.length) console.log(JSON.stringify({ sembl: "gaps", text, gaps: gaps.map((p) => p.need), at: new Date().toISOString() }));
 
   return Response.json({
-    stage: "plan", iWantTo, parts: out, mode: matched ? "ai" : "keyword",
+    stage: "plan", iWantTo, parts: out, mode: matched ? "ai" : "keyword", together: sentences(matched?.together ?? "", 2) || undefined,
     note: matched ? undefined : "My AI helper is busy, so I only kept the matches I'm sure of. Try again in a minute for a fuller plan.",
   } satisfies Reply);
 }
