@@ -37,7 +37,7 @@ const hit = (field: string, alts: string[]) =>
 
 export type Scored = { tool: Tool; score: number };
 
-export function shortlist(text: string, limit = 25): Scored[] {
+export function shortlist(text: string, limit = 25, boostJobs: string[] = []): Scored[] {
   const groups = tokens(text).map((w) => SYN[w] ?? [w]);
   if (!groups.length) return [];
   const scored = tools.map((tool) => {
@@ -50,16 +50,8 @@ export function shortlist(text: string, limit = 25): Scored[] {
       if (hit(tool.name, g)) score += 2;
       if (hit(tool.why + " " + tool.what, g)) score += 1;
     }
+    if (score > 0 && boostJobs.some((j) => tool.jobs.includes(j))) score += 3;
     return { tool, score };
   });
   return scored.filter((s) => s.score > 0).sort((a, b) => b.score - a.score).slice(0, limit);
-}
-
-export function combinedPrompt(goal: string, picks: Tool[], forNeeds: (string | undefined)[] = []) {
-  const lines = picks.map((t, i) => `${i + 1}. ${forNeeds[i] ? `For ${forNeeds[i].replace(/\.$/, "")}: ` : ""}${t.prompt}`);
-  return (
-    `I'm working on a project and I want to ${goal}. Help me with these ${picks.length} things, one at a time, and explain each step in plain words:\n\n` +
-    lines.join("\n") +
-    `\n\nBefore changing anything, tell me what you'll do and wait for my OK.`
-  );
 }

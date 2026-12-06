@@ -56,23 +56,24 @@ That discovery was luck. Kitbash makes it a habit: a hand-checked catalog, sorte
   </picture>
 </p>
 
-1. **You describe it.** A chat opens full screen and shows each step as it works.
-2. **Kitbash picks.** First the switchboard restates your goal as an "I want to…" sentence and breaks it into up to 3 parts, without seeing any tools, so your goal is never bent to fit them. Then code shortlists tools for each part, and the switchboard picks one per part, by ID, from that list only. Parts with no good tool are named as gaps.
-3. **You paste.** Each tool has its own prompt, plus one combined prompt. Ask follow-ups such as "can people sign in with Google?", or tap "Show me other options".
+1. **You describe it.** In plain words, on the home page or the plan page. If something important is missing (who uses it, phone or computer, private data), I ask up to 3 quick questions you answer with a tap, or skip.
+2. **I split it into parts.** The switchboard breaks the app into building blocks, without seeing any tools, so your goal is never bent to fit them: the main feature, how it looks, screens, saving data, sign-in, reminders, going live, and so on.
+3. **I check the catalog for each part.** Code shortlists tools per part; the switchboard picks one per part, by ID, from that list only, and marks it a real fit or only the closest thing. The main feature never gets a "closest". If nothing fits, I say "no repo I trust" and tell your AI builder to build that part directly.
+4. **You paste one prompt.** Each part shows its repo, two lines on why it matters for your app and one on how it shapes it. Below them sits one prompt that holds every part, in order. You can swap the repo for any part, or ask for only quick ones.
 
 ## What you get
 
 | | |
 |---|---|
-| **A chat that understands plain words** | Full-screen conversation with follow-ups, "other options" and "only quick ones" |
-| **Prompts ready to paste** | Every tool comes with a 1–2 sentence prompt for any AI builder, naming the tool and its link |
-| **16 topics to browse** | "Make it ready for other people", "Hear what customers say", "Put things on a map", "Add open AI models"… |
-| **Do it in 10 minutes** | Six small upgrades almost any project can take today, like a privacy policy, faster images or an app icon |
+| **A plan, not a list** | Your app broken into parts (design, data, sign-in, reminders…), each with a repo or an honest "none" |
+| **One prompt for everything** | Every part in order, each with its repo link, goal and a task written for your app |
+| **Quick questions first** | Up to 3 tap-to-answer questions when the ask is vague, always skippable |
+| **No invented or stretched repos** | The AI ranks a code-made shortlist; anything else it returns is thrown away. Weak fits are labelled "closest I have" |
+| **Swap any part** | "Show another option" re-checks one part without redoing the plan |
+| **Browse with a filter that stays put** | All tools on one page; topic, time and search stick under the header while you scroll |
 | **A page for every tool** | What it is, when to use it, time to set up, licence, links, the prompt, and what it works well with |
 | **Honest time labels** | 5 min, 20 min or 1 hr+ on every tool, so you know what you're signing up for |
-| **No invented tools** | The AI ranks a code-made shortlist. Anything else it returns is thrown away |
-| **A tool for each part** | A whole app is broken into parts (profiles, bookings, payments…), each with its tool, and honest gaps where Kitbash has none |
-| **Zero spend** | Static pages plus one chat route on free AI tiers. No database, no login |
+| **Zero spend** | Static pages plus one route on free AI tiers. No database, no login |
 
 ## Repo Radar
 

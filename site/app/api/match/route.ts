@@ -1,15 +1,20 @@
-import { combinedPrompt, shortlist } from "@/lib/match";
-import { JOBS, jobLabel, type Tool } from "@/lib/catalog";
+import { shortlist } from "@/lib/match";
+import { jobLabel, type Tool } from "@/lib/catalog";
+import { KINDS, KIND_KEYS, type Kind, type PlanPart, type PlanTool, type Question, type Reply } from "@/lib/plan";
 
-// POST { text, context?, exclude?, easy? } -> { iWantTo, lead, picks[{...tool, forNeed}], gaps, combined, noMatch, instead, mode }
+// POST { text, answers?, context?, skipQuestions?, parts?, iWantTo?, exclude?, easy? } -> Reply
 //
-// Two steps so the goal is never bent to fit the tools on hand:
-//   1. UNDERSTAND (model sees no tools): restate the goal and break it into 1-4 parts, each with search words.
-//   2. MATCH (per part): code shortlists tools for that part; the model picks one id per part from that part's list, or none.
-// Ids not on a part's shortlist are thrown away, so the model can never invent a tool.
+// 1. UNDERSTAND (the model sees no tools): restate the goal, break it into parts (design, data, sign-in...) and,
+//    if a missing answer would change the parts, ask up to 3 short questions with tap-able answers.
+// 2. MATCH (per part): code shortlists tools for that part; the model picks one id per part from that list,
+//    says if it is a real fit or only the closest thing, and writes why it matters for THIS app.
+//    Ids not on a part's shortlist are thrown away, so the model can never invent a tool.
+// Passing `parts` skips step 1: used to swap the tool for one part.
 
-const MAX_CHARS = 400;
-const STRONG = 16; // keyword score that, with a clear lead over the runner-up, counts as a confident match for one part
+export const maxDuration = 60;
+
+const MAX_CHARS = 500;
+const STRONG = 16; // keyword score that, with a clear lead over the runner-up, counts as a confident match
 const hits = new Map<string, number[]>(); // best-effort per-visitor limit (per server instance)
 
 function limited(ip: string) {
@@ -17,7 +22,7 @@ function limited(ip: string) {
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
   recent.push(now);
   hits.set(ip, recent);
-  return recent.length > 8;
+  return recent.length > 12;
 }
 
 // Free model tiers occasionally time out or return broken JSON; one retry fixes most of those.
@@ -34,7 +39,7 @@ async function askJsonOnce<T>(system: string, user: string): Promise<T | null> {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify({ model: "json", messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(25_000),
     });
     if (!res.ok) return null;
     const data = await res.json();
@@ -45,137 +50,179 @@ async function askJsonOnce<T>(system: string, user: string): Promise<T | null> {
   }
 }
 
-type Need = { need: string; keywords: string[] };
-type Understood = { i_want_to?: string; needs?: Need[] };
-type Matched = { choices?: { part: number; id: string | null }[]; instead?: string };
+type RawPart = { kind?: string; name?: string; need?: string; keywords?: unknown };
+type Understood = { i_want_to?: string; kind?: string; questions?: { q?: string; options?: unknown }[]; parts?: RawPart[] };
+type Matched = { parts?: { part?: number; id?: string | null; fit?: string; why?: string; shapes?: string; task?: string; diy?: string }[] };
+type BarePart = Omit<PlanPart, "status" | "why" | "shapes">;
+
+const kindList = KIND_KEYS.map((k) => `${k} = ${KINDS[k].label} (${KINDS[k].hint})`).join("\n");
 
 const UNDERSTAND = [
-  "You help non-technical people who build apps with AI builders. You do NOT know any tools in this step.",
-  "1. Restate their goal faithfully as one sentence continuing 'I want to ...': keep their subject and their own key words",
-  "   (e.g. 'build an astrology-based matchmaking app'). Never add technology they didn't mention. Lowercase, no full stop, max 14 words.",
-  "2. Break the goal into the 1 to 3 most important PARTS, most important first. Each part must be a job a software tool,",
-  "   service, dataset or AI model can do (e.g. 'sign-in and user profiles', 'store and sync data', 'take bookings and payments',",
-  "   'translate text into Hindi'). Never a piece of advice (not 'add incentives', not 'analyse results' unless that is the ask).",
-  "   For a new app, cover the core feature first, then the most needed building blocks. For improving one thing, 1-2 parts.",
-  "   Each part: 'need' in plain words (max 8 words) and 'keywords': 3-6 search words a tool description would contain.",
-  'Reply as JSON only: {"i_want_to": string, "needs": [{"need": string, "keywords": [string]}]}.',
+  "You help non-technical people who build apps with AI builders (Claude Code, Cursor, Antigravity). You do NOT know any tools in this step.",
+  "1. i_want_to: restate their goal faithfully as one sentence continuing 'I want to ...'. Keep their subject and key words",
+  "   (e.g. 'build an app that tracks my period cycle'). Never add technology they didn't mention. Lowercase, no full stop, max 16 words.",
+  "2. kind: 'new' if they are building a new app, site or tool; 'improve' if they want to improve one thing in an existing one.",
+  "3. questions: ONLY if no answers are given and a missing answer would change which building blocks they need.",
+  "   0 to 3 questions, each max 9 words, each with 2 to 4 short answer options (max 4 words each).",
+  "   Good topics: who will use it (just me / friends / anyone), phone or computer, private data or not, free or paid.",
+  "   Never ask about technology, code or tools. If the ask is already clear, return [].",
+  "4. parts: the building blocks THIS project needs. For 'new': 4 to 7 parts. For 'improve': 1 to 3 parts.",
+  "   Each part: 'kind' (one of the KINDS below), 'name' (plain name for this app, max 5 words, e.g. 'Predicting the next period'),",
+  "   'need' (what the part must do for this app, max 14 words), 'keywords' (3 to 6 words a tool description would contain).",
+  "   Order: the main feature first, then how it looks and its screens, then data and accounts, then reminders, going live, feedback.",
+  "   Use 'learn' when a mature open-source app of the same type probably exists (trackers, budgets, recipes, journals, bookings).",
+  "   Only include parts this project really needs. Use each kind at most once.",
+  `KINDS:\n${kindList}`,
+  'Reply as JSON only: {"i_want_to": string, "kind": "new"|"improve", "questions": [{"q": string, "options": [string]}], "parts": [{"kind": string, "name": string, "need": string, "keywords": [string]}]}.',
 ].join("\n");
 
 const MATCH = [
-  "For each PART, choose the single CANDIDATE tool id whose description or 'good when' directly does that part's job,",
-  "or null if none does. Do not stretch: a tool from a different topic that only loosely relates is null.",
-  "The same tool may be chosen for two parts if it really does both (e.g. one backend for sign-in and storing data).",
-  "Prefer 'click and use' or 'install once' when equally good.",
-  "Use only ids listed under that part. If most parts are null, write 'instead': one or two sentences on a simpler first version",
-  "worth building, naming only tools that appear in the CANDIDATES (no outside products). Otherwise 'instead' is an empty string.",
-  'Reply as JSON only: {"choices": [{"part": number, "id": string or null}], "instead": string}.',
+  "You match building blocks of a non-technical person's app to open-source projects. For each PART:",
+  "- id: the single CANDIDATE id that best does that part's job for this app, or null.",
+  "- fit: 'good' if the tool directly does the job. 'closest' if nothing does the job but this one genuinely helps",
+  "  (e.g. a mature app of the same type to copy ideas from). Use 'closest' sparingly. If nothing genuinely helps: id null, fit 'none'.",
+  "  Never stretch: a tool from a different topic that only loosely relates is null. A wrong pick is far worse than none.",
+  "- For PARTs marked (The main feature): only 'good' or null. Never 'closest': a look-alike app is not the main feature.",
+  "- why: exactly 2 short sentences in plain words about THIS app. Sentence 1: what goes wrong or is hard without it.",
+  "  Sentence 2: what this tool does about it. Don't start with 'This app needs'. Use only facts in the tool's line.",
+  "- task: 1 or 2 sentences the person pastes into their AI builder: what to do with this tool for THIS app (their data, screens,",
+  "  users), in the first person ('Add ... so my ...'). For 'closest', say to use it as a reference and borrow only what fits.",
+  "- shapes: 1 sentence starting with a verb: what the person will see change in their app (e.g. 'Gives your tracker a calm, finished look').",
+  "- diy: only when id is null: 1 sentence telling them what to ask their AI builder to build directly for this part.",
+  "  Describe the result, not the technology: never name a programming language or framework.",
+  "No jargon. Do not mention prices you weren't given. Use only ids listed under that part.",
+  'Reply as JSON only: {"parts": [{"part": number, "id": string|null, "fit": "good"|"closest"|"none", "why": string, "shapes": string, "task": string, "diy": string}]}.',
 ].join("\n");
 
 const line = (t: Tool) =>
-  `${t.id} | ${t.name} | topics: ${t.jobs.map(jobLabel).join(", ")} | effort: ${t.effort} | ${t.why} | good when: ${t.useWhen.join("; ")}`;
-const publicTool = (t: Tool, forNeed?: string) => ({ id: t.id, name: t.name, why: t.why, prompt: t.prompt, url: t.url, effort: t.effort, forNeed });
+  `${t.id} | ${t.name} | topics: ${t.jobs.map(jobLabel).join(", ")} | setup: ${t.effort} | ${t.why} | what: ${t.what} | good when: ${t.useWhen.join("; ")}`;
+const planTool = (t: Tool): PlanTool => ({ id: t.id, name: t.name, url: t.url, effort: t.effort, prompt: t.prompt, why: t.why });
+const sentences = (s: string, n: number) => ((s ?? "").trim().match(/[^.!?]+[.!?]+/g) ?? [s ?? ""]).slice(0, n).join(" ").trim();
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const isKind = (k: unknown): k is Kind => typeof k === "string" && k in KINDS;
+
+function cleanParts(raw: unknown): BarePart[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: BarePart[] = [];
+  for (const p of raw as RawPart[]) {
+    if (!p || typeof p.need !== "string") continue;
+    const kind: Kind = isKind(p.kind) ? p.kind : "core";
+    if (seen.has(kind) && kind !== "core") continue;
+    seen.add(kind);
+    out.push({
+      kind,
+      name: String(p.name || KINDS[kind].label).trim().slice(0, 60),
+      need: p.need.trim().slice(0, 160),
+      keywords: Array.isArray(p.keywords) ? p.keywords.map(String).slice(0, 6) : [],
+    });
+  }
+  // The main feature always leads; "an app like it to learn from" goes after it.
+  const rank = (k: Kind) => (k === "core" ? 0 : k === "learn" ? 2 : 1);
+  return out.map((p, i) => ({ p, i })).sort((x, y) => rank(x.p.kind) - rank(y.p.kind) || x.i - y.i).map((x) => x.p).slice(0, 7);
+}
+
+function cleanQuestions(raw: Understood["questions"]): Question[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((q) => q && typeof q.q === "string" && Array.isArray(q.options))
+    .map((q) => ({ q: cap(q.q!.trim()), options: (q.options as unknown[]).map(String).map((o) => cap(o.trim())).filter(Boolean).slice(0, 4) }))
+    .filter((q) => q.options.length >= 2)
+    .slice(0, 3);
+}
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (limited(ip)) return Response.json({ error: "That's a lot of questions in one minute. Give it a moment and try again." }, { status: 429 });
 
-  // Follow-ups: `context` = earlier asks in this chat, `exclude` = tool ids already shown, `easy` = quick tools only.
-  let text = "", context = "", exclude = new Set<string>(), easy = false;
+  let text = "", answers: string[] = [], skip = false, exclude = new Set<string>(), easy = false, given: unknown = null, givenGoal = "", context = "";
   try {
     const body = await request.json();
     text = String(body?.text ?? "").trim().slice(0, MAX_CHARS);
-    context = String(body?.context ?? "").trim().slice(0, 600);
-    exclude = new Set(Array.isArray(body?.exclude) ? body.exclude.slice(0, 30).map(String) : []);
+    answers = Array.isArray(body?.answers) ? body.answers.slice(0, 6).map((a: unknown) => String(a).slice(0, 120)) : [];
+    skip = body?.skipQuestions === true;
+    exclude = new Set(Array.isArray(body?.exclude) ? body.exclude.slice(0, 40).map(String) : []);
     easy = body?.easy === true;
+    given = body?.parts ?? null;
+    givenGoal = String(body?.iWantTo ?? "").slice(0, 160);
+    context = String(body?.context ?? "").trim().slice(0, 600);
   } catch {
     return Response.json({ error: "Send your project as text." }, { status: 400 });
   }
-  if (text.length < 4) return Response.json({ error: "Tell us a little more about what you're building." }, { status: 400 });
+  if (text.length < 4) return Response.json({ error: "Tell me a little more about what you're building." }, { status: 400 });
 
   const usable = (t: Tool) => !exclude.has(t.id) && (!easy || t.effort !== "needs setup");
-  const ask = context ? `${text}\n(Earlier in this chat they said: ${context})` : text;
+  const ask = text + (answers.length ? `\nTheir answers: ${answers.join("; ")}` : "") + (context ? `\n(Earlier in this chat they said: ${context})` : "");
 
-  // Step 1: understand, with no tools in sight.
-  const understood = await askJson<Understood>(UNDERSTAND, `PROJECT: ${ask}\n\nTOPICS PEOPLE IMPROVE: ${JOBS.map((j) => j.label).join(", ")}`);
-  const needs: Need[] = (understood?.needs ?? [])
-    .filter((n) => n && typeof n.need === "string")
-    .slice(0, 3)
-    .map((n) => ({ need: n.need.trim(), keywords: Array.isArray(n.keywords) ? n.keywords.map(String).slice(0, 6) : [] }));
-  const iWantTo = (understood?.i_want_to ?? "").replace(/^i want to\s*/i, "").replace(/\.$/, "").trim();
-
-  let picks: { tool: Tool; forNeed?: string }[] = [];
-  const gaps: string[] = [];
-  let instead = "";
-  let mode: "ai" | "keyword" = "keyword";
-  let related: Tool[] = [];
-
-  if (needs.length) {
-    // Step 2: shortlist per part in code, then let the model choose one per part from that list only.
-    const lists = needs.map((n) => shortlist(`${n.need} ${n.keywords.join(" ")}`, 20).filter((s) => usable(s.tool)).slice(0, 10));
-    const user = needs
-      .map((n, i) => `PART ${i}: ${n.need}\nCANDIDATES:\n${lists[i].map((s) => line(s.tool)).join("\n") || "(none)"}`)
-      .join("\n\n");
-    const matched = await askJson<Matched>(MATCH, `PROJECT: ${ask}\n\n${user}`);
-    mode = matched ? "ai" : "keyword";
-    const seen = new Set<string>();
-    needs.forEach((n, i) => {
-      const allowed = new Map(lists[i].map((s) => [s.tool.id, s.tool]));
-      let tool: Tool | undefined;
-      if (matched) {
-        const id = matched.choices?.find((c) => Number(c.part) === i)?.id;
-        tool = id ? allowed.get(id) : undefined;
-      }
-      // Guard against an inconsistent free model: if it left this part empty (or the switchboard is down) but the keyword
-      // match for the part is very strong, use the top match.
-      const [top, next] = lists[i];
-      if (!tool && top && top.score >= STRONG && top.score >= 1.3 * (next?.score ?? 0)) tool = top.tool;
-      if (!tool) gaps.push(n.need);
-      else if (seen.has(tool.id)) {
-        const p = picks.find((x) => x.tool.id === tool!.id);
-        // Same tool for a second part: keep the first label short, just note it covers more.
-        if (p && !p.forNeed?.endsWith("(and more)")) p.forNeed = `${p.forNeed} (and more)`;
-      } else { picks.push({ tool, forNeed: n.need }); seen.add(tool.id); }
-    });
-    if (process.env.KITBASH_DEBUG) console.log(JSON.stringify(needs.map((n, i) => [n.need, lists[i].slice(0, 3).map((s) => `${s.tool.name}:${s.score}`)])));
-    // Keep the suggestion short: at most two sentences.
-    instead = ((matched?.instead ?? "").trim().match(/[^.!?]+[.!?]+/g) ?? [matched?.instead ?? ""]).slice(0, 2).join(" ").trim();
-    // If the model left every part empty but its own suggestion names tools from the shortlists, show those as cards.
-    if (!picks.length && instead) {
-      const offered = lists.flat().map((s) => s.tool).filter((t, k, a) => a.findIndex((x) => x.id === t.id) === k);
-      for (const t of offered) {
-        if (t.name.length > 3 && new RegExp(`\\b${t.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(instead) && picks.length < 3)
-          picks.push({ tool: t });
-      }
+  // Step 1: understand, with no tools in sight (skipped when swapping one part).
+  let iWantTo = givenGoal;
+  let parts = cleanParts(given);
+  if (!parts.length) {
+    const u = await askJson<Understood>(UNDERSTAND, `PROJECT: ${ask}${answers.length || skip ? "\n(Answers are given or not wanted: ask no questions.)" : ""}`);
+    iWantTo = (u?.i_want_to ?? "").replace(/^i want to\s*/i, "").replace(/\.$/, "").trim();
+    const questions = cleanQuestions(u?.questions);
+    if (questions.length && !answers.length && !skip) {
+      return Response.json({ stage: "clarify", iWantTo, questions } satisfies Reply);
     }
-    related = lists.flat().map((s) => s.tool).filter((t, k, a) => a.findIndex((x) => x.id === t.id) === k).slice(0, 3);
-  } else {
-    // Switchboard unavailable: plain keyword matching on the whole ask.
-    const scored = shortlist(`${text} ${context}`, 40).filter((s) => usable(s.tool));
-    picks = scored.filter((s) => s.score >= 4).slice(0, 3).map((s) => ({ tool: s.tool }));
-    related = scored.slice(0, 3).map((s) => s.tool);
+    parts = cleanParts(u?.parts);
   }
-  picks = picks.slice(0, 4);
 
-  // The model sometimes returns a noun phrase ("a survey that..."): then it reads "I want ...", not "I want to ...".
-  const lead = /^(a|an|my|the|our|your|this|it)\b/i.test(iWantTo) ? "I want" : "I want to";
-  const goal = iWantTo ? (lead === "I want" ? `have ${iWantTo}` : iWantTo) : "make this project better";
+  // No switchboard: plain keyword matching on the whole ask, shown as up to three matches.
+  if (!parts.length) {
+    const scored = shortlist(ask, 40).filter((s) => usable(s.tool) && s.score >= 4).slice(0, 3);
+    const out: PlanPart[] = scored.map((s, i) => ({
+      kind: "core", name: i === 0 ? "Best match" : "Also fits", need: text, keywords: [],
+      status: "fit", tool: planTool(s.tool), why: s.tool.why, shapes: "",
+    }));
+    return Response.json({
+      stage: "plan", iWantTo, parts: out, mode: "keyword",
+      note: out.length
+        ? "My AI helper is offline right now, so these are plain keyword matches. Check each one fits before you use it."
+        : "I don't have a tool that fits this yet. Try describing one part, like sign-in, a map or a survey.",
+    } satisfies Reply);
+  }
 
-  const noMatch = picks.length === 0;
-  if (noMatch && !instead)
-    instead = exclude.size
-      ? "That's everything that fits well. Try asking about a different part of your project."
-      : "Nothing in Kitbash fits this closely yet. Try describing the one part you want to improve, like sign-in, a map or a survey.";
-  if (noMatch || gaps.length) console.log(JSON.stringify({ kitbash: noMatch ? "no-match" : "gaps", text, gaps, mode, at: new Date().toISOString() }));
+  // Step 2: shortlist per part in code, then let the model choose one per part from that list only.
+  const lists = parts.map((p) =>
+    shortlist(`${p.need} ${p.keywords.join(" ")} ${p.name} ${KINDS[p.kind].base ?? ""}`, 24, KINDS[p.kind].jobs).filter((s) => usable(s.tool)).slice(0, 8),
+  );
+  const user = parts
+    .map((p, i) => `PART ${i} (${KINDS[p.kind].label}): ${p.name}: ${p.need}\nCANDIDATES:\n${lists[i].map((s) => line(s.tool)).join("\n") || "(none)"}`)
+    .join("\n\n");
+  const matched = await askJson<Matched>(MATCH, `PROJECT: ${ask}\n\n${user}`);
+
+  const used = new Map<string, number>(); // tool id -> index of the part that first used it
+  const all: PlanPart[] = parts.map((p, i) => {
+    const allowed = new Map(lists[i].map((s) => [s.tool.id, s.tool]));
+    const m = matched?.parts?.find((x) => Number(x.part) === i);
+    let tool = m?.id ? allowed.get(m.id) : undefined;
+    let status: PlanPart["status"] = tool ? (m?.fit === "closest" ? "closest" : "fit") : "none";
+    // The main feature only gets a real fit; "the closest thing" there would mislead the whole plan.
+    if (p.kind === "core" && status === "closest") { tool = undefined; status = "none"; }
+    let why = sentences(m?.why ?? "", 2);
+    let shapes = sentences(m?.shapes ?? "", 1);
+    // Model down: only accept a very strong, clear keyword match.
+    if (!matched && !tool) {
+      const [top, next] = lists[i];
+      if (top && top.score >= STRONG && top.score >= 1.3 * (next?.score ?? 0)) { tool = top.tool; status = "fit"; }
+    }
+    // One repo covering two parts (e.g. bookings and saving them) is shown once, then "covered by part N".
+    const sameAs = tool && used.has(tool.id) ? used.get(tool.id) : undefined;
+    if (tool && sameAs === undefined) used.set(tool.id, i);
+    if (tool && !why) why = tool.why;
+    if (!tool) { why = ""; shapes = ""; }
+    const task = tool ? sentences(m?.task ?? "", 2) || undefined : undefined;
+    return { ...p, status, tool: tool ? planTool(tool) : undefined, why, shapes, task, sameAs, diy: tool ? undefined : sentences(m?.diy ?? "", 1) || undefined };
+  });
+  // "An app like it to learn from" is optional: without a repo it is just noise.
+  const out = all.filter((p) => !(p.kind === "learn" && !p.tool));
+  out.forEach((p) => { if (p.sameAs !== undefined) p.sameAs = out.findIndex((q) => q.tool?.id === p.tool?.id && q.sameAs === undefined); });
+
+  const gaps = out.filter((p) => p.status === "none");
+  if (gaps.length) console.log(JSON.stringify({ kitbash: "gaps", text, gaps: gaps.map((p) => p.need), at: new Date().toISOString() }));
 
   return Response.json({
-    iWantTo,
-    lead,
-    picks: picks.map((p) => publicTool(p.tool, p.forNeed)),
-    gaps,
-    combined: noMatch ? "" : combinedPrompt(goal, picks.map((p) => p.tool), picks.map((p) => p.forNeed)),
-    noMatch,
-    instead: noMatch || gaps.length >= Math.max(2, picks.length) ? instead : "",
-    related: noMatch ? related.map((t) => publicTool(t)) : [],
-    mode,
-  });
+    stage: "plan", iWantTo, parts: out, mode: matched ? "ai" : "keyword",
+    note: matched ? undefined : "My AI helper is busy, so I only kept the matches I'm sure of. Try again in a minute for a fuller plan.",
+  } satisfies Reply);
 }

@@ -9,20 +9,18 @@ const body = Atkinson_Hyperlegible({ subsets: ["latin"], weight: ["400", "700"],
 
 export const metadata: Metadata = {
   title: { default: "Kitbash by Sooraj Ram", template: "%s · Kitbash" },
-  description: "Describe what you're building. Get the proven open-source tools that make it better, each with a prompt ready to paste into your AI builder.",
+  description: "Tell me what you're building. I split it into parts, find a proven open-source repo for each, and give you one prompt to paste into your AI builder.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
-        <div className="wrap">
-          <Header />
-          {children}
-          <footer>
-            {tools.length} free tools, each checked by hand, with new ones added every week. Prompts work in Claude Code, Cursor, Antigravity and other AI builders. Made by Sooraj Ram.
-          </footer>
-        </div>
+        <Header />
+        <main className="wrap">{children}</main>
+        <footer className="wrap">
+          {tools.length} free tools, each checked by hand, with new ones added every week. Prompts work in Claude Code, Cursor, Antigravity and other AI builders. Made by Sooraj Ram.
+        </footer>
       </body>
     </html>
   );
