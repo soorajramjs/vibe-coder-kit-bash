@@ -47,6 +47,9 @@ export type PlanPart = {
 };
 export type Question = { q: string; options: string[] };
 
+// Written by the model after the plan is approved: the product half of the brief.
+export type Brief = { who: string; stories: string[]; screens: string[]; later: string[] };
+
 export type ClarifyReply = { stage: "clarify"; iWantTo: string; questions: Question[] };
 export type PlanReply = { stage: "plan"; iWantTo: string; parts: PlanPart[]; mode: "ai" | "keyword"; note?: string; together?: string };
 export type Reply = ClarifyReply | PlanReply;
@@ -56,7 +59,7 @@ export const TIME: Record<string, string> = { "click and use": "5 min", "install
 // The one prompt, in the shape published guides recommend for AI coding agents (Anthropic's Claude Code best practices,
 // Lovable's prompting guide, Cursor's agent guide, GitHub spec-kit): role, context, how to work, numbered build order with
 // "done when" for each step, guardrails, how to check, and where to start. Markdown headings travel across every builder.
-export function combinedPrompt(iWantTo: string, parts: PlanPart[], extra: { answers?: string[]; together?: string } = {}) {
+export function combinedPrompt(iWantTo: string, parts: PlanPart[], extra: { answers?: string[]; together?: string; brief?: Brief } = {}) {
   const goal = iWantTo || "make my project better";
   const link = (u: string) => u.replace(/^https?:\/\//, "");
   const out: string[] = [];
@@ -64,7 +67,11 @@ export function combinedPrompt(iWantTo: string, parts: PlanPart[], extra: { answ
     "You are a senior full-stack developer and product designer building this app with me. I'm not a developer, so explain decisions in plain words.");
   out.push("", "## What we're building", `I want to ${goal}.`);
   if (extra.answers?.length) out.push("", "What I've decided so far:", ...extra.answers.map((a) => `- ${a}`));
+  const br = extra.brief;
+  if (br?.who) out.push("", br.who);
   if (extra.together) out.push("", `How the parts fit together: ${extra.together}`);
+  if (br?.stories.length) out.push("", "## What people can do (most important first)", ...br.stories.map((x, i) => `${i + 1}. ${x}`));
+  if (br?.screens.length) out.push("", "## Screens", ...br.screens.map((x) => `- ${x}`));
   out.push("", "## How to work with me",
     "1. Read this whole brief first. If anything is unclear, ask me before you assume.",
     "2. Plan before you code: show me your plan for the current part and wait for my OK.",
@@ -99,6 +106,7 @@ export function combinedPrompt(iWantTo: string, parts: PlanPart[], extra: { answ
     "- Design every screen's empty, loading and error states, not just the happy path.",
     "- Keep keys and passwords in environment variables, never in the code.",
     "- Build screens with sample data first, then connect real saved data as its own step.");
+  if (br?.later.length) out.push("", "## Not in the first version", "Leave these out for now, even if they seem easy:", ...br.later.map((x) => `- ${x}`));
   out.push("", "## How to check each step",
     "After each part, tell me exactly what to click or open to see it working, and show me proof (what you ran and what happened) before moving on.");
   out.push("", "## Start here", "Read the brief, ask me any questions you have, then show me your plan for part 1 only.");

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import CopyButton from "./CopyButton";
 import Logo from "./Logo";
-import { KINDS, TIME, combinedPrompt, partPrompt, type PlanPart, type PlanReply, type Question, type Reply } from "@/lib/plan";
+import { KINDS, TIME, combinedPrompt, partPrompt, type Brief, type PlanPart, type PlanReply, type Question, type Reply } from "@/lib/plan";
 
 export const EXAMPLES = [
   "An app where I save recipes from any website and plan my meals for the week",
@@ -15,7 +15,7 @@ export const EXAMPLES = [
 
 type Part = PlanPart & { noMore?: boolean };
 type Stage = "describe" | "questions" | "plan" | "prompt";
-type Think = { id: number; steps: string[]; start: number; end?: number };
+type Think = { id: number; steps: string[]; start: number; end?: number; pace: number };
 type Msg =
   | { id: number; who: "you"; text: string }
   | { id: number; who: "me"; text: string; tone?: "error" }
@@ -26,8 +26,12 @@ type Msg =
 const STEPS = {
   read: ["Reading what you're building", "Working out what I still need to know"],
   plan: ["Breaking the app into parts", "Finding the right component for each part", "Checking the parts work together", "Writing out logic where nothing fits"],
-  add: ["Reading your change", "Finding a component that fits the rest of the plan"],
+  add: ["Reading your change", "Finding a component that fits the rest of the plan", "Checking it works with the other parts"],
+  brief: ["Writing who it's for", "Writing what people can do, most important first", "Listing the screens", "Deciding what to leave for later", "Putting the brief together"],
 };
+// Minimum time per stage. Real work often takes this long anyway; a plan that appears in one second doesn't feel considered.
+const MIN = { read: 4500, plan: 14000, add: 7000, brief: 9000 };
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 let nextId = 1;
 const clock = () => Date.now(); // called from event handlers only, never during render
 
@@ -52,6 +56,7 @@ export default function Planner() {
   const [goal, setGoal] = useState("");
   const [parts, setParts] = useState<Part[]>([]);
   const [together, setTogether] = useState("");
+  const [brief, setBrief] = useState<Brief | undefined>();
   const [note, setNote] = useState<string | undefined>();
   const [off, setOff] = useState<Set<number>>(new Set());
   const [seen, setSeen] = useState<string[]>([]);
@@ -64,11 +69,11 @@ export default function Planner() {
   const push = (m: Msg | Msg[]) => setMsgs((all) => [...all, ...(Array.isArray(m) ? m : [m])]);
   const say = (text: string, tone?: "error") => push({ id: nextId++, who: "me", text, tone });
 
-  async function think<T>(steps: string[], job: () => Promise<T>): Promise<T> {
+  async function think<T>(steps: string[], job: () => Promise<T>, min: number): Promise<T> {
     const id = nextId++;
-    push({ id, who: "think", think: { id, steps, start: clock() } });
+    push({ id, who: "think", think: { id, steps, start: clock(), pace: min / steps.length } });
     setBusy(true);
-    const out = await job();
+    const [out] = await Promise.all([job(), sleep(min)]);
     setBusy(false);
     setMsgs((all) => all.map((m) => (m.id === id && m.who === "think" ? { ...m, think: { ...m.think, end: clock() } } : m)));
     return out;
@@ -86,7 +91,7 @@ export default function Planner() {
     if (!r.parts.length) return say(r.note ?? "I couldn't build a plan from that. Try describing what the app does in another way.");
     const tools = r.parts.filter((p) => p.tool).length;
     const written = r.parts.length - tools;
-    say(`${intro} ${r.parts.length} parts: ${tools} use an open-source component${written ? `, and for ${written} I've written out how it should work, since nothing I trust fits` : ""}. Review it on the right: untick anything you don't want, or swap a component. When it looks right, approve it and I'll write your prompt.`);
+    say(`${intro} ${r.parts.length} parts, ${tools} with a component${written ? `, ${written} with the logic written out` : ""}. Check it on the right. Switch off anything you don't need, then approve.`);
     push({ id: nextId++, who: "approve" });
   }
 
@@ -95,21 +100,21 @@ export default function Planner() {
     if (!t || busy) return;
     setAsk(t); setAnswers([]); setText("");
     push({ id: nextId++, who: "you", text: t });
-    const r = await think(STEPS.read, () => callApi({ text: t }));
+    const r = await think(STEPS.read, () => callApi({ text: t }), MIN.read);
     if ("error" in r) return say(r.error, "error");
     if (r.stage === "clarify") {
       setGoal(r.iWantTo); setStage("questions");
-      say(r.iWantTo ? `Got it: you want to ${r.iWantTo}. Before I plan it, a few questions so the parts fit how it'll be used.` : "A few questions before I plan it.");
+      say(r.iWantTo ? `Got it. Your goal: "I want to ${r.iWantTo}." A few quick questions first.` : "A few quick questions first.");
       push({ id: nextId++, who: "ask", questions: r.questions });
-    } else takePlan(r, "Here's my plan:");
+    } else takePlan(r, "Here's the plan:");
   }
 
   async function submitAnswers(msgId: number, given: string[], summary: string) {
     setMsgs((all) => all.map((m) => (m.id === msgId && m.who === "ask" ? { ...m, done: summary } : m)));
     setAnswers(given);
-    const r = await think(STEPS.plan, () => callApi({ text: ask, answers: given, skipQuestions: true }));
+    const r = await think(STEPS.plan, () => callApi({ text: ask, answers: given, skipQuestions: true }), MIN.plan);
     if ("error" in r) return say(r.error, "error");
-    if (r.stage === "plan") takePlan(r, given.length ? "Thanks. Here's my plan:" : "No problem. Here's my plan, using sensible defaults:");
+    if (r.stage === "plan") takePlan(r, given.length ? "Here's the plan:" : "Here's the plan, with sensible defaults:");
   }
 
   async function change(raw: string) {
@@ -117,7 +122,7 @@ export default function Planner() {
     if (!t || busy) return;
     setText("");
     push({ id: nextId++, who: "you", text: t });
-    const r = await think(STEPS.add, () => callApi({ text: t, context: [ask, ...answers].join(" / "), exclude: seen, skipQuestions: true }));
+    const r = await think(STEPS.add, () => callApi({ text: t, context: [ask, ...answers].join(" / "), exclude: seen, skipQuestions: true }), MIN.add);
     if ("error" in r) return say(r.error, "error");
     if (r.stage !== "plan") return say("I didn't follow that. Try saying what the app should do, e.g. \"let people share a recipe with a friend\".");
     const have = new Set(parts.map((p) => p.kind));
@@ -125,6 +130,7 @@ export default function Planner() {
     if (!fresh.length) return say("Your plan already covers that. Find the matching part on the right and swap its component if you'd like a different one.");
     setParts((ps) => [...ps, ...fresh]);
     setSeen((s) => [...s, ...fresh.flatMap((p) => (p.tool ? [p.tool.id] : []))]);
+    setBrief(undefined);
     setStage("plan"); setTab("plan");
     say(`Added ${fresh.map((p) => `"${p.name}"`).join(" and ")} to the plan${fresh.some((p) => !p.tool) ? ", with the logic written out" : ""}. Approve the plan again when you're ready.`);
     push({ id: nextId++, who: "approve" });
@@ -137,14 +143,23 @@ export default function Planner() {
     if (got?.tool) setSeen((s) => [...s, got.tool!.id]);
   }
 
-  function approve(id: number) {
+  async function approve(id: number) {
     setMsgs((all) => all.map((m) => (m.id === id && m.who === "approve" ? { ...m, done: true } : m)));
+    const chosenNow = parts.filter((_, i) => !off.has(i));
+    const b = await think(STEPS.brief, async () => {
+      try {
+        const res = await fetch("/api/brief", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ goal, answers, parts: chosenNow.map((p) => ({ name: p.name, need: p.need, tool: p.tool?.name })) }) });
+        return res.ok ? ((await res.json()) as Brief) : undefined;
+      } catch { return undefined; }
+    }, MIN.brief);
+    setBrief(b);
     setStage("prompt"); setTab("prompt"); setView("panel");
-    say("Your prompt is ready on the right. Paste it into a new chat in Claude Code, Cursor, Lovable or Antigravity. It asks your builder to plan first and go one part at a time, so you stay in control.");
+    say("Your prompt is ready on the right. Copy it into a new chat in your AI builder. It tells the builder to plan first and go one part at a time.");
   }
 
   function restart() {
-    setMsgs([]); setStage("describe"); setParts([]); setGoal(""); setAsk(""); setAnswers([]); setTogether("");
+    setMsgs([]); setStage("describe"); setParts([]); setGoal(""); setAsk(""); setAnswers([]); setTogether(""); setBrief(undefined);
     history.replaceState(null, "", "/plan");
   }
 
@@ -156,7 +171,7 @@ export default function Planner() {
   useEffect(() => { log.current?.scrollTo({ top: log.current.scrollHeight }); }, [msgs]);
 
   const chosen = parts.filter((_, i) => !off.has(i));
-  const prompt = combinedPrompt(goal, chosen.map((p) => (p.sameAs !== undefined && off.has(p.sameAs) ? { ...p, sameAs: undefined } : p)), { answers, together });
+  const prompt = combinedPrompt(goal, chosen.map((p) => (p.sameAs !== undefined && off.has(p.sameAs) ? { ...p, sameAs: undefined } : p)), { answers, together, brief });
   const empty = msgs.length === 0;
 
   if (empty) {
@@ -238,6 +253,7 @@ export default function Planner() {
                 <h2>{goal ? `${goal.charAt(0).toUpperCase()}${goal.slice(1)}` : "Your app"}</h2>
                 {answers.length > 0 && <p className="muted small">{answers.join(" · ")}</p>}
               </header>
+              <p className="guide">{stage === "prompt" ? "Changed something? Approve again in the chat to rewrite the prompt." : "Check each part. Switch off what you don't need, or swap a component. Then approve in the chat."}</p>
               {together && <div className="together"><b>How the parts fit together</b><p>{together}</p></div>}
               {note && <p className="note">{note}</p>}
               <ol className="pcards">
@@ -287,7 +303,7 @@ function Thinking({ t }: { t: Think }) {
   }, [t.end]);
   const ms = (t.end ?? now) - t.start;
   const secs = Math.max(1, Math.round(ms / 1000));
-  const reached = t.end ? t.steps.length : Math.min(t.steps.length - 1, Math.floor(ms / 3200));
+  const reached = t.end ? t.steps.length : Math.min(t.steps.length - 1, Math.floor(ms / t.pace));
   if (t.end) {
     return (
       <div className="think done">
@@ -371,11 +387,12 @@ function PartCard({ p, n, on, onToggle, onSwap }: { p: Part; n: number; on: bool
             <span className="badge">{TIME[p.tool.effort] ?? "?"} setup</span>
             {p.status === "closest" && <span className="badge warn">Closest match</span>}
           </div>
-          <p className="pc-why">{p.why}</p>
-          <dl className="pc-facts">
-            {p.shapes && <><dt>In your app</dt><dd>{p.shapes}</dd></>}
-            {p.check && <><dt>Done when</dt><dd>{p.check}</dd></>}
-          </dl>
+          {p.shapes && <p className="pc-why">{p.shapes}</p>}
+          <details className="pc-more">
+            <summary>Why this component</summary>
+            <p>{p.why}</p>
+            {p.check && <p><b>Done when:</b> {p.check}</p>}
+          </details>
           <div className="pc-actions">
             {!p.noMore ? (
               <button type="button" className="link" disabled={swapping} onClick={async () => { setSwapping(true); await onSwap(); setSwapping(false); }}>
@@ -384,14 +401,14 @@ function PartCard({ p, n, on, onToggle, onSwap }: { p: Part; n: number; on: bool
             ) : <span className="muted">This is the only one I trust for this part.</span>}
             <Link href={`/tool/${p.tool.id}`} target="_blank" className="link">Details</Link>
             <details>
-              <summary className="link">This part&apos;s prompt</summary>
+              <summary className="link">Prompt for this part only</summary>
               <div className="mini"><p>{partPrompt(p)}</p><CopyButton text={partPrompt(p)} className="btn sm" /></div>
             </details>
           </div>
         </>
       ) : (
         <>
-          <p className="pc-why">Nothing I&apos;d trust fits this part, so I&apos;ve written out how it should work. Your builder makes it from this spec.</p>
+          <p className="pc-why">No component I trust fits this part, so your builder makes it from this spec.</p>
           {p.build ? (
             <div className="spec">
               {p.build.goal && <p><b>End goal:</b> {p.build.goal}</p>}
