@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Headline from "@/components/Headline";
 import HomeAsk from "@/components/HomeAsk";
-import ProductShot from "@/components/ProductShot";
+import HeroSlides from "@/components/HeroSlides";
 import SlopDemo from "@/components/SlopDemo";
 
 const STEPS = [
@@ -22,22 +22,23 @@ export default function Home() {
     <>
       <section className="hx first">
         <div className="hx-copy">
+          <p className="free-badge"><span aria-hidden="true">✓</span> Free to use · No sign-up needed</p>
           <Headline />
           <p className="hx-say">
             For people who build apps with AI but don&apos;t write code. Tell me your idea, and I&apos;ll plan it with you, part by part,
             using open-source components that already work. You leave with one prompt for Claude Code, Cursor or Lovable.
           </p>
           <HomeAsk />
-          <p className="hx-sub"><a href="#how">See how it works</a> <span>Free, no sign-up</span></p>
+          <p className="hx-sub"><a href="#how">See how it works</a> <Link href="/about">Why I built this</Link></p>
         </div>
-        <ProductShot />
+        <HeroSlides />
       </section>
 
       <section className="hx-compare">
         <div className="hx-head">
-          <p className="eyebrow">Before and after</p>
-          <h2>Same idea, same AI builder, a very different app</h2>
-          <p>The idea: an app where I save recipes from any website and plan my week&apos;s meals. The only difference is what goes into the builder.</p>
+          <p className="eyebrow">Why every AI app looks the same</p>
+          <h2>They&apos;re all made by the same few AI builders, from the same short prompts</h2>
+          <p>Change what goes in, and you change what comes out. Here&apos;s one idea, an app where I save recipes from any website and plan my week&apos;s meals, built twice.</p>
         </div>
         <SlopDemo />
       </section>
@@ -65,6 +66,18 @@ export default function Home() {
           {GAINS.map((g) => <div key={g.t}><dt>{g.t}</dt><dd>{g.d}</dd></div>)}
         </dl>
         <p className="hx-source">The components come from GitHub (open-source projects) and Hugging Face (open AI models). I check each one by hand before it goes in.</p>
+      </section>
+
+      <section className="hx-about">
+        <div>
+          <p className="eyebrow">Who&apos;s behind this</p>
+          <h2>Built by someone who listens to consumers for a living</h2>
+        </div>
+        <div>
+          <p>I&apos;m Sooraj Ram. I come from consumer insights. When AI builders arrived, I could finally build solutions to the problems I kept hearing about, and I kept getting the same generic apps back. Sembl is the fix I built for myself.</p>
+          <p>Next, I&apos;m bringing in a consumer tension fabric, over 11 million data points on what people struggle with, so you can start from a problem worth solving.</p>
+          <Link href="/about" className="link">Read the full story</Link>
+        </div>
       </section>
 
       <section className="h-end">

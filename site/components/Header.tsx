@@ -21,6 +21,7 @@ export default function Header() {
           <Link href="/explore" className={on("/explore")}>Explore</Link>
           <Link href="/tools" className={on("/tools")}>Browse</Link>
           <Link href="/quick" className={on("/quick")}>Try in 10 min</Link>
+          <Link href="/about" className={on("/about")}>About</Link>
         </nav>
       </div>
     </header>
