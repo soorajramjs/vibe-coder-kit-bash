@@ -26,7 +26,7 @@ export const KINDS: Record<Kind, { label: string; tech: string; hint: string; jo
 
 export const KIND_KEYS = Object.keys(KINDS) as Kind[];
 
-export type PlanTool = { id: string; name: string; url: string; effort: string; prompt: string; why: string; source?: string };
+export type PlanTool = { id: string; name: string; url: string; effort: string; prompt: string; why: string; what?: string; source?: string };
 // For a part with no repo: enough logic that the AI builder makes it properly, not a toy version.
 export type BuildSpec = { goal: string; uses: string; steps: string[]; shows: string; done: string };
 

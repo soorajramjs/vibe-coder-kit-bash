@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import CopyButton from "./CopyButton";
 import { TIME } from "@/lib/plan";
 import type { ExploreReply } from "@/app/api/explore/route";
@@ -25,6 +26,8 @@ export default function Explore({ topics }: { topics: { slug: string; label: str
   const [text, setText] = useState("");
   const busy = msgs.some((m) => !m.r && !m.error);
   const lastId = msgs[msgs.length - 1]?.id;
+  const params = useSearchParams();
+  const started = useRef(false);
 
   async function ask(raw: string) {
     const q = raw.trim();
@@ -41,6 +44,13 @@ export default function Explore({ topics }: { topics: { slug: string; label: str
       setMsgs((m) => m.map((x) => (x.id === id ? { ...x, error: "I couldn't connect. Try again." } : x)));
     }
   }
+
+  // Arriving from Browse with a question: ask it straight away, once.
+  useEffect(() => {
+    const q = params.get("q");
+    if (q && !started.current) { started.current = true; ask(q); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => { if (lastId) document.getElementById(`q${lastId}`)?.scrollIntoView({ block: "start" }); }, [lastId]);

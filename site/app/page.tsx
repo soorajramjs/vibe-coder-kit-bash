@@ -1,76 +1,76 @@
 import Link from "next/link";
 import Headline from "@/components/Headline";
 import HomeAsk from "@/components/HomeAsk";
+import ProductShot from "@/components/ProductShot";
 import SlopDemo from "@/components/SlopDemo";
 
-const WHY = [
-  { t: "It doesn't know what's already built", d: "AI builders write everything from scratch unless you tell them otherwise. I name the open-source component that already does each job well." },
-  { t: "It picks parts that don't fit together", d: "I choose components as a set: one database for data and sign-in, and parts known to work with each other." },
-  { t: "It stops at the demo", d: "The brief asks for a check on every part, proper empty and error states, and one step at a time, so it works for real people." },
+const STEPS = [
+  { t: "Describe your idea", d: "A sentence or two, in your own words. No technical terms needed." },
+  { t: "Talk it through", d: "I ask a few questions, one at a time: who uses it, what it must do well, whether people pay. Then I sum up what I understood, and you correct me." },
+  { t: "Review the plan", d: "Your app, split into parts. Each part gets a ready-made open-source component, or the logic written out where none fits. Switch parts off or swap them." },
+  { t: "Copy your prompt", d: "One prompt is the result. Paste it into a new chat in your AI builder, and it builds the app one checked part at a time." },
+];
+const GAINS = [
+  { t: "It works for real people", d: "Data that survives a refresh, sign-in that holds, payments that go through. The plan names a proven component for each, instead of letting the builder improvise." },
+  { t: "It looks designed", d: "Every plan includes a design part, and the prompt rules out the default look: no purple gradients, glassy cards or emoji icons." },
+  { t: "The parts fit together", d: "Components are picked as a set, like one database for both data and sign-in, so you don't spend the weekend untangling them." },
+  { t: "You stay in control", d: "The prompt tells your builder to plan first, ask before assuming, and show you a check after every part." },
 ];
 
 export default function Home() {
   return (
     <>
-      <section className="h-hero first">
-        <Headline />
-        <p className="h-say">
-          Sembl plans your app before your AI builder writes any code. Describe your idea, and I&apos;ll split it into parts,
-          pick a proven open-source component for each, and give you one prompt to paste into Claude Code, Cursor or Lovable.
-        </p>
-        <HomeAsk />
-        <p className="h-trust">Free · No sign-up · About two minutes</p>
+      <section className="hx first">
+        <div className="hx-copy">
+          <Headline />
+          <p className="hx-say">
+            For people who build apps with AI but don&apos;t write code. Tell me your idea, and I&apos;ll plan it with you, part by part,
+            using open-source components that already work. You leave with one prompt for Claude Code, Cursor or Lovable.
+          </p>
+          <HomeAsk />
+          <p className="hx-sub"><a href="#how">See how it works</a> <span>Free, no sign-up</span></p>
+        </div>
+        <ProductShot />
       </section>
 
-      <section>
-        <div className="h-title"><p className="eyebrow">How it works</p><h2>Three steps, one prompt</h2></div>
-        <ol className="flow">
-          <li>
-            <p className="flow-n">1</p>
-            <h3>Tell me your idea</h3>
-            <p>A sentence or two. I&apos;ll ask a couple of quick questions, like who will use it.</p>
-            <div className="flow-mini"><div className="fm-input">A recipe app that saves recipes from any website and plans my week</div></div>
-          </li>
-          <li>
-            <p className="flow-n">2</p>
-            <h3>I plan it, part by part</h3>
-            <p>Each part of your app gets the component that does it best. You can switch parts off or swap them.</p>
-            <div className="flow-mini">
-              <div className="fm-row"><span>Save recipes from a link</span><b>recipe-scrapers</b></div>
-              <div className="fm-row"><span>Plan the week</span><b>FullCalendar</b></div>
-              <div className="fm-row"><span>Sync across devices</span><b>Supabase</b></div>
-            </div>
-          </li>
-          <li>
-            <p className="flow-n">3</p>
-            <h3>Paste one prompt</h3>
-            <p>A complete build brief your AI builder follows step by step, checking each part as it goes.</p>
-            <div className="flow-mini mono"><span># Build brief</span><span>## Build order</span><span>### 1. Save a recipe from a link</span><span>- Done when: a clean card appears</span><em>Copy prompt</em></div>
-          </li>
-        </ol>
-      </section>
-
-      <section>
-        <div className="h-title">
+      <section className="hx-compare">
+        <div className="hx-head">
           <p className="eyebrow">Before and after</p>
-          <h2>Same idea, same AI builder. Only the prompt is different.</h2>
-          <p>The idea: &ldquo;an app where I save recipes from any website and plan my week&apos;s meals&rdquo;.</p>
+          <h2>Same idea, same AI builder, a very different app</h2>
+          <p>The idea: an app where I save recipes from any website and plan my week&apos;s meals. The only difference is what goes into the builder.</p>
         </div>
         <SlopDemo />
       </section>
 
-      <section>
-        <div className="h-title"><p className="eyebrow">Why not just ask the AI?</p><h2>Because it builds the toy version</h2></div>
-        <ul className="why3">
-          {WHY.map((w) => <li key={w.t}><b>{w.t}</b><span>{w.d}</span></li>)}
-        </ul>
-        <p className="h-source">Every component I suggest is an open-source project from GitHub or an open AI model from Hugging Face, and I check each one by hand before it goes in.</p>
+      <section id="how" className="hx-how">
+        <div className="hx-how-l">
+          <p className="eyebrow">How it works</p>
+          <h2>A short conversation, then a plan, then your prompt</h2>
+          <p className="muted">About three minutes from idea to prompt.</p>
+          <Link href="/plan" className="btn primary">Plan my app</Link>
+        </div>
+        <ol className="steps">
+          {STEPS.map((s, i) => (
+            <li key={s.t}><span className="st-n">{i + 1}</span><div><b>{s.t}</b><p>{s.d}</p></div></li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="hx-gains">
+        <div className="hx-head left">
+          <p className="eyebrow">What you get from planning first</p>
+          <h2>An app other people can actually use</h2>
+        </div>
+        <dl className="gains">
+          {GAINS.map((g) => <div key={g.t}><dt>{g.t}</dt><dd>{g.d}</dd></div>)}
+        </dl>
+        <p className="hx-source">The components come from GitHub (open-source projects) and Hugging Face (open AI models). I check each one by hand before it goes in.</p>
       </section>
 
       <section className="h-end">
-        <h2>Plan your app properly. It takes two minutes.</h2>
+        <h2>Start with the idea you have</h2>
         <Link href="/plan" className="btn primary big">Plan my app</Link>
-        <p className="muted small">Just exploring? <Link href="/explore">Ask about one feature</Link>, <Link href="/tools">browse components</Link> or <Link href="/quick">try a 10-minute upgrade</Link>.</p>
+        <p className="muted small">Only need one thing? <Link href="/explore">Ask about a single feature</Link>, <Link href="/tools">browse components</Link> or <Link href="/quick">try a 10-minute upgrade</Link>.</p>
       </section>
     </>
   );

@@ -23,6 +23,13 @@ const SYSTEM = [
   'Reply as JSON only: {"answer": string, "picks": [{"id": string, "fit": string, "why": string, "when": string}], "build": {"goal": string, "steps": [string]} | null}.',
 ].join("\n");
 
+const EXPAND = [
+  "Turn a non-technical person's question about building an app into 6 to 10 search words that an open-source tool's",
+  "description would contain: the plain words, the technical term and close synonyms (e.g. 'turn my website into a phone app'",
+  "-> phone, mobile, install, installable, app store, pwa, android, iphone, home screen). No sentences.",
+  'Reply as JSON only: {"words": [string]}.',
+].join("\n");
+
 const line = (t: Tool) =>
   `${t.id} | ${t.name} | topics: ${t.jobs.map(jobLabel).join(", ")} | setup: ${t.effort} | ${t.why} | what: ${t.what} | good when: ${t.useWhen.join("; ")}`;
 
@@ -41,7 +48,11 @@ export async function POST(request: Request) {
   }
   if (text.length < 3) return Response.json({ error: "Ask me about a feature, a kind of app, or a repo." }, { status: 400 });
 
-  const list = shortlist(`${text} ${context}`, 12);
+  // People ask in their own words ("turn my webapp into a mobile app"); tool descriptions use other words ("installable on
+  // phones"). The model first turns the question into search words, then code shortlists with both.
+  const exp = await askJson<{ words?: unknown }>(EXPAND, `QUESTION: ${text}${context ? `\n(Earlier: ${context})` : ""}`);
+  const words = Array.isArray(exp?.words) ? exp.words.map(String).slice(0, 10).join(" ") : "";
+  const list = shortlist(`${text} ${context} ${words}`, 14);
   const byId = new Map(list.map((s) => [s.tool.id, s.tool]));
   const raw = await askJson<Raw>(SYSTEM, `QUESTION: ${text}${context ? `\n(Earlier they asked: ${context})` : ""}\n\nCANDIDATES:\n${list.map((s) => line(s.tool)).join("\n") || "(none)"}`);
 

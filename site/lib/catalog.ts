@@ -73,15 +73,21 @@ export const EFFORT: Record<string, string> = {
   "needs setup": "Needs an hour or more of setup, done with your AI builder.",
 };
 
+// "Arctic Shift: an archive of…" -> "An archive of…" (the name is already the heading).
+const stripName = (what: string) => {
+  const i = what.indexOf(": ");
+  return i > 0 && i < 40 ? what.charAt(i + 2).toUpperCase() + what.slice(i + 3) : what;
+};
+
 // Slim list for the browse page (no long descriptions), quickest first.
 const ORDER: Record<string, number> = { "click and use": 0, "install once": 1, "needs setup": 2 };
-export type SlimTool = { id: string; name: string; why: string; prompt: string; effort: string; jobs: string[]; source: string; find: string };
+export type SlimTool = { id: string; name: string; what: string; why: string; prompt: string; effort: string; jobs: string[]; source: string; find: string };
 export function browseData() {
   const list: SlimTool[] = [...tools]
     .sort((a, b) => (ORDER[a.effort] ?? 3) - (ORDER[b.effort] ?? 3))
     .map((t) => ({
-      id: t.id, name: t.name, why: t.why, prompt: t.prompt, effort: t.effort, jobs: t.jobs, source: t.source,
-      find: `${t.name} ${t.repo} ${t.why} ${t.useWhen.join(" ")}`.toLowerCase(),
+      id: t.id, name: t.name, what: stripName(t.what), why: t.why, prompt: t.prompt, effort: t.effort, jobs: t.jobs, source: t.source,
+      find: `${t.name} ${t.repo} ${t.what} ${t.why} ${t.useWhen.join(" ")} ${t.jobs.join(" ")}`.toLowerCase(),
     }));
   return { tools: list, topics: JOBS.map((j) => ({ key: j.key, slug: j.slug, label: j.label, blurb: j.blurb })) };
 }

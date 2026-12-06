@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CopyButton from "./CopyButton";
 import type { SlimTool } from "@/lib/catalog";
+import { SYN, hit, tokens } from "@/lib/words";
 
 type Topic = { key: string; slug: string; label: string; blurb: string };
 const TIMES = [
@@ -29,10 +30,17 @@ export default function Browse({ tools, topics, initialTopic = "" }: { tools: Sl
 
   const current = topics.find((t) => t.slug === topic);
   const counts = useMemo(() => Object.fromEntries(topics.map((t) => [t.slug, tools.filter((x) => x.jobs.includes(t.key)).length])), [tools, topics]);
-  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const list = tools.filter(
-    (t) => (!current || t.jobs.includes(current.key)) && (!time || t.effort === time) && words.every((w) => t.find.includes(w)),
-  );
+  // Search ranks by how many of your words (or their synonyms) a component matches, so a full sentence still works.
+  const groups = tokens(q).map((w) => SYN[w] ?? [w]);
+  const pool = tools.filter((t) => (!current || t.jobs.includes(current.key)) && (!time || t.effort === time));
+  // Each word scores 2 if the component matches it, plus 1 for every extra synonym it also matches (PWABuilder hits "phone",
+  // "install" and "app store" for "mobile"). Weak matches under half the best score are dropped, so a sentence stays focused.
+  const scored = groups.length
+    ? pool.map((t) => ({ t, s: groups.reduce((n, g) => { const k = g.filter((w) => hit(t.find, [w])).length; return n + (k ? 1 + k : 0); }, 0) })).filter((x) => x.s > 0)
+    : [];
+  const best = Math.max(0, ...scored.map((x) => x.s));
+  const list = groups.length ? scored.filter((x) => x.s >= best / 2).sort((a, b) => b.s - a.s).map((x) => x.t) : pool;
+  const sentence = q.trim().split(/\s+/).length >= 4;
 
   function pickTopic(slug: string) {
     setTopic(slug);
@@ -72,11 +80,12 @@ export default function Browse({ tools, topics, initialTopic = "" }: { tools: Sl
         <p className="count">
           {current ? <><b>{current.label}.</b> {current.blurb} </> : null}
           Showing {list.length}.
+          {sentence && <> For a straight answer, <Link href={`/explore?q=${encodeURIComponent(q.trim())}`}>ask this in Explore</Link>.</>}
         </p>
       </div>
 
       {list.length === 0 ? (
-        <p className="none-box">Nothing matches. Clear the search or pick another topic, or <Link href="/plan">describe your project</Link> and I&apos;ll look for you.</p>
+        <p className="none-box">Nothing matches those words. <Link href={`/explore?q=${encodeURIComponent(q.trim())}`}>Ask this in Explore</Link>, where I read the question properly, or clear the search.</p>
       ) : (
         <ul className="tlist">
           {list.map((t) => (
@@ -84,7 +93,8 @@ export default function Browse({ tools, topics, initialTopic = "" }: { tools: Sl
               <span className="time">{TIME[t.effort] ?? "?"}</span>
               <div className="tl-main">
                 <h3><Link href={`/tool/${t.id}`}>{t.name}</Link> <span className="badge">{t.source === "huggingface" ? "Open AI model" : "Open-source project"}</span></h3>
-                <p>{t.why}</p>
+                <p className="tl-what"><b>What it is:</b> {t.what}</p>
+                <p className="tl-for"><b>What it does for you:</b> {t.why}</p>
               </div>
               <CopyButton text={t.prompt} label="Copy prompt" />
             </li>

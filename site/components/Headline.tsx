@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-const LINES = ["Don't ship the toy version.", "Build a product that actually stands out."];
+const LINES = ["Build the app you actually had in mind", "Give your AI builder a plan worth following"];
 
 // The home headline swaps every few seconds. Stays on the first line for reduced motion.
 export default function Headline() {

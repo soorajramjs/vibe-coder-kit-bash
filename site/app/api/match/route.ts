@@ -71,7 +71,7 @@ const MATCH = [
 
 const line = (t: Tool) =>
   `${t.id} | ${t.name} | topics: ${t.jobs.map(jobLabel).join(", ")} | setup: ${t.effort} | ${t.why} | what: ${t.what} | good when: ${t.useWhen.join("; ")}`;
-const planTool = (t: Tool): PlanTool => ({ id: t.id, name: t.name, url: t.url, effort: t.effort, prompt: t.prompt, why: t.why, source: t.source });
+const planTool = (t: Tool): PlanTool => ({ id: t.id, name: t.name, url: t.url, effort: t.effort, prompt: t.prompt, why: t.why, what: t.what, source: t.source });
 const sentences = (s: string, n: number) => ((s ?? "").trim().match(/[^.!?]+[.!?]+/g) ?? [s ?? ""]).slice(0, n).join(" ").trim();
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const isKind = (k: unknown): k is Kind => typeof k === "string" && k in KINDS;
