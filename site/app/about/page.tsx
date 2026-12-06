@@ -39,6 +39,7 @@ export default function About() {
         <div>
           <p>Sembl sits between your idea and your AI builder. It talks the idea through with you, splits it into parts, picks a proven open-source component for each ~ and then writes all of it into one prompt your builder can actually follow.</p>
           <p>There&apos;s a difference between an app that is generated and one that is assembled. You can usually tell the moment it opens. [Hence the name.]</p>
+          <p>And no ~ this isn&apos;t me against vibe coding. I vibe code everything I build. I just stopped taking the vibe straight to the builder. Vibe here, get a plan / then take the serious version there.</p>
           <p>It&apos;s free. No sign-up.</p>
           <Link href="/plan" className="btn primary">Plan my app</Link>
         </div>

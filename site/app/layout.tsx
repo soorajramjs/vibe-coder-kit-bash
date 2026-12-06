@@ -8,7 +8,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--mono" });
 
 export const metadata: Metadata = {
   title: { default: "Sembl by Sooraj Ram", template: "%s · Sembl" },
-  description: "Plan your app before your AI builds it. I pick the right open-source component for each part, make sure they work together, and write one prompt your builder can follow. No AI slop.",
+  description: "Keep the vibe, lose the slop. Vibe your app idea out on Sembl, get a proper plan built on open-source parts that already work, and take one serious prompt to your AI builder.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -9,11 +9,11 @@ export default function CaseStudy() {
       <div className="case-head">
         <p className="eyebrow">Case study: me</p>
         <h3>I tested it on my own idea first</h3>
-        <p>The idea: paste a LinkedIn post or a marketing claim and find out whether research actually backs it. I built it twice. Both are live, so you can open them and compare.</p>
+        <p>The idea: paste a LinkedIn post or a marketing claim and find out whether research actually backs it. I vibe-coded it twice: once straight into an AI builder, and once by vibing on Sembl first and taking the plan to the builder. Both are live, so you can open them and compare.</p>
       </div>
       <div className="case-grid">
         <figure className="case-col">
-          <figcaption><span className="dot bad" />Built straight in an AI builder</figcaption>
+          <figcaption><span className="dot bad" />Vibe-coded straight in an AI builder</figcaption>
           <a href="https://marketingbschecker2.vercel.app/" target="_blank" rel="noopener noreferrer" className="case-shot" aria-label="Open the AI-builder version in a new tab">
             <Image src={bsChecker} alt="Marketing BS Detector: dark page, glowing green accents and a stat strip" sizes="(max-width: 860px) 100vw, 540px" placeholder="blur" />
           </a>
@@ -25,7 +25,7 @@ export default function CaseStudy() {
           <a className="case-link" href="https://marketingbschecker2.vercel.app/" target="_blank" rel="noopener noreferrer">Open it ↗</a>
         </figure>
         <figure className="case-col">
-          <figcaption><span className="dot good" />Built from a Sembl plan</figcaption>
+          <figcaption><span className="dot good" />Vibed on Sembl, then built from the plan</figcaption>
           <a href="https://no-fluff.vercel.app/" target="_blank" rel="noopener noreferrer" className="case-shot" aria-label="Open the Sembl version in a new tab">
             <Image src={noFluff} alt="No Fluff: a nutrition-label design with a fluff polygraph and an A to E grade" sizes="(max-width: 860px) 100vw, 540px" placeholder="blur" />
           </a>

@@ -223,7 +223,7 @@ export default function Planner() {
     return (
       <div className="plan-home">
         <h1>What are you building?</h1>
-        <p className="lede">Describe it the way you&apos;d tell a friend. I&apos;ll ask a few questions to understand it, then plan it part by part and write the prompt for your AI builder.</p>
+        <p className="lede">Vibe it out ~ describe it loosely, the way you&apos;d tell a friend. I&apos;ll ask a few questions, turn it into a plan, and write the serious prompt for your AI builder.</p>
         <Composer value={text} onChange={setText} onSend={describe} busy={busy} big placeholder="e.g. An app where I save recipes from any website and plan my meals for the week" />
         <div className="examples">
           {EXAMPLES.map((e) => <button type="button" key={e} onClick={() => describe(e)}>{e}</button>)}

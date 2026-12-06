@@ -675,3 +675,5 @@ h2 { font-weight: 600; letter-spacing: -.02em; }
 .case-link { margin-top: auto; font-weight: 500; color: var(--blue); text-decoration: none; font-size: 14.5px; }
 .case-link:hover { text-decoration: underline; }
 @media (max-width: 860px) { .case-grid { grid-template-columns: 1fr; } .case { padding: 18px; } }
+
+.kicker { margin: 0 0 6px; font-size: 15px; font-weight: 500; color: var(--blue-ink); }

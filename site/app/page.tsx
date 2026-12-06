@@ -7,10 +7,10 @@ import CaseStudy from "@/components/CaseStudy";
 import Socials from "@/components/Socials";
 
 const STEPS = [
-  { t: "Describe your idea", d: "A sentence or two, in your own words. No technical terms needed." },
-  { t: "Talk it through", d: "I ask a few questions, one at a time: who uses it, what it must do well, whether people pay. Then I sum up what I understood, and you correct me." },
-  { t: "Review the plan", d: "Your app, split into parts. Each part gets a ready-made open-source component, or the logic written out where none fits. Switch parts off or swap them." },
-  { t: "Copy your prompt", d: "One prompt is the result. Paste it into a new chat in your AI builder, and it builds the app one checked part at a time." },
+  { t: "Vibe it out", d: "Throw the idea at me, half-formed is fine. A sentence or two in your own words, no technical terms needed." },
+  { t: "Riff on it together", d: "I ask a few questions, one at a time: who uses it, what it must do well, whether people pay. Then I sum up what I understood, and you correct me." },
+  { t: "Lock the plan", d: "Your vibe, turned into parts. Each part gets a ready-made open-source component, or the logic written out where none fits. Switch parts off or swap them." },
+  { t: "Build it for real", d: "Copy the one prompt into a new chat in your AI builder. It builds the serious version, one checked part at a time." },
 ];
 const GAINS = [
   { t: "It works for real people", d: "Data that survives a refresh, sign-in that holds, payments that go through. The plan names a proven component for each, instead of letting the builder improvise." },
@@ -25,10 +25,11 @@ export default function Home() {
       <section className="hx first">
         <div className="hx-copy">
           <p className="free-badge"><span aria-hidden="true">✓</span> Free to use · No sign-up needed</p>
+          <p className="kicker">Keep the vibe. Lose the slop.</p>
           <Headline />
           <p className="hx-say">
-            For people who build apps with AI but don&apos;t write code. Tell me your idea, and I&apos;ll plan it with you, part by part,
-            using open-source components that already work. You leave with one prompt for Claude Code, Cursor or Lovable.
+            Still vibe coding ~ just with a plan in between. Vibe your idea out with me, as loosely as you like. I turn it into a proper
+            plan built on open-source parts that already work, and you take that to Claude Code, Cursor or Lovable to build the serious version.
           </p>
           <HomeAsk />
           <p className="hx-sub"><a href="#how">See how it works</a> <Link href="/about">Why I built this</Link></p>
@@ -49,8 +50,8 @@ export default function Home() {
       <section id="how" className="hx-how">
         <div className="hx-how-l">
           <p className="eyebrow">How it works</p>
-          <h2>A short conversation, then a plan, then your prompt</h2>
-          <p className="muted">About three minutes from idea to prompt.</p>
+          <h2>Vibe here. Build there.</h2>
+          <p className="muted">The loose, creative part happens with me. The serious part goes to your AI builder. About three minutes from idea to prompt.</p>
           <Link href="/plan" className="btn primary">Plan my app</Link>
         </div>
         <ol className="steps">
@@ -62,8 +63,8 @@ export default function Home() {
 
       <section className="hx-gains">
         <div className="hx-head left">
-          <p className="eyebrow">What you get from planning first</p>
-          <h2>An app other people can actually use</h2>
+          <p className="eyebrow">Keep the vibe, lose the slop</p>
+          <h2>What changes when your builder gets a plan, not a vibe</h2>
         </div>
         <dl className="gains">
           {GAINS.map((g) => <div key={g.t}><dt>{g.t}</dt><dd>{g.d}</dd></div>)}

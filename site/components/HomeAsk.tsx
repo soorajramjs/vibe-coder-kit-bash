@@ -16,7 +16,7 @@ export default function HomeAsk() {
           onChange={(e) => setV(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); go(v); } }} />
         <div className="composer-bar">
-          <span className="hint">I&apos;ll ask a few questions, then plan it part by part.</span>
+          <span className="hint">Vibe it out. I&apos;ll turn it into a plan.</span>
           <button className="send" disabled={!v.trim()}>Start planning</button>
         </div>
       </form>
