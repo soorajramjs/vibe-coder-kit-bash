@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sembl logos</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Saira+Condensed:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f7f5;--ink:#16181d;--soft:#545a64;--a:#2350c8;--fd:'Saira Condensed','Arial Narrow',sans-serif;--fb:'Atkinson Hyperlegible',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#e4e6e3;color:var(--ink);font:16px/1.5 var(--fb)}
+.page{max-width:1100px;margin:0 auto;padding:26px 20px 70px}
+h1{font:800 46px/1 var(--fd);margin:0 0 6px}.lede{margin:0 0 22px;color:var(--soft);max-width:46em}
+.opt{background:#fff;border:2px solid var(--ink);margin-bottom:20px;display:grid;grid-template-columns:1.3fr 1fr}
+.opt .main{padding:22px 24px;border-right:2px solid var(--ink)}
+.opt h2{font:800 26px/1 var(--fd);margin:0 0 4px}.opt .idea{margin:0 0 18px;color:var(--soft);font-size:15px}
+.lock{display:flex;align-items:center;gap:14px}.lock svg{width:72px;height:72px;flex:none}.lock .w{font:800 64px/1 var(--fd);letter-spacing:-.5px}
+.uses{padding:18px 20px;background:var(--paper);display:grid;gap:14px;align-content:start}
+.uses .k{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--soft);margin-bottom:4px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tile{width:64px;height:64px;border-radius:14px;background:var(--ink);display:grid;place-items:center}.tile svg{width:40px;height:40px}
+.tile.light{background:#fff;border:2px solid var(--ink)}
+.tab{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #c9ccd0;border-radius:8px 8px 0 0;padding:6px 10px;font-size:13px}.tab svg{width:16px;height:16px}
+.hdr{display:flex;align-items:center;gap:8px;background:var(--ink);color:#eceee9;padding:8px 12px}.hdr svg{width:26px;height:26px}.hdr span{font:800 24px/1 var(--fd)}
+.hdr.light{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.rec{background:#fff;border-left:6px solid var(--a);padding:12px 16px;margin-top:6px}
+@media(max-width:820px){.opt{grid-template-columns:1fr}.opt .main{border-right:0;border-bottom:2px solid var(--ink)}.lock .w{font-size:48px}.lock svg{width:56px;height:56px}}
+</style>
+</head>
+<body><div class="page">
+<h1>Sembl: five logos</h1>
+<p class="lede">Each one is about parts coming together, like the name. Each is shown as a full logo, a phone app icon, a browser tab, and in the site header (dark and light). Colours are graphite and cobalt for now, and swap to any theme.</p>
+
+<!-- Reusable marks -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 1 Split S: two blocky pieces with a gap -->
+    <g id="m1a"><path d="M6 4H42V13H15V22H6Z"/></g>
+    <g id="m1b"><path d="M6 25H42V44H6V35H33V33H6Z"/></g>
+    <!-- 2 Missing piece: three squares placed, the fourth sliding in -->
+    <g id="m2a"><rect x="4" y="4" width="18" height="18" rx="2"/><rect x="25" y="4" width="18" height="18" rx="2"/><rect x="4" y="25" width="18" height="18" rx="2"/></g>
+    <g id="m2b"><rect x="29" y="29" width="16" height="16" rx="2"/></g>
+    <!-- 3 Two arcs that snap into an S -->
+    <g id="m3a"><path d="M35 10.5C32 7 28 6 24 6C17 6 12 9.5 12 15C12 19.5 16 22 21.5 23" fill="none" stroke-width="7" stroke-linecap="round"/></g>
+    <g id="m3b"><path d="M27 25.5C32.5 26.5 36 29 36 33.5C36 39 31 42 24 42C20 42 16 41 13 37.5" fill="none" stroke-width="7" stroke-linecap="round"/></g>
+    <!-- 4 The stack: three bars being lined up -->
+    <g id="m4a"><rect x="12" y="5" width="32" height="10" rx="2"/><rect x="4" y="33" width="32" height="10" rx="2"/></g>
+    <g id="m4b"><rect x="8" y="19" width="32" height="10" rx="2"/></g>
+    <!-- 5 Hub: a centre joint with three different parts docked -->
+    <g id="m5a"><circle cx="9.5" cy="11" r="6"/><rect x="32" y="5" width="12" height="12" rx="1.5"/><path d="M24 35L31 46H17Z"/></g>
+    <g id="m5b"><circle cx="24" cy="24" r="4.5"/><path d="M14.5 15.5L20.5 21M32 16.5L27.5 21M24 28.5V32" fill="none" stroke-width="3" stroke-linecap="round"/></g>
+  </defs>
+</svg>
+
+<div class="opt"><div class="main"><h2>1 · The split S</h2><p class="idea">An S made of two blocky pieces with a gap between them, just about to join. Strong, technical, and it reads at any size.</p>
+<div class="lock"><svg viewBox="0 0 48 48"><use href="#m1a" fill="#16181d"/><use href="#m1b" fill="#2350c8"/></svg><span class="w">Sembl</span></div></div>
+<div class="uses"><div><div class="k">App icon</div><div class="row"><span class="tile"><svg viewBox="0 0 48 48"><use href="#m1a" fill="#eceee9"/><use href="#m1b" fill="#6f95ff"/></svg></span><span class="tile light"><svg viewBox="0 0 48 48"><use href="#m1a" fill="#16181d"/><use href="#m1b" fill="#2350c8"/></svg></span></div></div>
+<div><div class="k">Browser tab</div><span class="tab"><svg viewBox="0 0 48 48"><use href="#m1a" fill="#16181d"/><use href="#m1b" fill="#2350c8"/></svg>Plan my app · Sembl</span></div>
+<div><div class="k">Header</div><div class="row"><span class="hdr"><svg viewBox="0 0 48 48"><use href="#m1a" fill="#eceee9"/><use href="#m1b" fill="#6f95ff"/></svg><span>Sembl</span></span><span class="hdr light"><svg viewBox="0 0 48 48"><use href="#m1a" fill="#16181d"/><use href="#m1b" fill="#2350c8"/></svg><span>Sembl</span></span></div></div></div></div>
+
+<div class="opt"><div class="main"><h2>2 · The last piece</h2><p class="idea">Three parts in place, the fourth sliding in. It's the product in one picture: I find the piece your app is missing.</p>
+<div class="lock"><svg viewBox="0 0 48 48"><use href="#m2a" fill="#16181d"/><use href="#m2b" fill="#2350c8"/></svg><span class="w">Sembl</span></div></div>
+<div class="uses"><div><div class="k">App icon</div><div class="row"><span class="tile"><svg viewBox="0 0 48 48"><use href="#m2a" fill="#eceee9"/><use href="#m2b" fill="#6f95ff"/></svg></span><span class="tile light"><svg viewBox="0 0 48 48"><use href="#m2a" fill="#16181d"/><use href="#m2b" fill="#2350c8"/></svg></span></div></div>
+<div><div class="k">Browser tab</div><span class="tab"><svg viewBox="0 0 48 48"><use href="#m2a" fill="#16181d"/><use href="#m2b" fill="#2350c8"/></svg>Plan my app · Sembl</span></div>
+<div><div class="k">Header</div><div class="row"><span class="hdr"><svg viewBox="0 0 48 48"><use href="#m2a" fill="#eceee9"/><use href="#m2b" fill="#6f95ff"/></svg><span>Sembl</span></span><span class="hdr light"><svg viewBox="0 0 48 48"><use href="#m2a" fill="#16181d"/><use href="#m2b" fill="#2350c8"/></svg><span>Sembl</span></span></div></div></div></div>
+
+<div class="opt"><div class="main"><h2>3 · Snap S</h2><p class="idea">Two smooth halves of an S, about to click together. Softer and friendlier than the blocky ones, closer to a consumer app.</p>
+<div class="lock"><svg viewBox="0 0 48 48"><use href="#m3a" stroke="#16181d"/><use href="#m3b" stroke="#2350c8"/></svg><span class="w">Sembl</span></div></div>
+<div class="uses"><div><div class="k">App icon</div><div class="row"><span class="tile"><svg viewBox="0 0 48 48"><use href="#m3a" stroke="#eceee9"/><use href="#m3b" stroke="#6f95ff"/></svg></span><span class="tile light"><svg viewBox="0 0 48 48"><use href="#m3a" stroke="#16181d"/><use href="#m3b" stroke="#2350c8"/></svg></span></div></div>
+<div><div class="k">Browser tab</div><span class="tab"><svg viewBox="0 0 48 48"><use href="#m3a" stroke="#16181d"/><use href="#m3b" stroke="#2350c8"/></svg>Plan my app · Sembl</span></div>
+<div><div class="k">Header</div><div class="row"><span class="hdr"><svg viewBox="0 0 48 48"><use href="#m3a" stroke="#eceee9"/><use href="#m3b" stroke="#6f95ff"/></svg><span>Sembl</span></span><span class="hdr light"><svg viewBox="0 0 48 48"><use href="#m3a" stroke="#16181d"/><use href="#m3b" stroke="#2350c8"/></svg><span>Sembl</span></span></div></div></div></div>
+
+<div class="opt"><div class="main"><h2>4 · The stack</h2><p class="idea">Three layers, the middle one being pushed into line. It reads as "your stack", the word builders use for the parts an app runs on.</p>
+<div class="lock"><svg viewBox="0 0 48 48"><use href="#m4a" fill="#16181d"/><use href="#m4b" fill="#2350c8"/></svg><span class="w">Sembl</span></div></div>
+<div class="uses"><div><div class="k">App icon</div><div class="row"><span class="tile"><svg viewBox="0 0 48 48"><use href="#m4a" fill="#eceee9"/><use href="#m4b" fill="#6f95ff"/></svg></span><span class="tile light"><svg viewBox="0 0 48 48"><use href="#m4a" fill="#16181d"/><use href="#m4b" fill="#2350c8"/></svg></span></div></div>
+<div><div class="k">Browser tab</div><span class="tab"><svg viewBox="0 0 48 48"><use href="#m4a" fill="#16181d"/><use href="#m4b" fill="#2350c8"/></svg>Plan my app · Sembl</span></div>
+<div><div class="k">Header</div><div class="row"><span class="hdr"><svg viewBox="0 0 48 48"><use href="#m4a" fill="#eceee9"/><use href="#m4b" fill="#6f95ff"/></svg><span>Sembl</span></span><span class="hdr light"><svg viewBox="0 0 48 48"><use href="#m4a" fill="#16181d"/><use href="#m4b" fill="#2350c8"/></svg><span>Sembl</span></span></div></div></div></div>
+
+<div class="opt"><div class="main"><h2>5 · The hub</h2><p class="idea">Different parts (a circle, a square, a triangle) all wired to one joint in the middle. The joint is the one prompt that holds them together.</p>
+<div class="lock"><svg viewBox="0 0 48 48"><use href="#m5a" fill="#16181d"/><use href="#m5b" fill="#2350c8" stroke="#2350c8"/></svg><span class="w">Sembl</span></div></div>
+<div class="uses"><div><div class="k">App icon</div><div class="row"><span class="tile"><svg viewBox="0 0 48 48"><use href="#m5a" fill="#eceee9"/><use href="#m5b" fill="#6f95ff" stroke="#6f95ff"/></svg></span><span class="tile light"><svg viewBox="0 0 48 48"><use href="#m5a" fill="#16181d"/><use href="#m5b" fill="#2350c8" stroke="#2350c8"/></svg></span></div></div>
+<div><div class="k">Browser tab</div><span class="tab"><svg viewBox="0 0 48 48"><use href="#m5a" fill="#16181d"/><use href="#m5b" fill="#2350c8" stroke="#2350c8"/></svg>Plan my app · Sembl</span></div>
+<div><div class="k">Header</div><div class="row"><span class="hdr"><svg viewBox="0 0 48 48"><use href="#m5a" fill="#eceee9"/><use href="#m5b" fill="#6f95ff" stroke="#6f95ff"/></svg><span>Sembl</span></span><span class="hdr light"><svg viewBox="0 0 48 48"><use href="#m5a" fill="#16181d"/><use href="#m5b" fill="#2350c8" stroke="#2350c8"/></svg><span>Sembl</span></span></div></div></div></div>
+
+<p class="rec"><b>My pick: 2 · The last piece.</b> It tells the whole product in one picture (your app is missing a piece, I find it), it's still clear at browser-tab size, and nobody has to know the Avengers line to get it. Runner-up: <b>1 · The split S</b>, if you want the letter itself to be the logo.</p>
+</div></body></html>

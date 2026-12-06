@@ -1,6 +1,7 @@
 import { shortlist } from "@/lib/match";
+import { askJson, limited } from "@/lib/llm";
 import { jobLabel, type Tool } from "@/lib/catalog";
-import { KINDS, KIND_KEYS, type Kind, type PlanPart, type PlanTool, type Question, type Reply } from "@/lib/plan";
+import { KINDS, KIND_KEYS, type BuildSpec, type Kind, type PlanPart, type PlanTool, type Question, type Reply } from "@/lib/plan";
 
 // POST { text, answers?, context?, skipQuestions?, parts?, iWantTo?, exclude?, easy? } -> Reply
 //
@@ -15,44 +16,10 @@ export const maxDuration = 60;
 
 const MAX_CHARS = 500;
 const STRONG = 16; // keyword score that, with a clear lead over the runner-up, counts as a confident match
-const hits = new Map<string, number[]>(); // best-effort per-visitor limit (per server instance)
-
-function limited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > 12;
-}
-
-// Free model tiers occasionally time out or return broken JSON; one retry fixes most of those.
-async function askJson<T>(system: string, user: string): Promise<T | null> {
-  return (await askJsonOnce<T>(system, user)) ?? (await askJsonOnce<T>(system, user));
-}
-
-async function askJsonOnce<T>(system: string, user: string): Promise<T | null> {
-  const url = process.env.SWITCHBOARD_URL;
-  const key = process.env.SWITCHBOARD_KEY;
-  if (!url || !key) return null;
-  try {
-    const res = await fetch(`${url.replace(/\/$/, "")}/chat/completions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ model: "json", messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
-      signal: AbortSignal.timeout(25_000),
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const content: string = data?.choices?.[0]?.message?.content ?? "";
-    return JSON.parse(content.slice(content.indexOf("{"), content.lastIndexOf("}") + 1)) as T;
-  } catch {
-    return null;
-  }
-}
-
 type RawPart = { kind?: string; name?: string; need?: string; keywords?: unknown };
 type Understood = { i_want_to?: string; kind?: string; questions?: { q?: string; options?: unknown }[]; parts?: RawPart[] };
-type Matched = { parts?: { part?: number; id?: string | null; fit?: string; why?: string; shapes?: string; task?: string; diy?: string }[] };
+type Matched = { parts?: { part?: number; id?: string | null; fit?: string; why?: string; shapes?: string; task?: string; diy?: string; build?: RawBuild }[] };
+type RawBuild = { goal?: string; uses?: string; steps?: unknown; shows?: string; done?: string };
 type BarePart = Omit<PlanPart, "status" | "why" | "shapes">;
 
 const kindList = KIND_KEYS.map((k) => `${k} = ${KINDS[k].label} (${KINDS[k].hint})`).join("\n");
@@ -89,9 +56,15 @@ const MATCH = [
   "  users), in the first person ('Add ... so my ...'). For 'closest', say to use it as a reference and borrow only what fits.",
   "- shapes: 1 sentence starting with a verb: what the person will see change in their app (e.g. 'Gives your tracker a calm, finished look').",
   "- diy: only when id is null: 1 sentence telling them what to ask their AI builder to build directly for this part.",
-  "  Describe the result, not the technology: never name a programming language or framework.",
+  "- build: only when id is null: a short spec the AI builder can follow, in plain words, never naming a language or framework:",
+  "  goal (the end result, 1 sentence), uses (what data or input it works from), steps (3 to 5 short steps of the actual logic,",
+  "  e.g. for counting steps: 'read the phone's motion sensor', 'count a step at each peak above a set level', 'ignore peaks",
+  "  closer than a quarter second apart'), shows (what the user sees), done (how to check it works, 1 sentence).",
+  "- Prefer a tool that does the job over a list or directory of links. For 'How it looks', prefer one that gives the app a",
+  "  designed, non-generic look (design rules, a theme) over a list of resources.",
+  "- Saving data and sign-in should use ONE backend when a candidate does both (e.g. the same database with accounts): don't mix two.",
   "No jargon. Do not mention prices you weren't given. Use only ids listed under that part.",
-  'Reply as JSON only: {"parts": [{"part": number, "id": string|null, "fit": "good"|"closest"|"none", "why": string, "shapes": string, "task": string, "diy": string}]}.',
+  'Reply as JSON only: {"parts": [{"part": number, "id": string|null, "fit": "good"|"closest"|"none", "why": string, "shapes": string, "task": string, "diy": string, "build": {"goal": string, "uses": string, "steps": [string], "shows": string, "done": string} | null}]}.',
 ].join("\n");
 
 const line = (t: Tool) =>
@@ -120,6 +93,15 @@ function cleanParts(raw: unknown): BarePart[] {
   // The main feature always leads; "an app like it to learn from" goes after it.
   const rank = (k: Kind) => (k === "core" ? 0 : k === "learn" ? 2 : 1);
   return out.map((p, i) => ({ p, i })).sort((x, y) => rank(x.p.kind) - rank(y.p.kind) || x.i - y.i).map((x) => x.p).slice(0, 7);
+}
+
+function cleanBuild(b: RawBuild | undefined): BuildSpec | undefined {
+  if (!b || typeof b !== "object") return undefined;
+  const str = (x: unknown, n = 200) => (typeof x === "string" ? x.trim().slice(0, n) : "");
+  const steps = Array.isArray(b.steps) ? b.steps.map((x) => str(x, 160)).filter(Boolean).slice(0, 6) : [];
+  const goal = str(b.goal);
+  if (!goal && !steps.length) return undefined;
+  return { goal, uses: str(b.uses), steps, shows: str(b.shows), done: str(b.done) };
 }
 
 function cleanQuestions(raw: Understood["questions"]): Question[] {
@@ -165,6 +147,11 @@ export async function POST(request: Request) {
       return Response.json({ stage: "clarify", iWantTo, questions } satisfies Reply);
     }
     parts = cleanParts(u?.parts);
+    // No AI slop: every new app gets a "How it looks" part, so the plan never ships the default AI look.
+    if (u?.kind !== "improve" && parts.length && !parts.some((p) => p.kind === "look")) {
+      const at = parts.findIndex((p) => p.kind !== "core");
+      parts.splice(at < 0 ? parts.length : at, 0, { kind: "look", name: "A look of its own", need: "make it look designed, not like every other AI-made app", keywords: ["generic", "ai-made", "look", "design", "theme"] });
+    }
   }
 
   // No switchboard: plain keyword matching on the whole ask, shown as up to three matches.
@@ -189,7 +176,10 @@ export async function POST(request: Request) {
   const user = parts
     .map((p, i) => `PART ${i} (${KINDS[p.kind].label}): ${p.name}: ${p.need}\nCANDIDATES:\n${lists[i].map((s) => line(s.tool)).join("\n") || "(none)"}`)
     .join("\n\n");
-  const matched = await askJson<Matched>(MATCH, `PROJECT: ${ask}\n\n${user}`);
+  let matched = await askJson<Matched>(MATCH, `PROJECT: ${ask}\n\n${user}`);
+  // Free models sometimes return "none" for every part even with good candidates on hand: ask once more.
+  const allEmpty = (m: Matched | null) => !!m && !(m.parts ?? []).some((x) => x?.id);
+  if (allEmpty(matched) && lists.filter((l) => l.length).length >= 2) matched = (await askJson<Matched>(MATCH, `PROJECT: ${ask}\n\n${user}`)) ?? matched;
 
   const used = new Map<string, number>(); // tool id -> index of the part that first used it
   const all: PlanPart[] = parts.map((p, i) => {
@@ -212,14 +202,14 @@ export async function POST(request: Request) {
     if (tool && !why) why = tool.why;
     if (!tool) { why = ""; shapes = ""; }
     const task = tool ? sentences(m?.task ?? "", 2) || undefined : undefined;
-    return { ...p, status, tool: tool ? planTool(tool) : undefined, why, shapes, task, sameAs, diy: tool ? undefined : sentences(m?.diy ?? "", 1) || undefined };
+    return { ...p, status, tool: tool ? planTool(tool) : undefined, why, shapes, task, sameAs, diy: tool ? undefined : sentences(m?.diy ?? "", 1) || undefined, build: tool ? undefined : cleanBuild(m?.build) };
   });
   // "An app like it to learn from" is optional: without a repo it is just noise.
   const out = all.filter((p) => !(p.kind === "learn" && !p.tool));
   out.forEach((p) => { if (p.sameAs !== undefined) p.sameAs = out.findIndex((q) => q.tool?.id === p.tool?.id && q.sameAs === undefined); });
 
   const gaps = out.filter((p) => p.status === "none");
-  if (gaps.length) console.log(JSON.stringify({ kitbash: "gaps", text, gaps: gaps.map((p) => p.need), at: new Date().toISOString() }));
+  if (gaps.length) console.log(JSON.stringify({ sembl: "gaps", text, gaps: gaps.map((p) => p.need), at: new Date().toISOString() }));
 
   return Response.json({
     stage: "plan", iWantTo, parts: out, mode: matched ? "ai" : "keyword",

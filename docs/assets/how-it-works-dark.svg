@@ -1,49 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
-<rect width="1200" height="520" fill="#14161a"/>
-<rect x="30" y="40" width="300" height="200" fill="#ffd21f" stroke="#eef0ee" stroke-width="2.5"/>
-<text x="48" y="76" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#1b1e23">1  YOU DESCRIBE IT</text>
-<text x="48" y="108" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#1b1e23">“My habit tracker only works</text>
-<text x="48" y="134" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#1b1e23">on my laptop, I want friends</text>
-<text x="48" y="160" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#1b1e23">to use it too.”</text>
-<text x="48" y="186" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#1b1e23">Plain words, no jargon.</text>
-<line x1="330" y1="140" x2="430" y2="140" stroke="#eef0ee" stroke-width="2.5"/>
-<path d="M440 140 l-12 -7 v14 z" fill="#eef0ee"/>
-<text x="385.0" y="130" text-anchor="middle" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="13" font-weight="400" letter-spacing="0" fill="#a7adb6">your words</text>
-<rect x="440" y="40" width="320" height="200" fill="#1d2026" stroke="#eef0ee" stroke-width="2.5"/>
-<text x="458" y="76" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eef0ee">2  KITBASH PICKS</text>
-<text x="458" y="108" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">Breaks your goal into parts.</text>
-<text x="458" y="134" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">Code shortlists tools per part</text>
-<text x="458" y="160" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">from 306 hand-checked ones;</text>
-<text x="458" y="186" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">the AI picks one per part.</text>
-<line x1="760" y1="140" x2="860" y2="140" stroke="#eef0ee" stroke-width="2.5"/>
-<path d="M870 140 l-12 -7 v14 z" fill="#eef0ee"/>
-<text x="815.0" y="130" text-anchor="middle" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="13" font-weight="400" letter-spacing="0" fill="#a7adb6">3 tools</text>
-<rect x="870" y="40" width="300" height="200" fill="#1d2026" stroke="#eef0ee" stroke-width="2.5"/>
-<text x="888" y="76" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eef0ee">3  YOU PASTE</text>
-<text x="888" y="108" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">One prompt per tool, ready</text>
-<text x="888" y="134" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">for Claude Code, Cursor,</text>
-<text x="888" y="160" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">Antigravity or any builder.</text>
-<text x="888" y="186" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">Ask follow-ups any time.</text>
-<rect x="440" y="300" width="320" height="180" fill="#1d2026" stroke="#eef0ee" stroke-width="2.5"/>
-<text x="458" y="336" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eef0ee">REPO RADAR</text>
-<text x="458" y="368" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">Mon, Wed, Fri: finds new</text>
-<text x="458" y="394" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">GitHub and Hugging Face</text>
-<text x="458" y="420" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">tools, reads each README,</text>
-<text x="458" y="446" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">adds the ones that pass.</text>
-<line x1="600" y1="300" x2="600" y2="250" stroke="#eef0ee" stroke-width="2.5" stroke-dasharray="6 6"/>
-<path d="M600 240 l-7 12 h14 z" fill="#eef0ee"/>
-<text x="612" y="280" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="13" font-weight="400" letter-spacing="0" fill="#a7adb6">catalog feeds the site</text>
-<rect x="30" y="300" width="300" height="180" fill="#1d2026" stroke="#eef0ee" stroke-width="2.5"/>
-<text x="48" y="336" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eef0ee">INFERENCE SWITCHBOARD</text>
-<text x="48" y="368" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">Free AI model tiers behind</text>
-<text x="48" y="394" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">one endpoint. Rewrites the</text>
-<text x="48" y="420" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">ask as “I want to…” and</text>
-<text x="48" y="446" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">ranks the shortlist.</text>
-<line x1="330" y1="330" x2="440" y2="200" stroke="#eef0ee" stroke-width="2.5" stroke-dasharray="6 6"/>
-<rect x="870" y="300" width="300" height="180" fill="#1d2026" stroke="#eef0ee" stroke-width="2.5"/>
-<text x="888" y="336" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eef0ee">NO GOOD MATCH?</text>
-<text x="888" y="368" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">“Worth building instead”,</text>
-<text x="888" y="394" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">made only from real tools.</text>
-<text x="888" y="420" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">The ask is logged so the</text>
-<text x="888" y="446" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="16" font-weight="400" letter-spacing="0" fill="#a7adb6">radar knows what’s missing.</text>
+<rect width="1200" height="520" fill="#121417"/>
+<rect x="24" y="40" width="264" height="180" fill="#1f2a44" stroke="#eceee9" stroke-width="2.5"/>
+<text x="42" y="76" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eceee9">1  DESCRIBE</text>
+<text x="42" y="106" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#eceee9">“An app where I save</text>
+<text x="42" y="131" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#eceee9">recipes and plan my</text>
+<text x="42" y="156" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#eceee9">week's meals.”</text>
+<line x1="288" y1="130" x2="308" y2="130" stroke="#eceee9" stroke-width="2.5"/>
+<path d="M318 130 l-12 -7 v14 z" fill="#eceee9"/>
+<rect x="318" y="40" width="264" height="180" fill="#1b1f24" stroke="#eceee9" stroke-width="2.5"/>
+<text x="336" y="76" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eceee9">2  QUICK TAPS</text>
+<text x="336" y="106" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">Who uses it? Phone or</text>
+<text x="336" y="131" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">laptop? Up to 3 taps,</text>
+<text x="336" y="156" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">all skippable.</text>
+<line x1="582" y1="130" x2="602" y2="130" stroke="#eceee9" stroke-width="2.5"/>
+<path d="M612 130 l-12 -7 v14 z" fill="#eceee9"/>
+<rect x="612" y="40" width="264" height="180" fill="#1b1f24" stroke="#eceee9" stroke-width="2.5"/>
+<text x="630" y="76" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eceee9">3  REVIEW PARTS</text>
+<text x="630" y="106" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">A repo for each part, or</text>
+<text x="630" y="131" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">the logic written out.</text>
+<text x="630" y="156" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">Untick, swap, add.</text>
+<line x1="876" y1="130" x2="896" y2="130" stroke="#eceee9" stroke-width="2.5"/>
+<path d="M906 130 l-12 -7 v14 z" fill="#eceee9"/>
+<rect x="906" y="40" width="264" height="180" fill="#1f2a44" stroke="#eceee9" stroke-width="2.5"/>
+<text x="924" y="76" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eceee9">4  COPY</text>
+<text x="924" y="106" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#eceee9">One prompt for Claude</text>
+<text x="924" y="131" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#eceee9">Code, Cursor or</text>
+<text x="924" y="156" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#eceee9">Antigravity. No AI slop.</text>
+<rect x="24" y="300" width="360" height="180" fill="#1b1f24" stroke="#eceee9" stroke-width="2.5"/>
+<text x="42" y="336" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eceee9">INFERENCE SWITCHBOARD</text>
+<text x="42" y="366" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">Free AI model tiers behind one</text>
+<text x="42" y="391" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">endpoint. Splits the app into parts</text>
+<text x="42" y="416" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">without seeing any repos, then</text>
+<text x="42" y="441" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">picks only from code's shortlist.</text>
+<rect x="420" y="300" width="360" height="180" fill="#1b1f24" stroke="#eceee9" stroke-width="2.5"/>
+<text x="438" y="336" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eceee9">REPO RADAR</text>
+<text x="438" y="366" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">Mon, Wed, Fri: finds new GitHub</text>
+<text x="438" y="391" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">and Hugging Face repos, reads each</text>
+<text x="438" y="416" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">README, adds the ones that pass.</text>
+<text x="438" y="441" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">306 checked by hand so far.</text>
+<rect x="816" y="300" width="360" height="180" fill="#1b1f24" stroke="#eceee9" stroke-width="2.5"/>
+<text x="834" y="336" text-anchor="start" font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#eceee9">NO REPO I TRUST?</text>
+<text x="834" y="366" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">I say so, and write the logic out</text>
+<text x="834" y="391" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">instead: end goal, steps, how to</text>
+<text x="834" y="416" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">check it works. The gap is logged</text>
+<text x="834" y="441" text-anchor="start" font-family="'Atkinson Hyperlegible',Verdana,Arial,sans-serif" font-size="15.5" font-weight="400" letter-spacing="0" fill="#a7adb6">so the radar knows what to find.</text>
+<line x1="600" y1="300" x2="600" y2="230" stroke="#eceee9" stroke-width="2.5" stroke-dasharray="6 6"/>
+<line x1="204" y1="300" x2="204" y2="230" stroke="#eceee9" stroke-width="2.5" stroke-dasharray="6 6"/>
+<line x1="996" y1="300" x2="996" y2="230" stroke="#eceee9" stroke-width="2.5" stroke-dasharray="6 6"/>
 </svg>

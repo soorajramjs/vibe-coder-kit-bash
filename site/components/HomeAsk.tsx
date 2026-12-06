@@ -12,7 +12,7 @@ export default function HomeAsk() {
     <div className="home-ask">
       <form className="composer big" onSubmit={(e) => { e.preventDefault(); go(v); }}>
         <textarea value={v} rows={3} maxLength={500} aria-label="Describe your project"
-          placeholder="e.g. An app for women to track their period cycle and get a reminder before the next one"
+          placeholder="e.g. An app where I save recipes from any website and plan my meals for the week"
           onChange={(e) => setV(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); go(v); } }} />
         <button className="go" disabled={!v.trim()}>Plan my app</button>

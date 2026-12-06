@@ -45,7 +45,7 @@ export default function Browse({ tools, topics, initialTopic = "" }: { tools: Sl
   return (
     <div className="browse">
       <div className="browse-head">
-        <h1>Browse tools</h1>
+        <h1>Browse every repo</h1>
         <p className="lede">{tools.length} free tools I checked by hand, sorted by what they help you do. Quickest first. Not sure which you need? <Link href="/plan">Describe your project</Link> and I&apos;ll pick.</p>
       </div>
 

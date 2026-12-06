@@ -8,8 +8,8 @@ const display = Saira_Condensed({ subsets: ["latin"], weight: ["500", "700", "80
 const body = Atkinson_Hyperlegible({ subsets: ["latin"], weight: ["400", "700"], variable: "--body" });
 
 export const metadata: Metadata = {
-  title: { default: "Kitbash by Sooraj Ram", template: "%s · Kitbash" },
-  description: "Tell me what you're building. I split it into parts, find a proven open-source repo for each, and give you one prompt to paste into your AI builder.",
+  title: { default: "Sembl by Sooraj Ram", template: "%s · Sembl" },
+  description: "Plan your app from proven open-source parts. Tell me what you're building; I split it into parts, match each to a repo that already works, and write one prompt for your AI builder. No AI slop.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -19,7 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main className="wrap">{children}</main>
         <footer className="wrap">
-          {tools.length} free tools, each checked by hand, with new ones added every week. Prompts work in Claude Code, Cursor, Antigravity and other AI builders. Made by Sooraj Ram.
+          Sembl by Sooraj Ram. {tools.length} open-source repos, each checked by hand, with new ones every week. Prompts work in Claude Code, Cursor, Antigravity and other AI builders.
         </footer>
       </body>
     </html>

@@ -27,6 +27,9 @@ export const KINDS: Record<Kind, { label: string; tech: string; hint: string; jo
 export const KIND_KEYS = Object.keys(KINDS) as Kind[];
 
 export type PlanTool = { id: string; name: string; url: string; effort: string; prompt: string; why: string };
+// For a part with no repo: enough logic that the AI builder makes it properly, not a toy version.
+export type BuildSpec = { goal: string; uses: string; steps: string[]; shows: string; done: string };
+
 export type PlanPart = {
   kind: Kind;
   name: string; // for this app, e.g. "Predicting the next period"
@@ -38,6 +41,7 @@ export type PlanPart = {
   shapes: string; // 1 sentence: what changes in the app
   sameAs?: number; // index of the earlier part that already uses this repo
   task?: string; // what to ask the AI builder to do with this tool, for this app
+  build?: BuildSpec;
   diy?: string; // when there is no tool: what to ask the AI builder to build directly
 };
 export type Question = { q: string; options: string[] };
@@ -66,11 +70,20 @@ export function combinedPrompt(iWantTo: string, parts: PlanPart[]) {
       if (p.shapes) out.push(`   Goal: ${p.shapes}`);
       out.push(`   Do this: ${partPrompt(p)}`);
     } else {
-      out.push(`${i + 1}. ${p.name} (no project, build it directly)`);
-      out.push(`   Do this: ${p.diy || p.need}`);
+      out.push(`${i + 1}. ${p.name} (no project for this, build it directly)`);
+      const b = p.build;
+      if (b) {
+        if (b.goal) out.push(`   End goal: ${b.goal}`);
+        if (b.uses) out.push(`   Works from: ${b.uses}`);
+        if (b.steps.length) { out.push("   How it should work:"); b.steps.forEach((st) => out.push(`   - ${st}`)); }
+        if (b.shows) out.push(`   What the user sees: ${b.shows}`);
+        if (b.done) out.push(`   Done when: ${b.done}`);
+      } else out.push(`   Do this: ${p.diy || p.need}`);
     }
   });
   out.push(
+    "",
+    "Keep it free of the generic AI look: no purple-blue gradients, glassy cards, emoji icons or stock dashboard layouts. Every screen should look designed for this app.",
     "",
     "Work one part at a time, in this order. Before each part, tell me what you'll change and wait for my OK. After each part, tell me how to check it works.",
   );

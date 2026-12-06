@@ -59,6 +59,12 @@ export const QUICK: { id: string; title: string; result: string }[] = [
   { id: "umami-software-umami", title: "See who uses your project", result: "Daily visitors and popular pages, without Google tracking anyone." },
   { id: "formbricks-formbricks", title: "Ask your users what they think", result: "A short feedback form inside your app, with answers you keep." },
   { id: "keplergl-kepler-gl", title: "Turn locations into a map", result: "A clean, filterable map from any spreadsheet with latitude and longitude." },
+  { id: "pwa-builder-pwabuilder", title: "Put it on people's home screens", result: "Your web app installs like a real phone app, with its own icon." },
+  { id: "kubai087-kubai-icons", title: "Swap emoji for real icons", result: "One matching icon set instead of emoji, the quickest way to look less AI-made." },
+  { id: "meodai-farbvelo", title: "Pick a fresh colour palette", result: "A new set of colours in one click, so you skip the default purple-blue." },
+  { id: "binwiederhier-ntfy", title: "Get a ping on your phone", result: "A phone alert when someone signs up or something breaks." },
+  { id: "mdn-mdn-http-observatory", title: "Get a security grade", result: "A simple grade for your site and a short list of settings to turn on." },
+  { id: "microsoft-accessibility-insights-web", title: "Check it works for everyone", result: "Find what blocks people using screen readers or with poor eyesight." },
 ];
 
 export const EFFORT: Record<string, string> = {

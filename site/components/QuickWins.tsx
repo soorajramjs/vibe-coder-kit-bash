@@ -3,14 +3,9 @@ import CopyButton from "./CopyButton";
 import { QUICK, toolById } from "@/lib/catalog";
 
 // "Do it in 10 minutes": one small upgrade per card, with the prompt ready to copy.
-export default function QuickWins() {
-  const items = QUICK.map((q) => ({ ...q, tool: toolById(q.id) })).filter((q) => q.tool);
-  return (
-    <section>
-      <div className="sechead">
-        <h2>Do it in 10 minutes</h2>
-        <p>Small upgrades almost any project can take today. Copy the prompt, paste it into your AI builder, done.</p>
-      </div>
+export default function QuickWins({ bare = false, limit }: { bare?: boolean; limit?: number }) {
+  const items = QUICK.map((q) => ({ ...q, tool: toolById(q.id) })).filter((q) => q.tool).slice(0, limit);
+  const list = (
       <ol className="quick">
         {items.map((q) => (
           <li key={q.id}>
@@ -21,6 +16,15 @@ export default function QuickWins() {
           </li>
         ))}
       </ol>
+  );
+  if (bare) return list;
+  return (
+    <section>
+      <div className="sechead">
+        <h2>Try in 10 minutes</h2>
+        <p>Small upgrades almost any project can take today. Copy the prompt, paste it into your AI builder, done. <Link href="/quick">See all {QUICK.length}</Link></p>
+      </div>
+      {list}
     </section>
   );
 }

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
-    <img src="docs/assets/banner-light.svg" alt="Kitbash by Sooraj Ram: your AI writes what you ask for, Kitbash shows you what to ask for" width="100%">
+    <img src="docs/assets/banner-light.svg" alt="Sembl by Sooraj Ram: build your app from proven parts, no AI slop" width="100%">
   </picture>
 </p>
 
@@ -13,8 +13,8 @@
 </p>
 
 <p align="center">
-  <b>Your AI writes what you ask for. Kitbash shows you what to ask for.</b><br>
-  Describe your project in plain words. Get the proven open-source tools that make it better, each with a prompt ready to paste.
+  <b>Don't ship the toy version. Build your app from proven parts.</b><br>
+  Describe your app in plain words. Get a repo for every part, and one prompt your AI builder can follow. No AI slop.
 </p>
 
 <p align="center">
@@ -28,21 +28,21 @@
 
 ## What is this
 
-A lot of people now build apps with Claude Code, Cursor or Antigravity without writing code themselves. The AI does exactly what it's told. What it rarely says is: *"a free, proven tool for this already exists, and it's better than what I'm about to write."*
+A lot of people now build apps with Claude Code, Cursor or Antigravity without writing code. They type a five-line prompt and ship the first thing that comes back: a demo that looks like every other AI-made app and breaks the first time someone else uses it. The AI does exactly what it's told. What it rarely says is: *"a free, proven project for this already exists, and it's better than what I'm about to write."*
 
-Kitbash fills that gap. You describe what you're building, like *"my habit tracker only works on my laptop, I want friends to use it."* Kitbash reads it as **"I want to make my habit tracker ready for other people"** and suggests the right tools: free hosting, private analytics, a feedback board. Each one comes with a prompt you paste straight into your AI builder.
+Sembl fills that gap. You describe your app, like *"an app where I save recipes from any website and plan my week's meals."* I split it into parts (the main feature, how it looks, saving data, going live…), match each part to an open-source repo that already works, and write **one prompt** that builds it properly. Where I don't have a repo I trust, I say so and write out the logic instead.
 
-It's for people with hobby projects who want to go the extra mile: from *works for me* to *something other people can rely on*.
+The name comes from *assemble*: good apps aren't written from scratch, they're put together from parts that already work.
 
 ## Why I built it
 
-I'm not a developer. I build with Claude Code, and the biggest jumps in quality never came from better prompts. They came from finding the right open-source tool or open model at the right moment: Hugging Face for free models, a design kit for a better look, a public-API list for data.
+I'm not a developer. I build with Claude Code, and the biggest jumps in quality never came from better prompts. They came from finding the right open-source project at the right moment: a design kit for a better look, a proper database instead of browser storage, a public-API list for data.
 
-That discovery was luck. Kitbash makes it a habit: a hand-checked catalog, sorted by what you want to do, not by programming language.
+That discovery was luck. Sembl makes it a habit: a hand-checked catalog, sorted by what you want to do, not by programming language. And because every plan includes a design part and proven repos for the hard parts, what you build doesn't come out as AI slop.
 
 ## Caveats
 
-- **Hand-picked, not complete.** 306 tools today (279 on GitHub, 27 on Hugging Face). If nothing fits, Kitbash says so and suggests something worth building instead.
+- **Hand-picked, not complete.** 306 tools today (279 on GitHub, 27 on Hugging Face). If nothing fits a part, I say so and write out the logic instead.
 - **Free AI models vary.** Picks are ranked by free model tiers through the Inference Switchboard, so the same question can get slightly different picks. Code makes the shortlist, so the AI can never suggest a tool that isn't in the catalog.
 - **"5 minutes" means for a non-coder with an AI builder.** Tools marked "1 hr+" need a server or more setup.
 - **Some tools have conditions.** Scrapers for big platforms are for personal research only, and a few licences need credit (AGPL, CC-BY). Each tool's page says so.
@@ -52,7 +52,7 @@ That discovery was luck. Kitbash makes it a habit: a hand-checked catalog, sorte
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.svg">
-    <img src="docs/assets/how-it-works-light.svg" alt="You describe your project, Kitbash shortlists and picks tools, you paste one prompt per tool; Repo Radar keeps the catalog fresh" width="100%">
+    <img src="docs/assets/how-it-works-light.svg" alt="Describe, quick taps, review parts, copy one prompt; the switchboard picks from a code-made shortlist and Repo Radar keeps the catalog fresh" width="100%">
   </picture>
 </p>
 
@@ -77,7 +77,7 @@ That discovery was luck. Kitbash makes it a habit: a hand-checked catalog, sorte
 
 ## Repo Radar
 
-Repo Radar keeps Kitbash fresh. Every Monday, Wednesday and Friday it:
+Repo Radar keeps Sembl fresh. Every Monday, Wednesday and Friday it:
 1. searches GitHub for repos created in the last 90 days, plus a few proven older ones
 2. reads each README and keeps only tools that pass the filter in [`profile.md`](profile.md): useful without real coding, no coding agents, no fake installers
 3. adds the picks to the catalog, prompts included
@@ -100,7 +100,7 @@ npm install
 npm run dev        # http://localhost:3000, exports the catalog first
 ```
 
-Without switchboard settings the chat uses keyword matching only. The [setup guide](docs/setup.md) covers the switchboard key, Vercel and the radar.
+Without switchboard settings, planning falls back to keyword matching only. The [setup guide](docs/setup.md) covers the switchboard key, Vercel and the radar.
 
 ## Files that matter
 
@@ -108,11 +108,12 @@ Without switchboard settings the chat uses keyword matching only. The [setup gui
 |---|---|
 | [`catalog/repos.json`](catalog/repos.json) | Every tool: what it is, why, topics, when to use it, time, prompt. The source of truth |
 | [`profile.md`](profile.md) | The filter: topics, gates, picking rules |
-| [`site/`](site) | The Kitbash website (Next.js). [`scripts/export-catalog.mjs`](site/scripts/export-catalog.mjs) copies public fields only |
-| [`site/app/api/match/route.ts`](site/app/api/match/route.ts) | The chat: shortlist in code, rank with the switchboard |
+| [`site/`](site) | The Sembl website (Next.js). [`scripts/export-catalog.mjs`](site/scripts/export-catalog.mjs) copies public fields only |
+| [`site/app/api/match/route.ts`](site/app/api/match/route.ts) | Plan my app: parts, quick questions, a repo or written-out logic per part |
+| [`site/app/api/explore/route.ts`](site/app/api/explore/route.ts) | Explore repos: one question, answered only from the catalog |
 | `radar.py`, `scout.py`, `render_email.py` | Repo Radar: catalog commands, fresh-repo search, the email |
 | [`RUN_GUIDE.md`](RUN_GUIDE.md) | Step by step for each scheduled radar run |
 
 ## License
 
-Not decided yet; the repo is private for now. The tools Kitbash points to each keep their own licence, shown on their page.
+Not decided yet; the repo is private for now. The repos Sembl points to each keep their own licence, shown on their page.

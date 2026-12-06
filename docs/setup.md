@@ -1,6 +1,6 @@
 # Setup guide
 
-How to run Kitbash on your own machine, connect it to the Inference Switchboard, deploy it to Vercel, and run Repo Radar.
+How to run Sembl on your own machine, connect it to the Inference Switchboard, deploy it to Vercel, and run Repo Radar.
 About 20 minutes.
 
 ## 1. Run the site locally
