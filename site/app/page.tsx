@@ -3,6 +3,7 @@ import Headline from "@/components/Headline";
 import HomeAsk from "@/components/HomeAsk";
 import HeroSlides from "@/components/HeroSlides";
 import SlopDemo from "@/components/SlopDemo";
+import Socials from "@/components/Socials";
 
 const STEPS = [
   { t: "Describe your idea", d: "A sentence or two, in your own words. No technical terms needed." },
@@ -76,7 +77,7 @@ export default function Home() {
         <div>
           <p>I&apos;m Sooraj Ram. I come from consumer insights. When AI builders arrived, I could finally build solutions to the problems I kept hearing about, and I kept getting the same generic apps back. Sembl is the fix I built for myself.</p>
           <p>Next, I&apos;m bringing in a consumer tension fabric, over 11 million data points on what people struggle with, so you can start from a problem worth solving.</p>
-          <Link href="/about" className="link">Read the full story</Link>
+          <div className="about-links"><Link href="/about" className="link">Read the full story</Link><Socials compact /></div>
         </div>
       </section>
 

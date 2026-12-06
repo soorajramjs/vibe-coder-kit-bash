@@ -639,3 +639,15 @@ h2 { font-weight: 600; letter-spacing: -.02em; }
 .next-grid h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
 .next-grid p { margin: 0; color: #c3c6cd; font-size: 15px; line-height: 1.6; }
 @media (max-width: 760px) { .next-grid { grid-template-columns: 1fr; } .about-next { padding: 24px; } }
+
+/* GitHub and LinkedIn links */
+.socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.socials a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; transition: border-color .15s, box-shadow .15s; }
+.socials a:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
+.socials svg { width: 20px; height: 20px; flex: none; }
+.socials span { display: flex; flex-direction: column; line-height: 1.25; }
+.socials b { font-weight: 600; font-size: 14.5px; }
+.socials em { font-style: normal; font-size: 13px; color: var(--soft); }
+.socials.compact a { padding: 6px 11px; }
+.socials.compact b { font-weight: 500; font-size: 14px; }
+.about-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }

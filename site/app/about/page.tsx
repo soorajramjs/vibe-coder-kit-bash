@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Socials from "@/components/Socials";
 
 export const metadata = { title: "About", description: "Why I built Sembl, and what comes next." };
 
@@ -9,6 +10,7 @@ export default function About() {
         <p className="eyebrow">About</p>
         <h1>Hi, I&apos;m Sooraj Ram</h1>
         <p className="lede">I built Sembl because I kept running into the same problem every time I built something with AI.</p>
+        <Socials />
       </header>
 
       <section className="about-sec">
